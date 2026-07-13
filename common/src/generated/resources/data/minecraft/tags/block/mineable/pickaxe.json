@@ -1,0 +1,21 @@
+{
+  "values": [
+    "chromacore:lepidolite",
+    "chromacore:polished_lepidolite",
+    "chromacore:chiseled_lepidolite",
+    "chromacore:lepidolite_bricks",
+    "chromacore:lepidolite_stairs",
+    "chromacore:lepidolite_slab",
+    "chromacore:lepidolite_wall",
+    "chromacore:polished_lepidolite_stairs",
+    "chromacore:polished_lepidolite_slab",
+    "chromacore:polished_lepidolite_wall",
+    "chromacore:lepidolite_brick_stairs",
+    "chromacore:lepidolite_brick_slab",
+    "chromacore:lepidolite_brick_wall",
+    "chromacore:celestine_block",
+    "chromacore:celestine_spike",
+    "chromacore:amber_block",
+    "chromacore:amber_cluster"
+  ]
+}

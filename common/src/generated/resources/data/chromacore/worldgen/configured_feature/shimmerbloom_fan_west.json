@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "chromacore:shimmerbloom_wall_fan",
+        "Properties": {
+          "facing": "west",
+          "waterlogged": "false"
+        }
+      }
+    }
+  }
+}

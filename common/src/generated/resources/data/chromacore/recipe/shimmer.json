@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "chromacore:purple_mushroom",
+    "chromacore:shimmer_dust"
+  ],
+  "result": {
+    "id": "chromacore:shimmer"
+  }
+}

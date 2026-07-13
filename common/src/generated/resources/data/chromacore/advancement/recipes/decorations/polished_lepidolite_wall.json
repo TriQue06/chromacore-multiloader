@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_polished_lepidolite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "chromacore:polished_lepidolite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "chromacore:polished_lepidolite_wall"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_polished_lepidolite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "chromacore:polished_lepidolite_wall"
+    ]
+  }
+}

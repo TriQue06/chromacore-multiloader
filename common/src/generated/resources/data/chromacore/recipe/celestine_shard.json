@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "chromacore:celestine_spike"
+  ],
+  "result": {
+    "id": "chromacore:celestine_shard"
+  }
+}

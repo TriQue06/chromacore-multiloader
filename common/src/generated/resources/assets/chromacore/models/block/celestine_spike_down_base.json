@@ -1,0 +1,6 @@
+{
+  "parent": "chromacore:block/celestine_spike_template",
+  "textures": {
+    "cross": "chromacore:block/celestine_spike_down_base"
+  }
+}

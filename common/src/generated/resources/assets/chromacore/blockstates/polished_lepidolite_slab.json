@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chromacore:block/polished_lepidolite_slab"
+    },
+    "type=double": {
+      "model": "chromacore:block/polished_lepidolite"
+    },
+    "type=top": {
+      "model": "chromacore:block/polished_lepidolite_slab_top"
+    }
+  }
+}

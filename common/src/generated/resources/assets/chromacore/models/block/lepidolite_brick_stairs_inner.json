@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chromacore:block/lepidolite_bricks",
+    "side": "chromacore:block/lepidolite_bricks",
+    "top": "chromacore:block/lepidolite_bricks"
+  }
+}

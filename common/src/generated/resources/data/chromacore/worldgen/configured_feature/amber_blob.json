@@ -1,0 +1,7 @@
+{
+  "type": "chromacore:amber_blob",
+  "config": {
+    "radius": 8,
+    "tries": 600
+  }
+}

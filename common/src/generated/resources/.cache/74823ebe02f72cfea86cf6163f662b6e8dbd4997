@@ -1,0 +1,9 @@
+// 26.2	2026-07-13T18:47:24.3238062	Tags for minecraft:block mod id chromacore
+1663429023f3ab90ef0644211b81cae653643ddc data/minecraft/tags/block/climbable.json
+25ca06b9e666e53daa001b832cfa1fb9b2106a9d data/minecraft/tags/block/mineable/axe.json
+e65942c36fb326444424dd62e346df2563766a6a data/minecraft/tags/block/mineable/pickaxe.json
+711a635c89ae548a1c40ea506bf3a8a85e1df5f2 data/minecraft/tags/block/slabs.json
+59237944ff1f446e55c81012ab32a1d249fd021d data/minecraft/tags/block/speleothems.json
+b6fd8d34931feca51b4a7f5b078416b005f22578 data/minecraft/tags/block/stairs.json
+a204eadc697ea8c044617479f124ffb4ecbb1da6 data/minecraft/tags/block/stone_ore_replaceables.json
+f0623af5718349b007193b5d828d503871612799 data/minecraft/tags/block/walls.json

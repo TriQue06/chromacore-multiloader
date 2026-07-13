@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:huge_fungus",
+  "config": {
+    "decor_state": {
+      "Name": "chromacore:shimmerlight"
+    },
+    "hat_state": {
+      "Name": "chromacore:purple_mushroom_block",
+      "Properties": {
+        "down": "true",
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    "planted": true,
+    "replaceable_blocks": {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "chromacore:shimmerbloom",
+        "chromacore:shimmerbloom_fan",
+        "chromacore:purple_mushroom"
+      ]
+    },
+    "stem_state": {
+      "Name": "chromacore:purple_mushroom_stem",
+      "Properties": {
+        "down": "true",
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "true"
+      }
+    },
+    "valid_base_block": {
+      "Name": "chromacore:lepidolite"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "chromacore:polished_lepidolite",
+  "result": {
+    "id": "chromacore:lepidolite_bricks"
+  }
+}
