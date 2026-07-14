@@ -1,8 +1,8 @@
-// 26.2	2026-07-14T01:56:11.8914132	Registries
+// 26.2	2026-07-14T11:10:51.2043459	Registries
 1d62131cb5d96c5686e432ec112efac9385a09dc data/chromacore/damage_type/amber_charge.json
 1a5a7cea1a1a7f0730f4f2e62a348388e25ac3a9 data/chromacore/damage_type/azure_beam.json
 dc77c870c97c1a12279cc681557c518e19ec2794 data/chromacore/worldgen/biome/amber_caves.json
-0f5edc0553d6442c1557019c7a9f1dd4b970c9a7 data/chromacore/worldgen/biome/azure_caves.json
+8966c4ed238f02b767ac063e22733b811516e6b9 data/chromacore/worldgen/biome/azure_caves.json
 354f51e4f69c39b86efb050290ad17431ed29184 data/chromacore/worldgen/biome/shimmer_caves.json
 10d5deff77572d5e75b392185705e462ba7f3afe data/chromacore/worldgen/configured_feature/amber_blob.json
 721936d6659ea55a8f54153da20cb1e41de00529 data/chromacore/worldgen/configured_feature/amber_cluster.json

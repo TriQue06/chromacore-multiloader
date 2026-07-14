@@ -87,7 +87,7 @@ public class ModBiomes {
 
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
         BiomeDefaultFeatures.dripstoneCavesSpawns(spawns);
-        spawns.addSpawn(MobCategory.AMBIENT, 6, new MobSpawnSettings.SpawnerData(EntityTypes.ALLAY, 1, 1));
+        spawns.addSpawn(MobCategory.AMBIENT, 8, new MobSpawnSettings.SpawnerData(EntityTypes.ALLAY, 1, 1));
 
         BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placedFeatures, carvers);
         BiomeDefaultFeatures.addDefaultCarversAndLakes(generation);

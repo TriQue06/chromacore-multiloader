@@ -142,8 +142,8 @@ public class AmberChargeEntity extends ThrowableItemProjectile {
 
         outer:
         for (LivingEntity node : this.currentWave) {
-            if (!node.isAlive()) continue;
-
+            // Dugumun olmus olmasi zinciri durdurmaz: akim, oldugu son konumdan
+            // yayilmaya devam eder (ilk hedef tek vurusta olse bile zincir baslar).
             for (int branch = 0; branch < MAX_BRANCHES; branch++) {
                 if (this.targetsHit >= MAX_CHAIN_TARGETS) break outer;
 

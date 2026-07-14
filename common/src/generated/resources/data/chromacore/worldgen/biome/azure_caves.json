@@ -94,7 +94,7 @@
         "type": "minecraft:allay",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 6
+        "weight": 8
       }
     ],
     "axolotls": [],
