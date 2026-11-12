@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "chromacore:block/gravitium_cluster",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "chromacore:block/gravitium_cluster",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "chromacore:block/gravitium_cluster",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "chromacore:block/gravitium_cluster",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "chromacore:block/gravitium_cluster"
+    },
+    "facing=west": {
+      "model": "chromacore:block/gravitium_cluster",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

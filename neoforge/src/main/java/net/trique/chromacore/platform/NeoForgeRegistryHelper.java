@@ -1,10 +1,12 @@
 package net.trique.chromacore.platform;
 
+import com.mojang.serialization.MapCodec;
 import net.trique.chromacore.Constants;
 import net.trique.chromacore.platform.services.IRegistryHelper;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -24,10 +26,11 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Constants.MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Constants.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Constants.MOD_ID);
-    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, Constants.MOD_ID);
+    public static final DeferredRegister<MapCodec<? extends Feature>> FEATURE_TYPES = DeferredRegister.create(Registries.FEATURE_TYPE, Constants.MOD_ID);
     public static final DeferredRegister<MobEffect> MOB_EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, Constants.MOD_ID);
     public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Registries.PARTICLE_TYPE, Constants.MOD_ID);
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, Constants.MOD_ID);
+    public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT, Constants.MOD_ID);
 
     @Override
     public <T extends Block> Supplier<T> registerBlock(String id, Supplier<T> block) {
@@ -54,8 +57,8 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
 
     @Override
     @SuppressWarnings("unchecked")
-    public <T extends Feature<?>> Supplier<T> registerFeature(String id, Supplier<T> feature) {
-        return (Supplier<T>) FEATURES.register(id, feature);
+    public <T extends Feature> Supplier<MapCodec<T>> registerFeatureType(String id, Supplier<MapCodec<T>> codec) {
+        return (Supplier<MapCodec<T>>) (Supplier<?>) FEATURE_TYPES.register(id, codec);
     }
 
     @Override
@@ -74,5 +77,10 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
     @SuppressWarnings("unchecked")
     public <T extends Entity> Supplier<EntityType<T>> registerEntityType(String id, Supplier<EntityType<T>> type) {
         return (Supplier<EntityType<T>>) (Supplier<?>) ENTITY_TYPES.register(id, type);
+    }
+
+    @Override
+    public Supplier<SoundEvent> registerSoundEvent(String id, Supplier<SoundEvent> sound) {
+        return SOUND_EVENTS.register(id, sound);
     }
 }

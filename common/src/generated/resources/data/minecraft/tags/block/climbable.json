@@ -1,6 +1,8 @@
 {
   "values": [
     "chromacore:shimmering_vines",
-    "chromacore:shimmering_vines_plant"
+    "chromacore:shimmering_vines_plant",
+    "chromacore:scorching_vines",
+    "chromacore:scorching_vines_plant"
   ]
 }

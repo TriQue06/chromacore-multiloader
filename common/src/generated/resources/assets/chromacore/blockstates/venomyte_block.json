@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chromacore:block/venomyte_block"
+    }
+  }
+}

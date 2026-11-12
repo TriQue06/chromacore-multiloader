@@ -29,7 +29,7 @@ public class ShimmerCavesRegion extends Region {
     private static final Climate.Parameter EQUALIZED_HUMIDITY_HIGH = Climate.Parameter.span(0.0333F, 1.0F);
     private static final Climate.Parameter EQUALIZED_CONTINENTALNESS_SHIMMER = Climate.Parameter.span(0.1533F, 1.0F);
     private static final Climate.Parameter EQUALIZED_CONTINENTALNESS_AZURE = Climate.Parameter.span(-0.2233F, 0.6233F);
-    private static final Climate.Parameter EQUALIZED_CONTINENTALNESS_AMBER = Climate.Parameter.span(-0.2433F, 0.6033F);
+    private static final Climate.Parameter EQUALIZED_CONTINENTALNESS_EMBER = Climate.Parameter.span(-0.2433F, 0.6033F);
 
     private static final Climate.ParameterPoint DRIPSTONE_CAVES_MEDIUM = Climate.parameters(
             FULL_RANGE, EQUALIZED_HUMIDITY_LOW, EQUALIZED_CONTINENTALNESS_SHIMMER, Climate.Parameter.span(-0.6F, 1.0F),
@@ -46,8 +46,8 @@ public class ShimmerCavesRegion extends Region {
             FULL_RANGE, FULL_RANGE, Climate.Parameter.span(-0.19F, 0.55F), Climate.Parameter.span(0.45F, 1.0F),
             DEPTH_UNDERGROUND, Climate.Parameter.span(-1.1F, -0.85F), 0.0F);
 
-    private static final Climate.ParameterPoint AMBER_CAVES_MEDIUM = Climate.parameters(
-            FULL_RANGE, EQUALIZED_HUMIDITY_LOW, EQUALIZED_CONTINENTALNESS_AMBER, Climate.Parameter.span(-0.6F, 1.0F),
+    private static final Climate.ParameterPoint EMBER_CAVES_MEDIUM = Climate.parameters(
+            FULL_RANGE, EQUALIZED_HUMIDITY_LOW, EQUALIZED_CONTINENTALNESS_EMBER, Climate.Parameter.span(-0.6F, 1.0F),
             DEPTH_UNDERGROUND, Climate.Parameter.span(-1.0F, 0.3F), 0.0F);
 
     public ShimmerCavesRegion() {
@@ -63,8 +63,8 @@ public class ShimmerCavesRegion extends Region {
             builder.replaceParameter(LUSH_CAVES_ORIGINAL, LUSH_CAVES_MEDIUM);
             builder.replaceBiome(LUSH_CAVES_ORIGINAL, ModBiomes.AZURE_CAVES);
 
-            builder.replaceParameter(SULFUR_CAVES_ORIGINAL, AMBER_CAVES_MEDIUM);
-            builder.replaceBiome(SULFUR_CAVES_ORIGINAL, ModBiomes.AMBER_CAVES);
+            builder.replaceParameter(SULFUR_CAVES_ORIGINAL, EMBER_CAVES_MEDIUM);
+            builder.replaceBiome(SULFUR_CAVES_ORIGINAL, ModBiomes.EMBER_CAVES);
         });
     }
 }

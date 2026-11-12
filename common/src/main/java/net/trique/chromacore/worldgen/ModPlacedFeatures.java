@@ -2,9 +2,9 @@ package net.trique.chromacore.worldgen;
 
 import net.trique.chromacore.Constants;
 import net.trique.chromacore.registry.ModBlocks;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
@@ -15,14 +15,21 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.BaseCoralPlantTypeBlock;
 import net.minecraft.world.level.block.BaseCoralWallFanBlock;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.blockpredicates.SolidPredicate;
+import net.minecraft.world.level.levelgen.blockpredicates.WouldSurvivePredicate;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
+import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
+import net.minecraft.world.level.levelgen.placement.RarityFilter;
+
+import java.util.List;
+import net.minecraft.world.level.levelgen.placement.OffsetPlacement;
 
 public class ModPlacedFeatures {
 
@@ -42,66 +49,73 @@ public class ModPlacedFeatures {
     public static final ResourceKey<PlacedFeature> SAND_BLOB = key("sand_blob");
     public static final ResourceKey<PlacedFeature> CALCITE_BLOB = key("calcite_blob");
     public static final ResourceKey<PlacedFeature> SHIMMERING_VINES = key("shimmering_vines");
+    public static final ResourceKey<PlacedFeature> SCORCHING_VINES = key("scorching_vines");
+    public static final ResourceKey<PlacedFeature> SCORCHING_POPPY = key("scorching_poppy");
+    public static final ResourceKey<PlacedFeature> SCORCHING_SHRUB = key("scorching_shrub");
+    public static final ResourceKey<PlacedFeature> EMBER_STONE_BLOB = key("ember_stone_blob");
+    public static final ResourceKey<PlacedFeature> EMBER_DEEPSLATE_BLOB = key("ember_deepslate_blob");
     public static final ResourceKey<PlacedFeature> CELESTINE_CLUSTER = key("celestine_cluster");
     public static final ResourceKey<PlacedFeature> LARGE_CELESTINE = key("large_celestine");
-    public static final ResourceKey<PlacedFeature> TERRACOTTA_BLOB = key("terracotta_blob");
-    public static final ResourceKey<PlacedFeature> YELLOW_TERRACOTTA_BLOB = key("yellow_terracotta_blob");
-    public static final ResourceKey<PlacedFeature> ORANGE_TERRACOTTA_BLOB = key("orange_terracotta_blob");
-    public static final ResourceKey<PlacedFeature> RED_TERRACOTTA_BLOB = key("red_terracotta_blob");
-    public static final ResourceKey<PlacedFeature> LARGE_AMBER = key("large_amber");
-    public static final ResourceKey<PlacedFeature> AMBER_BLOB = key("amber_blob");
-    public static final ResourceKey<PlacedFeature> AMBER_DEPOSIT_BLOB = key("amber_deposit_blob");
-    public static final ResourceKey<PlacedFeature> AMBER_CLUSTER = key("amber_cluster");
-    public static final ResourceKey<PlacedFeature> RESIN_LAYER_BLOB = key("resin_layer_blob");
+    public static final ResourceKey<PlacedFeature> RANDOM_GEM_VEIN_PLACED = key("random_gem_vein_placed");
+    public static final ResourceKey<PlacedFeature> GRAVITIUM_CRYSTAL_BLOB = key("gravitium_crystal_blob");
+    public static final ResourceKey<PlacedFeature> YASHARIUM_ORE = key("yasharium_ore");
+    public static final ResourceKey<PlacedFeature> LARGE_GRAVITIUM = key("large_gravitium");
+    public static final ResourceKey<PlacedFeature> LARGE_GRAVITIUM_HANGING = key("large_gravitium_hanging");
+    public static final ResourceKey<PlacedFeature> EXTRA_LARGE_GRAVITIUM = key("extra_large_gravitium");
+    public static final ResourceKey<PlacedFeature> EXTRA_LARGE_GRAVITIUM_HANGING = key("extra_large_gravitium_hanging");
+    public static final ResourceKey<PlacedFeature> LARGE_NYXITE = key("large_nyxite");
+    public static final ResourceKey<PlacedFeature> LARGE_NYXITE_HANGING = key("large_nyxite_hanging");
+    public static final ResourceKey<PlacedFeature> EXTRA_LARGE_NYXITE = key("extra_large_nyxite");
+    public static final ResourceKey<PlacedFeature> EXTRA_LARGE_NYXITE_HANGING = key("extra_large_nyxite_hanging");
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
 
-        HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
+        HolderGetter<Feature> configuredFeatures = context.lookup(Registries.FEATURE);
 
         BlockPredicate shimmerbloomPredicate = BlockPredicate.allOf(
                 BlockPredicate.matchesTag(BlockTags.AIR),
-                BlockPredicate.wouldSurvive(ModBlocks.SHIMMERBLOOM.get().defaultBlockState()
-                        .setValue(BaseCoralPlantTypeBlock.WATERLOGGED, false), BlockPos.ZERO));
+                new WouldSurvivePredicate(Vec3i.ZERO, ModBlocks.SHIMMERBLOOM.get().defaultBlockState()
+                        .setValue(BaseCoralPlantTypeBlock.WATERLOGGED, false)));
 
         PlacementUtils.register(context, SHIMMERBLOOM, configuredFeatures.getOrThrow(ModConfiguredFeatures.SHIMMERBLOOM),
-                CountPlacement.of(UniformInt.of(84, 108)),
+                CountPlacement.of(UniformInt.of(168, 216)),
                 InSquarePlacement.spread(),
                 PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
                 CountPlacement.of(UniformInt.of(6, 10)),
-                RandomOffsetPlacement.ofTriangle(2, 1),
+                OffsetPlacement.ofTriangle(2, 1),
                 BlockPredicateFilter.forPredicate(shimmerbloomPredicate),
                 BiomeFilter.biome());
 
         BlockPredicate purpleMushroomPredicate = BlockPredicate.allOf(
                 BlockPredicate.matchesTag(BlockTags.AIR),
-                BlockPredicate.wouldSurvive(ModBlocks.PURPLE_MUSHROOM.get().defaultBlockState(), BlockPos.ZERO));
+                new WouldSurvivePredicate(Vec3i.ZERO, ModBlocks.PURPLE_MUSHROOM.get().defaultBlockState()));
 
         PlacementUtils.register(context, PURPLE_MUSHROOM, configuredFeatures.getOrThrow(ModConfiguredFeatures.PURPLE_MUSHROOM),
                 CountPlacement.of(UniformInt.of(168, 216)),
                 InSquarePlacement.spread(),
                 PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
                 CountPlacement.of(UniformInt.of(6, 10)),
-                RandomOffsetPlacement.ofTriangle(2, 1),
+                OffsetPlacement.ofTriangle(2, 1),
                 BlockPredicateFilter.forPredicate(purpleMushroomPredicate),
                 BiomeFilter.biome());
 
         BlockPredicate upFanPredicate = BlockPredicate.allOf(
                 BlockPredicate.matchesTag(BlockTags.AIR),
-                BlockPredicate.wouldSurvive(ModBlocks.SHIMMERBLOOM_FAN.get().defaultBlockState()
-                        .setValue(BaseCoralPlantTypeBlock.WATERLOGGED, false), BlockPos.ZERO));
+                new WouldSurvivePredicate(Vec3i.ZERO, ModBlocks.SHIMMERBLOOM_FAN.get().defaultBlockState()
+                        .setValue(BaseCoralPlantTypeBlock.WATERLOGGED, false)));
 
         PlacementUtils.register(context, SHIMMERBLOOM_FAN_UP, configuredFeatures.getOrThrow(ModConfiguredFeatures.SHIMMERBLOOM_FAN_UP),
                 CountPlacement.of(UniformInt.of(30, 48)),
                 InSquarePlacement.spread(),
                 PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
                 CountPlacement.of(UniformInt.of(6, 10)),
-                RandomOffsetPlacement.ofTriangle(2, 1),
+                OffsetPlacement.ofTriangle(2, 1),
                 BlockPredicateFilter.forPredicate(upFanPredicate),
                 BiomeFilter.biome());
 
         BlockPredicate purpleMushroomTreePredicate = BlockPredicate.allOf(
-                BlockPredicate.wouldSurvive(ModBlocks.PURPLE_MUSHROOM.get().defaultBlockState(), BlockPos.ZERO),
-                BlockPredicate.solid(new BlockPos(0, 15, 0)));
+                new WouldSurvivePredicate(Vec3i.ZERO, ModBlocks.PURPLE_MUSHROOM.get().defaultBlockState()),
+                new SolidPredicate(new Vec3i(0, 15, 0)));
 
         PlacementUtils.register(context, PURPLE_MUSHROOM_TREE, configuredFeatures.getOrThrow(ModConfiguredFeatures.PURPLE_MUSHROOM_TREE),
                 CountPlacement.of(UniformInt.of(90, 120)),
@@ -144,6 +158,52 @@ public class ModPlacedFeatures {
                 PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
                 BiomeFilter.biome());
 
+        // ---------------------------------------------------------------- Ember Caves
+
+        // 3/4 of the shimmering vines' count (10 per chunk), columns half as long (ScorchingVinesFeature.lengthScale)
+        PlacementUtils.register(context, SCORCHING_VINES, configuredFeatures.getOrThrow(ModConfiguredFeatures.SCORCHING_VINES),
+                CountPlacement.of(UniformInt.of(7, 8)),
+                InSquarePlacement.spread(),
+                PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                BiomeFilter.biome());
+
+        // half as frequent as the purple mushroom in the Shimmer Caves
+        PlacementUtils.register(context, SCORCHING_POPPY, configuredFeatures.getOrThrow(ModConfiguredFeatures.SCORCHING_POPPY),
+                CountPlacement.of(UniformInt.of(84, 108)),
+                InSquarePlacement.spread(),
+                PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                CountPlacement.of(UniformInt.of(6, 10)),
+                OffsetPlacement.ofTriangle(2, 1),
+                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
+                        BlockPredicate.matchesTag(BlockTags.AIR),
+                        new WouldSurvivePredicate(Vec3i.ZERO, ModBlocks.SCORCHING_POPPY.get().defaultBlockState()))),
+                BiomeFilter.biome());
+
+        // very common ground cover, but leaves bare patches
+        PlacementUtils.register(context, SCORCHING_SHRUB, configuredFeatures.getOrThrow(ModConfiguredFeatures.SCORCHING_SHRUB),
+                CountPlacement.of(UniformInt.of(280, 347)),
+                InSquarePlacement.spread(),
+                PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                CountPlacement.of(UniformInt.of(6, 10)),
+                OffsetPlacement.ofTriangle(2, 1),
+                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
+                        BlockPredicate.matchesTag(BlockTags.AIR),
+                        new WouldSurvivePredicate(Vec3i.ZERO, ModBlocks.SCORCHING_SHRUB.get().defaultBlockState()))),
+                BiomeFilter.biome());
+
+        // big stone blobs in the upper part, deepslate blobs in the deep part
+        PlacementUtils.register(context, EMBER_STONE_BLOB, configuredFeatures.getOrThrow(ModConfiguredFeatures.EMBER_STONE_BLOB),
+                CountPlacement.of(UniformInt.of(10, 14)),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.uniform(VerticalAnchor.absolute(-8), VerticalAnchor.top()),
+                BiomeFilter.biome());
+
+        PlacementUtils.register(context, EMBER_DEEPSLATE_BLOB, configuredFeatures.getOrThrow(ModConfiguredFeatures.EMBER_DEEPSLATE_BLOB),
+                CountPlacement.of(UniformInt.of(8, 12)),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.absolute(16)),
+                BiomeFilter.biome());
+
         PlacementUtils.register(context, CELESTINE_CLUSTER, configuredFeatures.getOrThrow(ModConfiguredFeatures.CELESTINE_CLUSTER),
                 CountPlacement.of(UniformInt.of(48, 96)),
                 InSquarePlacement.spread(),
@@ -156,83 +216,95 @@ public class ModPlacedFeatures {
                 PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
                 BiomeFilter.biome());
 
-        PlacementUtils.register(context, TERRACOTTA_BLOB, configuredFeatures.getOrThrow(ModConfiguredFeatures.TERRACOTTA_BLOB),
-                CountPlacement.of(UniformInt.of(32, 48)),
+        PlacementUtils.register(context, RANDOM_GEM_VEIN_PLACED, configuredFeatures.getOrThrow(ModConfiguredFeatures.RANDOM_GEM_VEIN),
+                CountPlacement.of(16),
                 InSquarePlacement.spread(),
-                PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                HeightRangePlacement.triangle(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(32)),
                 BiomeFilter.biome());
 
-        PlacementUtils.register(context, YELLOW_TERRACOTTA_BLOB, configuredFeatures.getOrThrow(ModConfiguredFeatures.YELLOW_TERRACOTTA_BLOB),
-                CountPlacement.of(UniformInt.of(32, 48)),
+        // as often as iron's main band (10 veins per chunk), from -64 to 16, densest at -24
+        PlacementUtils.register(context, YASHARIUM_ORE, configuredFeatures.getOrThrow(ModConfiguredFeatures.YASHARIUM_ORE),
+                CountPlacement.of(10),
                 InSquarePlacement.spread(),
-                PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                HeightRangePlacement.triangle(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(16)),
                 BiomeFilter.biome());
 
-        PlacementUtils.register(context, ORANGE_TERRACOTTA_BLOB, configuredFeatures.getOrThrow(ModConfiguredFeatures.ORANGE_TERRACOTTA_BLOB),
-                CountPlacement.of(UniformInt.of(32, 48)),
+        // ---------------------------------------------------------------- Gravitium Valley (End)
+
+        PlacementUtils.register(context, GRAVITIUM_CRYSTAL_BLOB, configuredFeatures.getOrThrow(ModConfiguredFeatures.GRAVITIUM_CRYSTAL_BLOB),
+                CountPlacement.of(10),
                 InSquarePlacement.spread(),
-                PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                HeightRangePlacement.uniform(VerticalAnchor.absolute(0), VerticalAnchor.absolute(128)),
                 BiomeFilter.biome());
 
-        PlacementUtils.register(context, RED_TERRACOTTA_BLOB, configuredFeatures.getOrThrow(ModConfiguredFeatures.RED_TERRACOTTA_BLOB),
-                CountPlacement.of(UniformInt.of(32, 48)),
+        // the surface ones start on the island top; the hanging ones scan down from it to the underside
+        PlacementUtils.register(context, LARGE_GRAVITIUM, configuredFeatures.getOrThrow(ModConfiguredFeatures.LARGE_GRAVITIUM),
+                CountPlacement.of(UniformInt.of(0, 2)),
                 InSquarePlacement.spread(),
-                PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome());
 
-        PlacementUtils.register(context, AMBER_DEPOSIT_BLOB, configuredFeatures.getOrThrow(ModConfiguredFeatures.AMBER_DEPOSIT_BLOB),
-                CountPlacement.of(UniformInt.of(7, 10)),
+        PlacementUtils.register(context, LARGE_GRAVITIUM_HANGING, configuredFeatures.getOrThrow(ModConfiguredFeatures.LARGE_GRAVITIUM_HANGING),
+                CountPlacement.of(UniformInt.of(0, 2)),
                 InSquarePlacement.spread(),
-                PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome());
 
-        PlacementUtils.register(context, LARGE_AMBER, configuredFeatures.getOrThrow(ModConfiguredFeatures.LARGE_AMBER),
-                CountPlacement.of(UniformInt.of(10, 48)),
+        // rarer, but common enough that nearly every valley has some of each
+        PlacementUtils.register(context, EXTRA_LARGE_GRAVITIUM, configuredFeatures.getOrThrow(ModConfiguredFeatures.EXTRA_LARGE_GRAVITIUM),
+                RarityFilter.onAverageOnceEvery(24),
                 InSquarePlacement.spread(),
-                PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome());
 
-        PlacementUtils.register(context, AMBER_BLOB, configuredFeatures.getOrThrow(ModConfiguredFeatures.AMBER_BLOB),
-                CountPlacement.of(UniformInt.of(12, 18)),
+        PlacementUtils.register(context, EXTRA_LARGE_GRAVITIUM_HANGING, configuredFeatures.getOrThrow(ModConfiguredFeatures.EXTRA_LARGE_GRAVITIUM_HANGING),
+                RarityFilter.onAverageOnceEvery(24),
                 InSquarePlacement.spread(),
-                PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome());
 
-        BlockPredicate amberClusterPredicate = BlockPredicate.matchesTag(BlockTags.AIR);
-
-        PlacementUtils.register(context, AMBER_CLUSTER, configuredFeatures.getOrThrow(ModConfiguredFeatures.AMBER_CLUSTER),
-                CountPlacement.of(UniformInt.of(80, 128)),
+        // nyxite formations: the same frequencies as the gravitium ones
+        PlacementUtils.register(context, LARGE_NYXITE, configuredFeatures.getOrThrow(ModConfiguredFeatures.LARGE_NYXITE),
+                CountPlacement.of(UniformInt.of(0, 2)),
                 InSquarePlacement.spread(),
-                PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
-                CountPlacement.of(UniformInt.of(3, 6)),
-                RandomOffsetPlacement.ofTriangle(2, 1),
-                BlockPredicateFilter.forPredicate(amberClusterPredicate),
+                PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome());
 
-        PlacementUtils.register(context, RESIN_LAYER_BLOB, configuredFeatures.getOrThrow(ModConfiguredFeatures.RESIN_LAYER_BLOB),
-                CountPlacement.of(UniformInt.of(40, 64)),
+        PlacementUtils.register(context, LARGE_NYXITE_HANGING, configuredFeatures.getOrThrow(ModConfiguredFeatures.LARGE_NYXITE_HANGING),
+                CountPlacement.of(UniformInt.of(0, 2)),
                 InSquarePlacement.spread(),
-                PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
+                PlacementUtils.HEIGHTMAP,
+                BiomeFilter.biome());
+
+        PlacementUtils.register(context, EXTRA_LARGE_NYXITE, configuredFeatures.getOrThrow(ModConfiguredFeatures.EXTRA_LARGE_NYXITE),
+                RarityFilter.onAverageOnceEvery(24),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP,
+                BiomeFilter.biome());
+
+        PlacementUtils.register(context, EXTRA_LARGE_NYXITE_HANGING, configuredFeatures.getOrThrow(ModConfiguredFeatures.EXTRA_LARGE_NYXITE_HANGING),
+                RarityFilter.onAverageOnceEvery(24),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome());
     }
 
-    private static void registerWallFan(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures,
-            ResourceKey<PlacedFeature> placedKey, ResourceKey<ConfiguredFeature<?, ?>> configuredKey, Direction facing) {
+    private static void registerWallFan(BootstrapContext<PlacedFeature> context, HolderGetter<Feature> configuredFeatures,
+            ResourceKey<PlacedFeature> placedKey, ResourceKey<Feature> configuredKey, Direction facing) {
 
         BlockPredicate survivalPredicate = BlockPredicate.allOf(
                 BlockPredicate.matchesTag(BlockTags.AIR),
-                BlockPredicate.wouldSurvive(
+                new WouldSurvivePredicate(Vec3i.ZERO, 
                         ModBlocks.SHIMMERBLOOM_WALL_FAN.get().defaultBlockState()
                                 .setValue(BaseCoralWallFanBlock.FACING, facing)
-                                .setValue(BaseCoralPlantTypeBlock.WATERLOGGED, false),
-                        BlockPos.ZERO));
+                                .setValue(BaseCoralPlantTypeBlock.WATERLOGGED, false)));
 
         PlacementModifier[] modifiers = {
                 CountPlacement.of(UniformInt.of(90, 144)),
                 InSquarePlacement.spread(),
                 PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
                 CountPlacement.of(UniformInt.of(6, 10)),
-                RandomOffsetPlacement.ofTriangle(2, 1),
+                OffsetPlacement.ofTriangle(2, 1),
                 BlockPredicateFilter.forPredicate(survivalPredicate),
                 BiomeFilter.biome()
         };
@@ -240,24 +312,23 @@ public class ModPlacedFeatures {
         PlacementUtils.register(context, placedKey, configuredFeatures.getOrThrow(configuredKey), modifiers);
     }
 
-    private static void registerStemFan(BootstrapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures,
-            ResourceKey<PlacedFeature> placedKey, ResourceKey<ConfiguredFeature<?, ?>> configuredKey, Direction facing) {
+    private static void registerStemFan(BootstrapContext<PlacedFeature> context, HolderGetter<Feature> configuredFeatures,
+            ResourceKey<PlacedFeature> placedKey, ResourceKey<Feature> configuredKey, Direction facing) {
 
         BlockPredicate survivalPredicate = BlockPredicate.allOf(
                 BlockPredicate.matchesTag(BlockTags.AIR),
-                BlockPredicate.matchesBlocks(facing.getOpposite().getUnitVec3i(), ModBlocks.PURPLE_MUSHROOM_STEM.get()),
-                BlockPredicate.wouldSurvive(
+                BlockPredicate.matchesBlocks(facing.getOpposite().getUnitVec3i(), List.of(ModBlocks.PURPLE_MUSHROOM_STEM.get())),
+                new WouldSurvivePredicate(Vec3i.ZERO, 
                         ModBlocks.SHIMMERBLOOM_WALL_FAN.get().defaultBlockState()
                                 .setValue(BaseCoralWallFanBlock.FACING, facing)
-                                .setValue(BaseCoralPlantTypeBlock.WATERLOGGED, false),
-                        BlockPos.ZERO));
+                                .setValue(BaseCoralPlantTypeBlock.WATERLOGGED, false)));
 
         PlacementModifier[] modifiers = {
                 CountPlacement.of(UniformInt.of(200, 260)),
                 InSquarePlacement.spread(),
                 PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT,
                 CountPlacement.of(UniformInt.of(1, 4)),
-                RandomOffsetPlacement.ofTriangle(1, 2),
+                OffsetPlacement.ofTriangle(1, 2),
                 BlockPredicateFilter.forPredicate(survivalPredicate),
                 BiomeFilter.biome()
         };

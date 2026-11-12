@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_prismyte": {
+      "conditions": {
+        "items": [
+          {
+            "items": "chromacore:prismyte"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "chromacore:prismyte_block_from_gems"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_prismyte"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "chromacore:prismyte_block_from_gems"
+    ]
+  }
+}

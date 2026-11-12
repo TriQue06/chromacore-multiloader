@@ -1,0 +1,17 @@
+package net.trique.chromacore.client.spell;
+
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+
+/** Shared by the phoenix spell, aura and rebirth renderers. */
+public class PhoenixRenderState extends EntityRenderState {
+    /** Ticks since the effect started, including partial tick. */
+    public float age;
+    public float yRot;
+    /** Aura only: where the host is, relative to the aura entity, and its size. */
+    public boolean hasHost;
+    public float hostX;
+    public float hostY;
+    public float hostZ;
+    public float hostWidth;
+    public float hostHeight;
+}

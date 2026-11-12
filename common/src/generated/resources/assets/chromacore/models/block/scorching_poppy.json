@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross_emissive",
+  "textures": {
+    "cross": "chromacore:block/scorching_poppy",
+    "cross_emissive": "chromacore:block/scorching_poppy_emissive"
+  }
+}

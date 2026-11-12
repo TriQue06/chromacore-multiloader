@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:simple_block",
+  "schedule_tick": true,
+  "to_place": {
+    "id": "chromacore:shimmerbloom_wall_fan",
+    "properties": {
+      "facing": "north",
+      "sneezing": "false",
+      "waterlogged": "false"
+    }
+  }
+}

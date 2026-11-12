@@ -1,9 +1,11 @@
 package net.trique.chromacore.platform.services;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -23,11 +25,13 @@ public interface IRegistryHelper {
 
     Supplier<CreativeModeTab> registerCreativeTab(String id, Component title, Supplier<ItemStack> icon, List<Supplier<? extends ItemLike>> items);
 
-    <T extends Feature<?>> Supplier<T> registerFeature(String id, Supplier<T> feature);
+    <T extends Feature> Supplier<MapCodec<T>> registerFeatureType(String id, Supplier<MapCodec<T>> codec);
 
     <T extends MobEffect> Supplier<T> registerMobEffect(String id, Supplier<T> effect);
 
     <T extends ParticleType<?>> Supplier<T> registerParticleType(String id, Supplier<T> type);
 
     <T extends Entity> Supplier<EntityType<T>> registerEntityType(String id, Supplier<EntityType<T>> type);
+
+    Supplier<SoundEvent> registerSoundEvent(String id, Supplier<SoundEvent> sound);
 }

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "chromacore:block/nyxite_block_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "chromacore:block/nyxite_block"
+    },
+    "axis=z": {
+      "model": "chromacore:block/nyxite_block_horizontal",
+      "x": 90
+    }
+  }
+}

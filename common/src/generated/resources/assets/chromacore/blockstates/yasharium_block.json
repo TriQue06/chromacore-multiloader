@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chromacore:block/yasharium_block"
+    }
+  }
+}

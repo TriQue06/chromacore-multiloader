@@ -1,8 +1,12 @@
 package net.trique.chromacore.registry;
 
 import net.trique.chromacore.Constants;
+import net.trique.chromacore.effect.CalmShimmerMobEffect;
+import net.trique.chromacore.effect.PhoenixEffect;
 import net.trique.chromacore.effect.ShimmerMobEffect;
 import net.trique.chromacore.platform.Services;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -21,9 +25,7 @@ public class ModMobEffects {
                     .addAttributeModifier(Attributes.ATTACK_SPEED,
                             Identifier.fromNamespaceAndPath(Constants.MOD_ID,"effect.shimmer.attack_speed"),
                             0.33, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-                    .addAttributeModifier(Attributes.SCALE,
-                            Identifier.fromNamespaceAndPath(Constants.MOD_ID,"effect.shimmer.scale"),
-                            0.33, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+                    // SCALE (+33%) is not a static modifier: ShimmerMobEffect grows it in over 1.5 s
                     .addAttributeModifier(Attributes.BLOCK_INTERACTION_RANGE,
                             Identifier.fromNamespaceAndPath(Constants.MOD_ID,"effect.shimmer.block_interaction_range"),
                             1.5, AttributeModifier.Operation.ADD_VALUE)
@@ -36,6 +38,22 @@ public class ModMobEffects {
                     .addAttributeModifier(Attributes.JUMP_STRENGTH,
                             Identifier.fromNamespaceAndPath(Constants.MOD_ID,"effect.shimmer.jump_strength"),
                             0.33, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+
+    /** Given by shimmerbloom sneezes; regeneration, strength and growth all scale with its level. */
+    public static final Supplier<MobEffect> CALM_SHIMMER = Services.REGISTRY.registerMobEffect("calm_shimmer",
+            () -> new CalmShimmerMobEffect(MobEffectCategory.BENEFICIAL, 0x99B4FD)
+                    // Strength gives +3 per level; three times the level -> +9 per level (scaled by level)
+                    .addAttributeModifier(Attributes.ATTACK_DAMAGE,
+                            Identifier.fromNamespaceAndPath(Constants.MOD_ID, "effect.calm_shimmer.attack_damage"),
+                            9.0, AttributeModifier.Operation.ADD_VALUE));
+
+
+    public static final Supplier<MobEffect> PHOENIX = Services.REGISTRY.registerMobEffect("phoenix", PhoenixEffect::new);
+
+
+    public static Holder<MobEffect> holder(Supplier<MobEffect> effect) {
+        return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect.get());
+    }
 
     public static void init() {
     }

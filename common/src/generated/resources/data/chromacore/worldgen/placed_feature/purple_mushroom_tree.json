@@ -31,9 +31,7 @@
         "predicates": [
           {
             "type": "minecraft:would_survive",
-            "state": {
-              "Name": "chromacore:purple_mushroom"
-            }
+            "state": "chromacore:purple_mushroom"
           },
           {
             "type": "minecraft:solid",

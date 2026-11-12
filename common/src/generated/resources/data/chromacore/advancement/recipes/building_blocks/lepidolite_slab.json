@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chromacore:lepidolite_slab"
+        "recipes": "chromacore:lepidolite_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chromacore:chiseled_lepidolite"
+        "recipes": "chromacore:chiseled_lepidolite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

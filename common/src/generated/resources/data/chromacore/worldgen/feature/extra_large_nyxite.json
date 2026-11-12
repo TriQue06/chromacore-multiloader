@@ -1,0 +1,14 @@
+{
+  "type": "chromacore:large_gravitium",
+  "center_height": {
+    "type": "minecraft:uniform",
+    "max_inclusive": 20,
+    "min_inclusive": 16
+  },
+  "cluster": "chromacore:nyxite_cluster",
+  "column": "chromacore:nyxite_block",
+  "hanging": false,
+  "inner_cluster_chance": 0.5,
+  "outer_cluster_chance": 0.3,
+  "radius": 4
+}

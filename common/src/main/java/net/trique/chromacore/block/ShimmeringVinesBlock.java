@@ -1,6 +1,5 @@
 package net.trique.chromacore.block;
 
-import com.mojang.serialization.MapCodec;
 import net.trique.chromacore.registry.ModBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -13,16 +12,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class ShimmeringVinesBlock extends GrowingPlantHeadBlock {
 
-    public static final MapCodec<ShimmeringVinesBlock> CODEC = simpleCodec(ShimmeringVinesBlock::new);
     private static final VoxelShape SHAPE = Block.column(8.0, 9.0, 16.0);
 
     public ShimmeringVinesBlock(Properties properties) {
         super(properties, Direction.DOWN, SHAPE, false, 0.1);
-    }
-
-    @Override
-    public MapCodec<ShimmeringVinesBlock> codec() {
-        return CODEC;
     }
 
     @Override

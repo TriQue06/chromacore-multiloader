@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chromacore:celestine_block"
+        "recipes": "chromacore:celestine_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

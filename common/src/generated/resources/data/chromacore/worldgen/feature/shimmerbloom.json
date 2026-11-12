@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:simple_block",
+  "schedule_tick": true,
+  "to_place": {
+    "id": "chromacore:shimmerbloom",
+    "properties": {
+      "sneezing": "false",
+      "waterlogged": "false"
+    }
+  }
+}

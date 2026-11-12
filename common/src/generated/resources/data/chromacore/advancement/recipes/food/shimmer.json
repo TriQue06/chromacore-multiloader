@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chromacore:shimmer"
+        "recipes": "chromacore:shimmer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

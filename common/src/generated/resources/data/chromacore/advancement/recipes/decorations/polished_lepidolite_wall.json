@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chromacore:polished_lepidolite_wall"
+        "recipes": "chromacore:polished_lepidolite_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -5,8 +5,8 @@
       "type": "minecraft:count",
       "count": {
         "type": "minecraft:uniform",
-        "max_inclusive": 108,
-        "min_inclusive": 84
+        "max_inclusive": 216,
+        "min_inclusive": 168
       }
     },
     {
@@ -33,17 +33,23 @@
       }
     },
     {
-      "type": "minecraft:random_offset",
-      "xz_spread": {
+      "type": "minecraft:offset",
+      "x": {
         "type": "minecraft:trapezoid",
         "max": 2,
         "min": -2,
         "plateau": 0
       },
-      "y_spread": {
+      "y": {
         "type": "minecraft:trapezoid",
         "max": 1,
         "min": -1,
+        "plateau": 0
+      },
+      "z": {
+        "type": "minecraft:trapezoid",
+        "max": 2,
+        "min": -2,
         "plateau": 0
       }
     },
@@ -59,8 +65,9 @@
           {
             "type": "minecraft:would_survive",
             "state": {
-              "Name": "chromacore:shimmerbloom",
-              "Properties": {
+              "id": "chromacore:shimmerbloom",
+              "properties": {
+                "sneezing": "false",
                 "waterlogged": "false"
               }
             }

@@ -2,8 +2,17 @@ package net.trique.chromacore.registry;
 
 import net.trique.chromacore.Constants;
 import net.trique.chromacore.block.CelestineSpikeBlock;
+import net.trique.chromacore.block.GravitiumClusterBlock;
+import net.trique.chromacore.block.NyxiteClusterBlock;
+import net.trique.chromacore.block.YashariumOreBlock;
 import net.trique.chromacore.block.PurpleMushroomBlock;
+import net.trique.chromacore.block.ScorchstoneBlock;
+import net.trique.chromacore.block.ScorchingPoppyBlock;
+import net.trique.chromacore.block.ScorchingShrubBlock;
+import net.trique.chromacore.block.ScorchingVinesBlock;
+import net.trique.chromacore.block.ScorchingVinesPlantBlock;
 import net.trique.chromacore.block.ShimmerbloomBlock;
+import net.trique.chromacore.block.ShimmerbloomSneeze;
 import net.trique.chromacore.block.ShimmerbloomFanBlock;
 import net.trique.chromacore.block.ShimmerbloomWallFanBlock;
 import net.trique.chromacore.block.ShimmeringVinesBlock;
@@ -13,9 +22,11 @@ import net.trique.chromacore.worldgen.ModConfiguredFeatures;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.block.AmethystClusterBlock;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.HugeMushroomBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
@@ -60,11 +71,53 @@ public class ModBlocks {
     public static final Supplier<Block> SHIMMERING_VINES = register("shimmering_vines", () -> new ShimmeringVinesBlock(shimmeringVinesProperties("shimmering_vines")));
     public static final Supplier<Block> SHIMMERING_VINES_PLANT = register("shimmering_vines_plant", () -> new ShimmeringVinesPlantBlock(shimmeringVinesPlantProperties("shimmering_vines_plant")));
 
+    // Ember Caves stone: laid down by the ember_caves material rule exactly like lepidolite in the Shimmer Caves
+    public static final Supplier<Block> SCORCHSTONE = register("scorchstone", () -> new ScorchstoneBlock(BlockBehaviour.Properties.ofLegacyCopy(LEPIDOLITE.get())
+            .setId(key("scorchstone")).mapColor(MapColor.TERRACOTTA_RED)));
+
+    // Ember Caves plants: vines and shrub glow at light level 5, the poppy at 7; all only grow on scorchstone
+    public static final Supplier<Block> SCORCHING_VINES = register("scorching_vines", () -> new ScorchingVinesBlock(scorchingVinesProperties("scorching_vines", true)));
+    public static final Supplier<Block> SCORCHING_VINES_PLANT = register("scorching_vines_plant", () -> new ScorchingVinesPlantBlock(scorchingVinesProperties("scorching_vines_plant", false)));
+    public static final Supplier<Block> SCORCHING_POPPY = register("scorching_poppy", () -> new ScorchingPoppyBlock(scorchingPlantProperties("scorching_poppy", false)));
+    public static final Supplier<Block> SCORCHING_SHRUB = register("scorching_shrub", () -> new ScorchingShrubBlock(scorchingPlantProperties("scorching_shrub", true)));
+
     public static final Supplier<Block> CELESTINE_BLOCK = register("celestine_block", () -> new Block(celestineBlockProperties("celestine_block")));
     public static final Supplier<Block> CELESTINE_SPIKE = register("celestine_spike", () -> new CelestineSpikeBlock(CELESTINE_BLOCK.get().defaultBlockState(), celestineSpikeProperties("celestine_spike")));
 
-    public static final Supplier<Block> AMBER_BLOCK = register("amber_block", () -> new Block(amberBlockProperties("amber_block")));
-    public static final Supplier<Block> AMBER_CLUSTER = register("amber_cluster", () -> new AmethystClusterBlock(7.0f, 10.0f, amberClusterProperties("amber_cluster")));
+
+    public static final Supplier<Block> NYXITE_BLOCK = register("nyxite_block", () -> new RotatedPillarBlock(gemBlockProperties("nyxite_block", MapColor.TERRACOTTA_PURPLE)));
+    public static final Supplier<Block> VENOMYTE_BLOCK = register("venomyte_block", () -> new Block(gemBlockProperties("venomyte_block", MapColor.COLOR_GREEN)));
+    public static final Supplier<Block> PHOENIXTONE_BLOCK = register("phoenixtone_block", () -> new Block(gemBlockProperties("phoenixtone_block", MapColor.COLOR_ORANGE)));
+    public static final Supplier<Block> PRISMYTE_BLOCK = register("prismyte_block", () -> new Block(gemBlockProperties("prismyte_block", MapColor.DIAMOND)));
+    public static final Supplier<Block> YASHARIUM_BLOCK = register("yasharium_block", () -> new Block(gemBlockProperties("yasharium_block", MapColor.EMERALD)));
+
+    public static final Supplier<Block> GRAVITIUM_BLOCK = register("gravitium_block", () -> new RotatedPillarBlock(gravitiumCrystalProperties("gravitium_block")));
+    public static final Supplier<Block> GRAVITIUM_CLUSTER = register("gravitium_cluster", () -> new GravitiumClusterBlock(7.0F, 10.0F, gravitiumClusterProperties("gravitium_cluster")));
+    public static final Supplier<Block> NYXITE_CLUSTER = register("nyxite_cluster", () -> new NyxiteClusterBlock(7.0F, 10.0F, nyxiteClusterProperties("nyxite_cluster")));
+
+    public static final Supplier<Block> YASHARIUM_ORE = register("yasharium_ore", () -> new YashariumOreBlock(UniformInt.of(20, 40), gemVeinProperties("yasharium_ore", MapColor.STONE, 3.0f, SoundType.STONE)));
+    public static final Supplier<Block> DEEPSLATE_YASHARIUM_ORE = register("deepslate_yasharium_ore", () -> new YashariumOreBlock(UniformInt.of(20, 40), gemVeinProperties("deepslate_yasharium_ore", MapColor.DEEPSLATE, 4.5f, SoundType.DEEPSLATE)));
+
+    public static final Supplier<Block> RANDOM_GEM_VEIN = register("random_gem_vein", () -> new DropExperienceBlock(UniformInt.of(4, 8), gemVeinProperties("random_gem_vein", MapColor.STONE, 3.0f, SoundType.STONE)));
+    public static final Supplier<Block> DEEPSLATE_RANDOM_GEM_VEIN = register("deepslate_random_gem_vein", () -> new DropExperienceBlock(UniformInt.of(4, 8), gemVeinProperties("deepslate_random_gem_vein", MapColor.DEEPSLATE, 4.5f, SoundType.DEEPSLATE)));
+
+    private static BlockBehaviour.Properties gemBlockProperties(String id, MapColor color) {
+        return BlockBehaviour.Properties.of()
+                .setId(key(id))
+                .mapColor(color)
+                .strength(5.0F, 6.0F)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.METAL);
+    }
+
+    private static BlockBehaviour.Properties gemVeinProperties(String id, MapColor color, float hardness, SoundType sound) {
+        return BlockBehaviour.Properties.of()
+                .setId(key(id))
+                .mapColor(color)
+                .strength(hardness, 3.0F)
+                .requiresCorrectToolForDrops()
+                .sound(sound);
+    }
 
     private static BlockBehaviour.Properties shimmerProperties(String id) {
         return BlockBehaviour.Properties.of()
@@ -75,7 +128,7 @@ public class ModBlocks {
                 .noCollision()
                 .sound(SoundType.FUNGUS)
                 .strength(0.1f)
-                .lightLevel(state -> 6);
+                .lightLevel(ShimmerbloomSneeze::lightLevel);
     }
 
     private static BlockBehaviour.Properties shimmeringVinesProperties(String id) {
@@ -86,7 +139,7 @@ public class ModBlocks {
                 .noCollision()
                 .instabreak()
                 .sound(SoundType.WEEPING_VINES)
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .lightLevel(state -> 2);
     }
 
@@ -97,8 +150,36 @@ public class ModBlocks {
                 .noCollision()
                 .instabreak()
                 .sound(SoundType.WEEPING_VINES)
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .lightLevel(state -> 2);
+    }
+
+    private static final int SCORCHING_LIGHT = 5;
+    private static final int SCORCHING_POPPY_LIGHT = 7;
+
+    private static BlockBehaviour.Properties scorchingVinesProperties(String id, boolean head) {
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
+                .setId(key(id))
+                .mapColor(MapColor.FIRE)
+                .noCollision()
+                .instabreak()
+                .sound(SoundType.WEEPING_VINES)
+                .pushReaction(PushReaction.POPPED)
+                .lightLevel(state -> SCORCHING_LIGHT);
+        return head ? properties.randomTicks() : properties;
+    }
+
+    private static BlockBehaviour.Properties scorchingPlantProperties(String id, boolean replaceable) {
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
+                .setId(key(id))
+                .mapColor(MapColor.FIRE)
+                .noCollision()
+                .instabreak()
+                .sound(replaceable ? SoundType.NETHER_SPROUTS : SoundType.GRASS)
+                .offsetType(BlockBehaviour.OffsetType.XZ)
+                .pushReaction(PushReaction.POPPED)
+                .lightLevel(state -> replaceable ? SCORCHING_LIGHT : SCORCHING_POPPY_LIGHT);
+        return replaceable ? properties.replaceable() : properties;
     }
 
     private static BlockBehaviour.Properties shimmerlightProperties(String id) {
@@ -118,7 +199,7 @@ public class ModBlocks {
                 .randomTicks()
                 .instabreak()
                 .sound(SoundType.GRASS)
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .lightLevel(state -> 1);
     }
 
@@ -144,32 +225,42 @@ public class ModBlocks {
                 .strength(1.5f, 3.0f)
                 .dynamicShape()
                 .offsetType(OffsetType.XZ)
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .isRedstoneConductor((state, level, pos) -> false)
                 .lightLevel(state -> 2);
     }
 
-    private static BlockBehaviour.Properties amberBlockProperties(String id) {
+    private static BlockBehaviour.Properties gravitiumCrystalProperties(String id) {
         return BlockBehaviour.Properties.of()
                 .setId(key(id))
-                .mapColor(MapColor.COLOR_ORANGE)
-                .instrument(NoteBlockInstrument.BASEDRUM)
-                .sound(SoundType.AMETHYST_CLUSTER)
+                .mapColor(MapColor.COLOR_PURPLE)
+                .sound(SoundType.AMETHYST)
                 .requiresCorrectToolForDrops()
-                .strength(1.5f, 1.0f)
-                .lightLevel(state -> 6);
+                .strength(1.5F, 6.0F);
     }
 
-    private static BlockBehaviour.Properties amberClusterProperties(String id) {
+    private static BlockBehaviour.Properties gravitiumClusterProperties(String id) {
         return BlockBehaviour.Properties.of()
                 .setId(key(id))
-                .mapColor(MapColor.COLOR_ORANGE)
+                .mapColor(MapColor.COLOR_PURPLE)
                 .forceSolidOn()
                 .noOcclusion()
                 .sound(SoundType.AMETHYST_CLUSTER)
-                .strength(1.5f)
-                .lightLevel(state -> 5)
-                .pushReaction(PushReaction.DESTROY);
+                .strength(1.5F)
+                .pushReaction(PushReaction.POPPED)
+                .lightLevel(state -> 5);
+    }
+
+    private static BlockBehaviour.Properties nyxiteClusterProperties(String id) {
+        return BlockBehaviour.Properties.of()
+                .setId(key(id))
+                .mapColor(MapColor.TERRACOTTA_PURPLE)
+                .forceSolidOn()
+                .noOcclusion()
+                .sound(SoundType.AMETHYST_CLUSTER)
+                .strength(1.5F)
+                .pushReaction(PushReaction.POPPED)
+                .lightLevel(state -> 5);
     }
 
     private static BlockBehaviour.Properties hugeMushroomProperties(String id) {

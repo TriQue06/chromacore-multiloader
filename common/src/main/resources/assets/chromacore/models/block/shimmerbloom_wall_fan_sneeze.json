@@ -1,0 +1,97 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "chromacore:block/shimmerbloom_fan_sneeze",
+    "fan": "chromacore:block/shimmerbloom_fan_sneeze"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        8,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          14
+        ],
+        "axis": "x",
+        "angle": 22.5,
+        "rescale": true
+      },
+      "shade_direction_override": "up",
+      "light_emission": 15,
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fan"
+        },
+        "down": {
+          "uv": [
+            16,
+            16,
+            0,
+            0
+          ],
+          "texture": "#fan"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          14
+        ],
+        "axis": "x",
+        "angle": -22.5,
+        "rescale": true
+      },
+      "shade_direction_override": "up",
+      "light_emission": 15,
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#fan"
+        },
+        "down": {
+          "uv": [
+            16,
+            16,
+            0,
+            0
+          ],
+          "texture": "#fan"
+        }
+      }
+    }
+  ]
+}

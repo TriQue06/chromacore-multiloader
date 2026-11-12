@@ -2,33 +2,29 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
+          "modifier": [
             {
-              "block": "chromacore:lepidolite_brick_slab",
-              "condition": "minecraft:block_state_property",
-              "properties": {
-                "type": "double"
-              }
-            }
-          ],
-          "functions": [
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "chromacore:lepidolite_brick_slab",
+                "state": {
+                  "type": "double"
+                }
+              },
+              "count": 2
+            },
             {
-              "count": 2.0,
-              "function": "minecraft:set_count"
+              "type": "minecraft:explosion_decay"
             }
           ],
           "name": "chromacore:lepidolite_brick_slab"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "chromacore:blocks/lepidolite_brick_slab"

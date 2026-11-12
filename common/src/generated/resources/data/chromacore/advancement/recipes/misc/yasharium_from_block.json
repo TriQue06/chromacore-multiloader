@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "chromacore:yasharium_from_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_yasharium_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "chromacore:yasharium_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_yasharium_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "chromacore:yasharium_from_block"
+    ]
+  }
+}

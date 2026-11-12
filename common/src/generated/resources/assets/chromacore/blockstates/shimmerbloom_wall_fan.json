@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=east": {
+    "facing=east,sneezing=false": {
       "model": "chromacore:block/shimmerbloom_wall_fan",
       "y": 90
     },
-    "facing=north": {
+    "facing=east,sneezing=true": {
+      "model": "chromacore:block/shimmerbloom_wall_fan_sneeze",
+      "y": 90
+    },
+    "facing=north,sneezing=false": {
       "model": "chromacore:block/shimmerbloom_wall_fan"
     },
-    "facing=south": {
+    "facing=north,sneezing=true": {
+      "model": "chromacore:block/shimmerbloom_wall_fan_sneeze"
+    },
+    "facing=south,sneezing=false": {
       "model": "chromacore:block/shimmerbloom_wall_fan",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,sneezing=true": {
+      "model": "chromacore:block/shimmerbloom_wall_fan_sneeze",
+      "y": 180
+    },
+    "facing=west,sneezing=false": {
       "model": "chromacore:block/shimmerbloom_wall_fan",
+      "y": 270
+    },
+    "facing=west,sneezing=true": {
+      "model": "chromacore:block/shimmerbloom_wall_fan_sneeze",
       "y": 270
     }
   }

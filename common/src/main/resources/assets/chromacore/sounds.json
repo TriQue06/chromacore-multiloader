@@ -1,0 +1,288 @@
+{
+  "item.celestine_wand.channel": {
+    "subtitle": "subtitles.chromacore.item.celestine_wand.channel",
+    "sounds": [
+      {
+        "name": "chromacore:celestine/wand_channel"
+      }
+    ]
+  },
+  "spell.celestine.awaken": {
+    "subtitle": "subtitles.chromacore.spell.celestine.awaken",
+    "sounds": [
+      {
+        "name": "chromacore:celestine/awaken"
+      }
+    ]
+  },
+  "spell.celestine.surge": {
+    "subtitle": "subtitles.chromacore.spell.celestine.surge",
+    "sounds": [
+      {
+        "name": "chromacore:celestine/surge"
+      }
+    ]
+  },
+  "spell.celestine.release": {
+    "subtitle": "subtitles.chromacore.spell.celestine.release",
+    "sounds": [
+      {
+        "name": "chromacore:celestine/release"
+      }
+    ]
+  },
+  "spell.celestine.serenity": {
+    "subtitle": "subtitles.chromacore.spell.celestine.serenity",
+    "sounds": [
+      {
+        "name": "chromacore:celestine/serenity",
+        "stream": true
+      }
+    ]
+  },
+  "spell.celestine.music": {
+    "subtitle": "subtitles.chromacore.spell.celestine.music",
+    "sounds": [
+      {
+        "name": "chromacore:celestine/ritual_music",
+        "stream": true
+      }
+    ]
+  },
+  "effect.shimmer.onset": {
+    "subtitle": "subtitles.chromacore.effect.shimmer.onset",
+    "sounds": [
+      {
+        "name": "chromacore:shimmer/onset",
+        "volume": 0.85
+      }
+    ]
+  },
+  "effect.shimmer.music": {
+    "subtitle": "subtitles.chromacore.effect.shimmer.music",
+    "sounds": [
+      {
+        "name": "chromacore:shimmer/music",
+        "volume": 0.5,
+        "stream": true
+      }
+    ]
+  },
+  "effect.shimmer.heartbeat": {
+    "subtitle": "subtitles.chromacore.effect.shimmer.heartbeat",
+    "sounds": [
+      {
+        "name": "chromacore:shimmer/heartbeat",
+        "volume": 0.9
+      }
+    ]
+  },
+  "effect.shimmer.whispers": {
+    "subtitle": "subtitles.chromacore.effect.shimmer.whispers",
+    "sounds": [
+      {
+        "name": "chromacore:shimmer/whispers"
+      }
+    ]
+  },
+  "effect.shimmer.scream": {
+    "subtitle": "subtitles.chromacore.effect.shimmer.scream",
+    "sounds": [
+      {
+        "name": "chromacore:shimmer/scream",
+        "volume": 0.7
+      }
+    ]
+  },
+  "effect.shimmer.glitch": {
+    "subtitle": "subtitles.chromacore.effect.shimmer.glitch",
+    "sounds": [
+      {
+        "name": "chromacore:shimmer/glitch",
+        "volume": 0.75
+      }
+    ]
+  },
+  "effect.shimmer.blast": {
+    "subtitle": "subtitles.chromacore.effect.shimmer.blast",
+    "sounds": [
+      {
+        "name": "chromacore:shimmer/blast",
+        "volume": 0.8
+      }
+    ]
+  },
+  "effect.shimmer.blackout": {
+    "subtitle": "subtitles.chromacore.effect.shimmer.blackout",
+    "sounds": [
+      {
+        "name": "chromacore:shimmer/blackout",
+        "volume": 0.9
+      }
+    ]
+  },
+  "effect.shimmer.end": {
+    "subtitle": "subtitles.chromacore.effect.shimmer.end",
+    "sounds": [
+      {
+        "name": "chromacore:shimmer/end"
+      }
+    ]
+  },
+  "block.shimmerbloom.sneeze": {
+    "subtitle": "subtitles.chromacore.block.shimmerbloom.sneeze",
+    "sounds": [
+      {
+        "name": "chromacore:shimmerbloom/sneeze1",
+        "attenuation_distance": 14
+      },
+      {
+        "name": "chromacore:shimmerbloom/sneeze2",
+        "attenuation_distance": 14
+      },
+      {
+        "name": "chromacore:shimmerbloom/sneeze3",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "item.phoenix_wand.channel": {
+    "subtitle": "subtitles.chromacore.item.phoenix_wand.channel",
+    "sounds": [
+      {
+        "name": "chromacore:phoenix/wand_channel"
+      }
+    ]
+  },
+  "spell.phoenix.ignite": {
+    "subtitle": "subtitles.chromacore.spell.phoenix.ignite",
+    "sounds": [
+      {
+        "name": "chromacore:phoenix/ignite"
+      }
+    ]
+  },
+  "spell.phoenix.blaze": {
+    "subtitle": "subtitles.chromacore.spell.phoenix.blaze",
+    "sounds": [
+      {
+        "name": "chromacore:phoenix/blaze"
+      }
+    ]
+  },
+  "spell.phoenix.rebirth": {
+    "subtitle": "subtitles.chromacore.spell.phoenix.rebirth",
+    "sounds": [
+      {
+        "name": "chromacore:phoenix/rebirth"
+      }
+    ]
+  },
+  "spell.phoenix.embers": {
+    "subtitle": "subtitles.chromacore.spell.phoenix.embers",
+    "sounds": [
+      {
+        "name": "chromacore:phoenix/embers",
+        "stream": true
+      }
+    ]
+  },
+  "spell.phoenix.music": {
+    "subtitle": "subtitles.chromacore.spell.phoenix.music",
+    "sounds": [
+      {
+        "name": "chromacore:phoenix/ritual_music",
+        "stream": true
+      }
+    ]
+  },
+  "effect.phoenix.ambient": {
+    "subtitle": "subtitles.chromacore.effect.phoenix.ambient",
+    "sounds": [
+      {
+        "name": "chromacore:phoenix/ambient",
+        "stream": true
+      }
+    ]
+  },
+  "effect.phoenix.revive": {
+    "subtitle": "subtitles.chromacore.effect.phoenix.revive",
+    "sounds": [
+      {
+        "name": "chromacore:phoenix/revive"
+      }
+    ]
+  },
+  "block.gravitium_cluster.burst": {
+    "subtitle": "subtitles.chromacore.block.gravitium_cluster.burst",
+    "sounds": [
+      {
+        "name": "chromacore:gravitium/burst"
+      }
+    ]
+  },
+  "spell.yasharium.cast": {
+    "subtitle": "subtitles.chromacore.spell.yasharium.cast",
+    "sounds": [
+      {
+        "name": "chromacore:yasharium/cast"
+      }
+    ]
+  },
+  "spell.yasharium.burst": {
+    "subtitle": "subtitles.chromacore.spell.yasharium.burst",
+    "sounds": [
+      {
+        "name": "chromacore:yasharium/burst"
+      }
+    ]
+  },
+  "item.yasharium_wand.channel": {
+    "subtitle": "subtitles.chromacore.item.yasharium_wand.channel",
+    "sounds": [
+      {
+        "name": "chromacore:yasharium/wand_channel"
+      }
+    ]
+  },
+  "block.nyxite_cluster.burst": {
+    "subtitle": "subtitles.chromacore.block.nyxite_cluster.burst",
+    "sounds": [
+      {
+        "name": "chromacore:nyxite/burst"
+      }
+    ]
+  },
+  "item.celestine_hammer.charge": {
+    "subtitle": "subtitles.chromacore.item.celestine_hammer.charge",
+    "sounds": [
+      {
+        "name": "chromacore:celestine/hammer_charge"
+      }
+    ]
+  },
+  "item.celestine_hammer.fire": {
+    "subtitle": "subtitles.chromacore.item.celestine_hammer.fire",
+    "sounds": [
+      {
+        "name": "chromacore:celestine/hammer_fire"
+      }
+    ]
+  },
+  "entity.celestine_orb.fly": {
+    "subtitle": "subtitles.chromacore.entity.celestine_orb.fly",
+    "sounds": [
+      {
+        "name": "chromacore:celestine/orb_fly"
+      }
+    ]
+  },
+  "entity.celestine_orb.explode": {
+    "subtitle": "subtitles.chromacore.entity.celestine_orb.explode",
+    "sounds": [
+      {
+        "name": "chromacore:celestine/orb_explode"
+      }
+    ]
+  }
+}

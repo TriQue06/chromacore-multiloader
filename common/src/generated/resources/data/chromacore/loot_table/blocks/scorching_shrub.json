@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": "minecraft:tool/can_shear",
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "chromacore:scorching_shrub"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "chromacore:blocks/scorching_shrub"
+}

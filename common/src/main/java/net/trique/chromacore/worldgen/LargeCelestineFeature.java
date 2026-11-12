@@ -1,6 +1,6 @@
 package net.trique.chromacore.worldgen;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.trique.chromacore.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -8,32 +8,30 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.FloatProvider;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Column;
 import net.minecraft.world.level.levelgen.Column.Range;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.LargeDripstoneConfiguration;
+import net.minecraft.world.level.levelgen.feature.LargeDripstoneFeature;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-public class LargeCelestineFeature extends Feature<LargeDripstoneConfiguration> {
+public record LargeCelestineFeature(LargeDripstoneFeature config) implements Feature {
 
-    public LargeCelestineFeature(Codec<LargeDripstoneConfiguration> codec) {
-        super(codec);
+    public static final MapCodec<LargeCelestineFeature> CODEC = LargeDripstoneFeature.CODEC.xmap(LargeCelestineFeature::new, LargeCelestineFeature::config);
+
+    @Override
+    public MapCodec<LargeCelestineFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<LargeDripstoneConfiguration> context) {
-
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
-        LargeDripstoneConfiguration config = context.config();
-        RandomSource random = context.random();
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
 
         if (!isEmptyOrWater(level, origin)) {
             return false;
@@ -42,7 +40,7 @@ public class LargeCelestineFeature extends Feature<LargeDripstoneConfiguration> 
         Block baseBlock = ModBlocks.CELESTINE_BLOCK.get();
 
         Optional<Column> column = Column.scan(
-                level, origin, config.floorToCeilingSearchRange,
+                level, origin, config.floorToCeilingSearchRange(),
                 LargeCelestineFeature::isEmptyOrWater,
                 state -> isBase(state, baseBlock, config) || state.is(Blocks.LAVA));
 
@@ -54,16 +52,16 @@ public class LargeCelestineFeature extends Feature<LargeDripstoneConfiguration> 
             return false;
         }
 
-        int maxColumnRadiusBasedOnColumnHeight = (int) (columnRange.height() * config.maxColumnRadiusToCaveHeightRatio);
-        int maxColumnRadius = Mth.clamp(maxColumnRadiusBasedOnColumnHeight, config.columnRadius.minInclusive(), config.columnRadius.maxInclusive());
-        int radius = Mth.randomBetweenInclusive(random, config.columnRadius.minInclusive(), maxColumnRadius);
+        int maxColumnRadiusBasedOnColumnHeight = (int) (columnRange.height() * config.maxColumnRadiusToCaveHeightRatio());
+        int maxColumnRadius = Mth.clamp(maxColumnRadiusBasedOnColumnHeight, config.columnRadius().minInclusive(), config.columnRadius().maxInclusive());
+        int radius = Mth.randomBetweenInclusive(random, config.columnRadius().minInclusive(), maxColumnRadius);
 
-        LargeCrystal stalactite = makeCrystal(origin.atY(columnRange.ceiling() - 1), false, random, radius, config.stalactiteBluntness, config.heightScale, baseBlock);
-        LargeCrystal stalagmite = makeCrystal(origin.atY(columnRange.floor() + 1), true, random, radius, config.stalagmiteBluntness, config.heightScale, baseBlock);
+        LargeCrystal stalactite = makeCrystal(origin.atY(columnRange.ceiling() - 1), false, random, radius, config.stalactiteBluntness(), config.heightScale(), baseBlock);
+        LargeCrystal stalagmite = makeCrystal(origin.atY(columnRange.floor() + 1), true, random, radius, config.stalagmiteBluntness(), config.heightScale(), baseBlock);
 
         WindOffsetter wind;
         if (stalactite.isSuitableForWind(config) && stalagmite.isSuitableForWind(config)) {
-            wind = new WindOffsetter(origin.getY(), random, config.windSpeed, 16 - radius);
+            wind = new WindOffsetter(origin.getY(), random, config.windSpeed(), 16 - radius);
         } else {
             wind = WindOffsetter.noWind();
         }
@@ -86,8 +84,8 @@ public class LargeCelestineFeature extends Feature<LargeDripstoneConfiguration> 
         return new LargeCrystal(root, pointingUp, radius, bluntness.sample(random), heightScale.sample(random), baseBlock);
     }
 
-    private static boolean isBase(net.minecraft.world.level.block.state.BlockState state, Block baseBlock, LargeDripstoneConfiguration config) {
-        return state.is(baseBlock) || state.is(config.replaceableBlocks);
+    private static boolean isBase(net.minecraft.world.level.block.state.BlockState state, Block baseBlock, LargeDripstoneFeature config) {
+        return state.is(baseBlock) || state.is(config.replaceableBlocks());
     }
 
     private static boolean isEmptyOrWater(net.minecraft.world.level.block.state.BlockState state) {
@@ -226,8 +224,8 @@ public class LargeCelestineFeature extends Feature<LargeDripstoneConfiguration> 
             }
         }
 
-        private boolean isSuitableForWind(LargeDripstoneConfiguration config) {
-            return this.radius >= config.minRadiusForWind && this.bluntness >= config.minBluntnessForWind;
+        private boolean isSuitableForWind(LargeDripstoneFeature config) {
+            return this.radius >= config.minRadiusForWind() && this.bluntness >= config.minBluntnessForWind();
         }
     }
 

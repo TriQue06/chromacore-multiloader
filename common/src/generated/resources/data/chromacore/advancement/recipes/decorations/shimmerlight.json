@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "chromacore:shimmerlight"
+        "recipes": "chromacore:shimmerlight"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

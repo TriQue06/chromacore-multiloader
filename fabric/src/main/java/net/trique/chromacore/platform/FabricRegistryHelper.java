@@ -1,5 +1,6 @@
 package net.trique.chromacore.platform;
 
+import com.mojang.serialization.MapCodec;
 import net.trique.chromacore.Constants;
 import net.trique.chromacore.platform.services.IRegistryHelper;
 import net.minecraft.core.Registry;
@@ -7,6 +8,7 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -50,8 +52,8 @@ public class FabricRegistryHelper implements IRegistryHelper {
     }
 
     @Override
-    public <T extends Feature<?>> Supplier<T> registerFeature(String id, Supplier<T> feature) {
-        T value = Registry.register(BuiltInRegistries.FEATURE, Identifier.fromNamespaceAndPath(Constants.MOD_ID, id), feature.get());
+    public <T extends Feature> Supplier<MapCodec<T>> registerFeatureType(String id, Supplier<MapCodec<T>> codec) {
+        MapCodec<T> value = Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(Constants.MOD_ID, id), codec.get());
         return () -> value;
     }
 
@@ -70,6 +72,12 @@ public class FabricRegistryHelper implements IRegistryHelper {
     @Override
     public <T extends Entity> Supplier<EntityType<T>> registerEntityType(String id, Supplier<EntityType<T>> type) {
         EntityType<T> value = Registry.register(BuiltInRegistries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Constants.MOD_ID, id), type.get());
+        return () -> value;
+    }
+
+    @Override
+    public Supplier<SoundEvent> registerSoundEvent(String id, Supplier<SoundEvent> sound) {
+        SoundEvent value = Registry.register(BuiltInRegistries.SOUND_EVENT, Identifier.fromNamespaceAndPath(Constants.MOD_ID, id), sound.get());
         return () -> value;
     }
 }

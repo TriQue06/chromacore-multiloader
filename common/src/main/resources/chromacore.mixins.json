@@ -5,7 +5,11 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [],
   "client": [
-    "MixinMinecraft"
+    "MixinMinecraft",
+    "HumanoidModelMixin",
+    "FirstPersonHandsAndItemsRendererMixin",
+    "LivingEntityRenderStateMixin",
+    "LivingEntityRendererMixin"
   ],
   "server": [],
   "injectors": {
@@ -15,4 +19,3 @@
     "requireAnnotations": true
   }
 }
-

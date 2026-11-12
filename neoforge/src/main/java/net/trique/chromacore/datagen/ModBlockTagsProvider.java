@@ -52,9 +52,32 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).addAll(keys(List.of(ModBlocks.CELESTINE_BLOCK, ModBlocks.CELESTINE_SPIKE)));
         tag(BlockTags.SPELEOTHEMS).add(ModBlocks.CELESTINE_SPIKE.get().builtInRegistryHolder().key());
 
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).addAll(keys(List.of(ModBlocks.AMBER_BLOCK, ModBlocks.AMBER_CLUSTER)));
 
         tag(BlockTags.CLIMBABLE).addAll(keys(List.of(ModBlocks.SHIMMERING_VINES, ModBlocks.SHIMMERING_VINES_PLANT)));
+        tag(BlockTags.CLIMBABLE).addAll(keys(List.of(ModBlocks.SCORCHING_VINES, ModBlocks.SCORCHING_VINES_PLANT)));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.SCORCHSTONE.get().builtInRegistryHolder().key());
+        tag(BlockTags.SMALL_FLOWERS).add(ModBlocks.SCORCHING_POPPY.get().builtInRegistryHolder().key());
+        tag(BlockTags.REPLACEABLE).add(ModBlocks.SCORCHING_SHRUB.get().builtInRegistryHolder().key());
+
+        List<ResourceKey<Block>> gemBlocks = keys(List.of(
+                ModBlocks.NYXITE_BLOCK,
+                ModBlocks.VENOMYTE_BLOCK,
+                ModBlocks.PHOENIXTONE_BLOCK,
+                ModBlocks.PRISMYTE_BLOCK,
+                ModBlocks.YASHARIUM_BLOCK,
+                ModBlocks.RANDOM_GEM_VEIN,
+                ModBlocks.DEEPSLATE_RANDOM_GEM_VEIN
+        ));
+
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).addAll(keys(List.of(ModBlocks.GRAVITIUM_BLOCK, ModBlocks.GRAVITIUM_CLUSTER, ModBlocks.NYXITE_CLUSTER)));
+        tag(BlockTags.CRYSTAL_SOUND_BLOCKS).addAll(keys(List.of(ModBlocks.GRAVITIUM_BLOCK, ModBlocks.GRAVITIUM_CLUSTER, ModBlocks.NYXITE_CLUSTER)));
+
+        List<ResourceKey<Block>> yashariumOres = keys(List.of(ModBlocks.YASHARIUM_ORE, ModBlocks.DEEPSLATE_YASHARIUM_ORE));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).addAll(yashariumOres);
+        tag(BlockTags.NEEDS_STONE_TOOL).addAll(yashariumOres);
+
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).addAll(gemBlocks);
+        tag(BlockTags.NEEDS_IRON_TOOL).addAll(gemBlocks);
     }
 
     private static List<ResourceKey<Block>> keys(List<Supplier<Block>> blocks) {

@@ -16,11 +16,9 @@ import org.jspecify.annotations.Nullable;
 public class ModDamageTypes {
 
     public static final ResourceKey<DamageType> AZURE_BEAM = key("azure_beam");
-    public static final ResourceKey<DamageType> AMBER_CHARGE = key("amber_charge");
 
     public static void bootstrap(BootstrapContext<DamageType> context) {
         context.register(AZURE_BEAM, new DamageType("chromacore.azure_beam", DamageScaling.WHEN_CAUSED_BY_LIVING_NON_PLAYER, 0.1F));
-        context.register(AMBER_CHARGE, new DamageType("chromacore.amber_charge", DamageScaling.WHEN_CAUSED_BY_LIVING_NON_PLAYER, 0.1F));
     }
 
     public static DamageSource source(Level level, ResourceKey<DamageType> type, @Nullable Entity direct, @Nullable Entity causing) {

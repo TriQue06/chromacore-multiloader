@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:huge_fungus",
+  "decor_state": "chromacore:shimmerlight",
+  "hat_state": "chromacore:purple_mushroom_block",
+  "planted": true,
+  "replaceable_blocks": {
+    "type": "minecraft:matching_blocks",
+    "blocks": [
+      "chromacore:shimmerbloom",
+      "chromacore:shimmerbloom_fan",
+      "chromacore:purple_mushroom"
+    ]
+  },
+  "stem_state": "chromacore:purple_mushroom_stem",
+  "valid_base_block": "chromacore:lepidolite"
+}

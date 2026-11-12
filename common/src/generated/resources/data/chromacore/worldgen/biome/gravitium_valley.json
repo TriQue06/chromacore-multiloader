@@ -1,0 +1,64 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "monster": [
+            {
+              "type": "minecraft:enderman",
+              "count": 4,
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:dust",
+          "color": 13512159,
+          "scale": 0.8
+        },
+        "probability": 0.004
+      },
+      {
+        "particle": {
+          "type": "minecraft:reverse_portal"
+        },
+        "probability": 0.003
+      }
+    ]
+  },
+  "carvers": [],
+  "downfall": 0.5,
+  "effects": {
+    "water_color": "#3f76e4"
+  },
+  "features": [
+    [],
+    [],
+    [
+      "chromacore:extra_large_gravitium",
+      "chromacore:extra_large_gravitium_hanging",
+      "chromacore:large_gravitium",
+      "chromacore:large_gravitium_hanging",
+      "chromacore:extra_large_nyxite",
+      "chromacore:extra_large_nyxite_hanging",
+      "chromacore:large_nyxite",
+      "chromacore:large_nyxite_hanging"
+    ],
+    [],
+    [
+      "minecraft:end_gateway_return"
+    ],
+    [],
+    [
+      "chromacore:gravitium_crystal_blob"
+    ]
+  ],
+  "has_precipitation": false,
+  "temperature": 0.5
+}

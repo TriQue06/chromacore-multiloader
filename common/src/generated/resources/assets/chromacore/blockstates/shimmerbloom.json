@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "sneezing=false": {
       "model": "chromacore:block/shimmerbloom"
+    },
+    "sneezing=true": {
+      "model": "chromacore:block/shimmerbloom_sneeze"
     }
   }
 }

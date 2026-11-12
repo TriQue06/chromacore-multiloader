@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "chromacore:venomyte_block_from_gems"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_venomyte": {
+      "conditions": {
+        "items": [
+          {
+            "items": "chromacore:venomyte"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_venomyte"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "chromacore:venomyte_block_from_gems"
+    ]
+  }
+}

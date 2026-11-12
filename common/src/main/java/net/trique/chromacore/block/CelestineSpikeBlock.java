@@ -1,7 +1,5 @@
 package net.trique.chromacore.block;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
@@ -33,9 +31,6 @@ import java.util.function.Predicate;
 
 public class CelestineSpikeBlock extends SpeleothemBlock {
 
-    public static final MapCodec<CelestineSpikeBlock> CODEC = RecordCodecBuilder.mapCodec(
-            i -> i.group(BlockState.CODEC.fieldOf("block_to_grow_on").forGetter(b -> b.blockToGrowOn), propertiesCodec())
-                    .apply(i, CelestineSpikeBlock::new));
 
     private static final int MAX_SEARCH_LENGTH = 11;
     private static final float DRIP_PARTICLE_PROBABILITY_PER_ANIMATE_TICK = 0.12F;
@@ -46,11 +41,6 @@ public class CelestineSpikeBlock extends SpeleothemBlock {
 
     public CelestineSpikeBlock(BlockState blockToGrowOn, Properties properties) {
         super(blockToGrowOn, properties);
-    }
-
-    @Override
-    public MapCodec<CelestineSpikeBlock> codec() {
-        return CODEC;
     }
 
     @Override

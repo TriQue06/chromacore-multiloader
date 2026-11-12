@@ -1,0 +1,14 @@
+// 26.3	2026-11-11T20:25:48.8094271	chromacore-global/Tags for minecraft:block mod id chromacore
+abee4890c42ef7d4244a9d194a1abc7e596e7a9e data/minecraft/tags/block/climbable.json
+cdfaabfbb9d6f12614476698e4c4d882418e5f24 data/minecraft/tags/block/crystal_sound_blocks.json
+25ca06b9e666e53daa001b832cfa1fb9b2106a9d data/minecraft/tags/block/mineable/axe.json
+36fc09cc99c16d3b99abc9709191ed59e1e4bf42 data/minecraft/tags/block/mineable/pickaxe.json
+f8b6f85b8d081f3158e8eaba8963bef77c20c826 data/minecraft/tags/block/needs_iron_tool.json
+4660c2235694f62223a587ba54ea3069bc398fcf data/minecraft/tags/block/needs_stone_tool.json
+fb6abb8a1a1c4cebcf8e0eb2c6a352a48f4a8788 data/minecraft/tags/block/replaceable.json
+711a635c89ae548a1c40ea506bf3a8a85e1df5f2 data/minecraft/tags/block/slabs.json
+d557391d3facb34a90e14fa8f57cf4e4d3ed1c8e data/minecraft/tags/block/small_flowers.json
+59237944ff1f446e55c81012ab32a1d249fd021d data/minecraft/tags/block/speleothems.json
+b6fd8d34931feca51b4a7f5b078416b005f22578 data/minecraft/tags/block/stairs.json
+a204eadc697ea8c044617479f124ffb4ecbb1da6 data/minecraft/tags/block/stone_ore_replaceables.json
+f0623af5718349b007193b5d828d503871612799 data/minecraft/tags/block/walls.json
