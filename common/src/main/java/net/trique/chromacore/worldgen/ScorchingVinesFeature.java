@@ -24,7 +24,7 @@ public class ScorchingVinesFeature extends RoofVinesFeature {
         return ModBlocks.SCORCHING_VINES_PLANT.get();
     }
 
-    /** Half the shimmering vines' average length. */
+    /** Half the gleaming vines' average length. */
     @Override
     protected float lengthScale() {
         return 0.5F;

@@ -18,7 +18,7 @@ import net.trique.chromacore.registry.ModItems;
 
 /**
  * Ghost Bow: draws like a bow but fires a {@link GhostArrowEntity} that passes through blocks.
- * Uses Nyxite as ammunition (one per shot, none in creative), then goes on a short cooldown.
+ * Uses Gravitium as ammunition (one per shot, none in creative), then goes on a short cooldown.
  */
 public class GhostBowItem extends BowItem {
 
@@ -39,7 +39,7 @@ public class GhostBowItem extends BowItem {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (findNyxite(player).isEmpty() && !player.getAbilities().instabuild) {
+        if (findGravitium(player).isEmpty() && !player.getAbilities().instabuild) {
             return InteractionResult.FAIL;
         }
         player.startUsingItem(hand);
@@ -52,7 +52,7 @@ public class GhostBowItem extends BowItem {
             return false;
         }
         boolean creative = player.getAbilities().instabuild;
-        ItemStack ammo = findNyxite(player);
+        ItemStack ammo = findGravitium(player);
         if (ammo.isEmpty() && !creative) {
             return false;
         }
@@ -65,7 +65,7 @@ public class GhostBowItem extends BowItem {
 
         if (level instanceof ServerLevel server) {
             GhostArrowEntity arrow = new GhostArrowEntity(ModEntities.GHOST_ARROW.get(), player, server,
-                    new ItemStack(ModItems.NYXITE.get()), stack);
+                    new ItemStack(ModItems.GRAVITIUM.get()), stack);
             arrow.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, power * VELOCITY, INACCURACY);
             arrow.setBaseDamage(BASE_DAMAGE + BONUS_MAGIC_DAMAGE);
             arrow.setCritArrow(power >= 1.0F);
@@ -86,11 +86,11 @@ public class GhostBowItem extends BowItem {
         return true;
     }
 
-    /** First Nyxite stack in the inventory (any components), or empty. */
-    private static ItemStack findNyxite(Player player) {
+    /** First Gravitium stack in the inventory (any components), or empty. */
+    private static ItemStack findGravitium(Player player) {
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack slot = player.getInventory().getItem(i);
-            if (slot.is(ModItems.NYXITE.get())) {
+            if (slot.is(ModItems.GRAVITIUM.get())) {
                 return slot;
             }
         }

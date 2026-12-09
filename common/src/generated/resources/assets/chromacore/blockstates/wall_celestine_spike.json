@@ -1,0 +1,99 @@
+{
+  "variants": {
+    "facing=east,thickness=base": {
+      "model": "chromacore:block/celestine_spike_up_base",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,thickness=frustum": {
+      "model": "chromacore:block/celestine_spike_up_frustum",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,thickness=middle": {
+      "model": "chromacore:block/celestine_spike_up_middle",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,thickness=tip": {
+      "model": "chromacore:block/celestine_spike_up_tip",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,thickness=tip_merge": {
+      "model": "chromacore:block/celestine_spike_up_tip_merge",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,thickness=base": {
+      "model": "chromacore:block/celestine_spike_up_base",
+      "x": 90
+    },
+    "facing=north,thickness=frustum": {
+      "model": "chromacore:block/celestine_spike_up_frustum",
+      "x": 90
+    },
+    "facing=north,thickness=middle": {
+      "model": "chromacore:block/celestine_spike_up_middle",
+      "x": 90
+    },
+    "facing=north,thickness=tip": {
+      "model": "chromacore:block/celestine_spike_up_tip",
+      "x": 90
+    },
+    "facing=north,thickness=tip_merge": {
+      "model": "chromacore:block/celestine_spike_up_tip_merge",
+      "x": 90
+    },
+    "facing=south,thickness=base": {
+      "model": "chromacore:block/celestine_spike_up_base",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,thickness=frustum": {
+      "model": "chromacore:block/celestine_spike_up_frustum",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,thickness=middle": {
+      "model": "chromacore:block/celestine_spike_up_middle",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,thickness=tip": {
+      "model": "chromacore:block/celestine_spike_up_tip",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,thickness=tip_merge": {
+      "model": "chromacore:block/celestine_spike_up_tip_merge",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,thickness=base": {
+      "model": "chromacore:block/celestine_spike_up_base",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,thickness=frustum": {
+      "model": "chromacore:block/celestine_spike_up_frustum",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,thickness=middle": {
+      "model": "chromacore:block/celestine_spike_up_middle",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,thickness=tip": {
+      "model": "chromacore:block/celestine_spike_up_tip",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,thickness=tip_merge": {
+      "model": "chromacore:block/celestine_spike_up_tip_merge",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

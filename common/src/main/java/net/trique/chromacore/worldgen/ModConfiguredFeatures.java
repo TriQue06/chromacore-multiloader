@@ -47,28 +47,22 @@ public class ModConfiguredFeatures {
     public static final ResourceKey<Feature> PURPLE_MUSHROOM = key("purple_mushroom");
     public static final ResourceKey<Feature> PURPLE_MUSHROOM_TREE = key("purple_mushroom_tree");
     public static final ResourceKey<Feature> PURPLE_MUSHROOM_TREE_PLANTED = key("purple_mushroom_tree_planted");
-    public static final ResourceKey<Feature> SULFUR_BLOB = key("sulfur_blob");
     public static final ResourceKey<Feature> SAND_BLOB = key("sand_blob");
     public static final ResourceKey<Feature> CALCITE_BLOB = key("calcite_blob");
-    public static final ResourceKey<Feature> SHIMMERING_VINES = key("shimmering_vines");
+    public static final ResourceKey<Feature> GLEAMING_VINES = key("gleaming_vines");
     public static final ResourceKey<Feature> SCORCHING_VINES = key("scorching_vines");
     public static final ResourceKey<Feature> SCORCHING_POPPY = key("scorching_poppy");
     public static final ResourceKey<Feature> SCORCHING_SHRUB = key("scorching_shrub");
-    public static final ResourceKey<Feature> EMBER_STONE_BLOB = key("ember_stone_blob");
-    public static final ResourceKey<Feature> EMBER_DEEPSLATE_BLOB = key("ember_deepslate_blob");
+    public static final ResourceKey<Feature> SCORCHING_STONE_BLOB = key("scorching_stone_blob");
+    public static final ResourceKey<Feature> SCORCHING_DEEPSLATE_BLOB = key("scorching_deepslate_blob");
     public static final ResourceKey<Feature> CELESTINE_CLUSTER = key("celestine_cluster");
     public static final ResourceKey<Feature> LARGE_CELESTINE = key("large_celestine");
-    public static final ResourceKey<Feature> RANDOM_GEM_VEIN = key("random_gem_vein");
-    public static final ResourceKey<Feature> GRAVITIUM_CRYSTAL_BLOB = key("gravitium_crystal_blob");
     public static final ResourceKey<Feature> YASHARIUM_ORE = key("yasharium_ore");
+    public static final ResourceKey<Feature> PHOENIXTONE_ORE = key("phoenixtone_ore");
     public static final ResourceKey<Feature> LARGE_GRAVITIUM = key("large_gravitium");
     public static final ResourceKey<Feature> LARGE_GRAVITIUM_HANGING = key("large_gravitium_hanging");
     public static final ResourceKey<Feature> EXTRA_LARGE_GRAVITIUM = key("extra_large_gravitium");
     public static final ResourceKey<Feature> EXTRA_LARGE_GRAVITIUM_HANGING = key("extra_large_gravitium_hanging");
-    public static final ResourceKey<Feature> LARGE_NYXITE = key("large_nyxite");
-    public static final ResourceKey<Feature> LARGE_NYXITE_HANGING = key("large_nyxite_hanging");
-    public static final ResourceKey<Feature> EXTRA_LARGE_NYXITE = key("extra_large_nyxite");
-    public static final ResourceKey<Feature> EXTRA_LARGE_NYXITE_HANGING = key("extra_large_nyxite_hanging");
 
     public static void bootstrap(BootstrapContext<Feature> context) {
 
@@ -88,13 +82,8 @@ public class ModConfiguredFeatures {
         BlockPredicate treeReplaceable = BlockPredicate.matchesBlocks(
                 ModBlocks.SHIMMERBLOOM.get(), ModBlocks.SHIMMERBLOOM_FAN.get(), ModBlocks.PURPLE_MUSHROOM.get());
 
-        context.register(PURPLE_MUSHROOM_TREE, new HugeFungusFeature(
-                        ModBlocks.LEPIDOLITE.get().defaultBlockState(),
-                        ModBlocks.PURPLE_MUSHROOM_STEM.get().defaultBlockState(),
-                        ModBlocks.PURPLE_MUSHROOM_BLOCK.get().defaultBlockState(),
-                        ModBlocks.SHIMMERLIGHT.get().defaultBlockState(),
-                        treeReplaceable,
-                        false));
+        // the huge fungus plus its shimmerbloom fans and blooms (PurpleMushroomTreeFeature)
+        context.register(PURPLE_MUSHROOM_TREE, PurpleMushroomTreeFeature.INSTANCE);
 
         context.register(PURPLE_MUSHROOM_TREE_PLANTED, new HugeFungusFeature(
                         ModBlocks.LEPIDOLITE.get().defaultBlockState(),
@@ -104,30 +93,25 @@ public class ModConfiguredFeatures {
                         treeReplaceable,
                         true));
 
-        context.register(SULFUR_BLOB, new OreFeature(
-                new TagMatchTest(BlockTags.BASE_STONE_OVERWORLD),
-                Blocks.SULFUR.defaultBlockState(),
-                48));
-
         context.register(SAND_BLOB, new OreFeature(
                 new TagMatchTest(BlockTags.BASE_STONE_OVERWORLD),
                 Blocks.SAND.defaultBlockState(),
-                48));
+                60));
 
         context.register(CALCITE_BLOB, new OreFeature(
                 new TagMatchTest(BlockTags.BASE_STONE_OVERWORLD),
                 Blocks.CALCITE.defaultBlockState(),
                 48));
 
-        context.register(SHIMMERING_VINES, new ShimmeringVinesFeature());
+        context.register(GLEAMING_VINES, new GleamingVinesFeature());
 
-        // Ember Caves: the cave is scorchstone and blackstone (material_rule/ember_caves.json); big blobs of stone and
+        // Scorching Caves: the cave is scorchstone and blackstone (material_rule/scorching_caves.json); big blobs of stone and
         // deepslate are carved back into it, and vanilla's own ore features fill those blobs.
         context.register(SCORCHING_VINES, new ScorchingVinesFeature());
         context.register(SCORCHING_POPPY, new SimpleBlockFeature(BlockStateProvider.of(ModBlocks.SCORCHING_POPPY.get().defaultBlockState())));
         context.register(SCORCHING_SHRUB, new SimpleBlockFeature(BlockStateProvider.of(ModBlocks.SCORCHING_SHRUB.get().defaultBlockState())));
-        context.register(EMBER_STONE_BLOB, new OreFeature(new BlockMatchTest(Blocks.BLACKSTONE), Blocks.STONE.defaultBlockState(), 64));
-        context.register(EMBER_DEEPSLATE_BLOB, new OreFeature(new BlockMatchTest(Blocks.BLACKSTONE), Blocks.DEEPSLATE.defaultBlockState(), 64));
+        context.register(SCORCHING_STONE_BLOB, new OreFeature(new BlockMatchTest(Blocks.BLACKSTONE), Blocks.STONE.defaultBlockState(), 64));
+        context.register(SCORCHING_DEEPSLATE_BLOB, new OreFeature(new BlockMatchTest(Blocks.BLACKSTONE), Blocks.DEEPSLATE.defaultBlockState(), 64));
 
         HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
 
@@ -164,35 +148,22 @@ public class ModConfiguredFeatures {
 
         // ---------------------------------------------------------------- Gravitium Valley (End)
 
-        // gravitium crystal veins through the end stone, as citrine crystal blobs are in their caves
-        context.register(GRAVITIUM_CRYSTAL_BLOB, new OreFeature(new BlockMatchTest(Blocks.END_STONE),
-                ModBlocks.GRAVITIUM_BLOCK.get().defaultBlockState(), 20));
-        // Large Citrine proportions: centre 5-6, edges 3-4, corners 1-2; half the edges and a quarter of the corners tipped
+        // large formations of gravitium, tipped with gravitium clusters
         BlockState gravitium = ModBlocks.GRAVITIUM_BLOCK.get().defaultBlockState();
         BlockState gravitiumCluster = ModBlocks.GRAVITIUM_CLUSTER.get().defaultBlockState();
         context.register(LARGE_GRAVITIUM, new LargeGravitiumFeature(gravitium, gravitiumCluster, false, 1, UniformInt.of(5, 6), 0.5F, 0.25F));
         context.register(LARGE_GRAVITIUM_HANGING, new LargeGravitiumFeature(gravitium, gravitiumCluster, true, 1, UniformInt.of(5, 6), 0.5F, 0.25F));
-        // three times as wide and tall: a 9x9 footprint with a 16-20 block spire
         context.register(EXTRA_LARGE_GRAVITIUM, new LargeGravitiumFeature(gravitium, gravitiumCluster, false, 4, UniformInt.of(16, 20), 0.5F, 0.3F));
         context.register(EXTRA_LARGE_GRAVITIUM_HANGING, new LargeGravitiumFeature(gravitium, gravitiumCluster, true, 4, UniformInt.of(16, 20), 0.5F, 0.3F));
-        // the same formations in nyxite, tipped with nyxite clusters
-        BlockState nyxite = ModBlocks.NYXITE_BLOCK.get().defaultBlockState();
-        BlockState nyxiteCluster = ModBlocks.NYXITE_CLUSTER.get().defaultBlockState();
-        context.register(LARGE_NYXITE, new LargeGravitiumFeature(nyxite, nyxiteCluster, false, 1, UniformInt.of(5, 6), 0.5F, 0.25F));
-        context.register(LARGE_NYXITE_HANGING, new LargeGravitiumFeature(nyxite, nyxiteCluster, true, 1, UniformInt.of(5, 6), 0.5F, 0.25F));
-        context.register(EXTRA_LARGE_NYXITE, new LargeGravitiumFeature(nyxite, nyxiteCluster, false, 4, UniformInt.of(16, 20), 0.5F, 0.3F));
-        context.register(EXTRA_LARGE_NYXITE_HANGING, new LargeGravitiumFeature(nyxite, nyxiteCluster, true, 4, UniformInt.of(16, 20), 0.5F, 0.3F));
 
-        // iron-sized veins (9) of yasharium, only added to the Lush Caves
-        context.register(YASHARIUM_ORE, new OreFeature(List.of(
-                new BlockReplacement(new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES), ModBlocks.YASHARIUM_ORE.get().defaultBlockState()),
-                new BlockReplacement(new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES), ModBlocks.DEEPSLATE_YASHARIUM_ORE.get().defaultBlockState())),
-                9));
+        // iron-sized veins of phoenixtone, only inside scorchstone (so only in the Scorching Caves)
+        context.register(PHOENIXTONE_ORE, new OreFeature(new BlockMatchTest(ModBlocks.SCORCHSTONE.get()), ModBlocks.PHOENIXTONE_ORE.get().defaultBlockState(), 10));
 
-        context.register(RANDOM_GEM_VEIN, new OreFeature(List.of(
-                new BlockReplacement(new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES), ModBlocks.RANDOM_GEM_VEIN.get().defaultBlockState()),
-                new BlockReplacement(new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES), ModBlocks.DEEPSLATE_RANDOM_GEM_VEIN.get().defaultBlockState())),
-                5));
+        // Yasharium veins grow exclusively in the Yasharite bands.
+        context.register(YASHARIUM_ORE, new YashariumOreFeature(List.of(
+                new BlockReplacement(new BlockMatchTest(ModBlocks.YASHARITE.get()), ModBlocks.YASHARIUM_ORE.get().defaultBlockState())),
+                9, 0.0F));
+
     }
 
     private static void registerUpFan(BootstrapContext<Feature> context) {

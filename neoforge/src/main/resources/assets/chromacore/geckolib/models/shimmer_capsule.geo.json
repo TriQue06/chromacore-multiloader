@@ -1,0 +1,68 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.shimmer_capsule",
+				"texture_width": 32,
+				"texture_height": 32,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 2,
+				"visible_bounds_offset": [0, 0.5, 0]
+			},
+			"bones": [
+				{
+					"name": "capsule",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "chamber",
+					"parent": "capsule",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-2.5, 0, -2.5],
+							"size": [5, 5, 5],
+							"uv": {
+								"north": {"uv": [10, 6], "uv_size": [4, 4]},
+								"east": {"uv": [6, 6], "uv_size": [4, 4]},
+								"south": {"uv": [18, 6], "uv_size": [4, 4]},
+								"west": {"uv": [14, 6], "uv_size": [4, 4]},
+								"up": {"uv": [10, 2], "uv_size": [4, 4]},
+								"down": {"uv": [14, 6], "uv_size": [4, -4]}
+							}
+						}
+					]
+				},
+				{
+					"name": "lid",
+					"parent": "capsule",
+					"pivot": [0, 7, 0],
+					"cubes": [
+						{"origin": [-3, 5, -3], "size": [6, 4, 6], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "piston",
+					"parent": "capsule",
+					"pivot": [0, 9, 0],
+					"cubes": [
+						{"origin": [-1, 9, -1], "size": [2, 4, 2], "uv": [0, 17]}
+					]
+				},
+				{
+					"name": "frame",
+					"parent": "capsule",
+					"pivot": [0, 9, 0],
+					"cubes": [
+						{"origin": [1, 9, -2], "size": [1, 5, 1], "uv": [16, 17]},
+						{"origin": [-2, 9, -2], "size": [1, 5, 1], "uv": [20, 17]},
+						{"origin": [-2, 9, 1], "size": [1, 5, 1], "uv": [8, 17]},
+						{"origin": [1, 9, 1], "size": [1, 5, 1], "uv": [12, 17]},
+						{"origin": [-3, 14, -3], "size": [6, 1, 6], "uv": [0, 10]}
+					]
+				}
+			]
+		}
+	]
+}

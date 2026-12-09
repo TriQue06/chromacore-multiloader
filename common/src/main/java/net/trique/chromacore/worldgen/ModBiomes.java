@@ -9,13 +9,10 @@ import net.minecraft.data.worldgen.placement.EndPlacements;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.attribute.AmbientParticle;
 import net.minecraft.world.attribute.EnvironmentAttributes;
-import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
@@ -28,9 +25,12 @@ import java.util.List;
 
 public class ModBiomes {
 
+    private static final int VANILLA_WATER_COLOR = 0x3F76E4;
+
     public static final ResourceKey<Biome> SHIMMER_CAVES = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "shimmer_caves"));
     public static final ResourceKey<Biome> AZURE_CAVES = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "azure_caves"));
-    public static final ResourceKey<Biome> EMBER_CAVES = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "ember_caves"));
+    public static final ResourceKey<Biome> SCORCHING_CAVES = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "scorching_caves"));
+    public static final ResourceKey<Biome> YASHAR_CAVES = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "yashar_caves"));
     public static final ResourceKey<Biome> GRAVITIUM_VALLEY = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "gravitium_valley"));
 
     public static void bootstrap(BootstrapContext<Biome> context) {
@@ -41,6 +41,7 @@ public class ModBiomes {
         bootstrapShimmerCaves(context, placedFeatures, carvers);
         bootstrapAzureCaves(context, placedFeatures, carvers);
         bootstrapEmberCaves(context, placedFeatures, carvers);
+        bootstrapYasharCaves(context, placedFeatures, carvers);
         bootstrapGravitiumValley(context, placedFeatures, carvers);
     }
 
@@ -68,13 +69,13 @@ public class ModBiomes {
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.SHIMMERBLOOM_FAN_UP);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.PURPLE_MUSHROOM);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.PURPLE_MUSHROOM_TREE);
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.SHIMMERBLOOM_NEAR_MUSHROOM);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.SHIMMERBLOOM_FAN_STEM_NORTH);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.SHIMMERBLOOM_FAN_STEM_SOUTH);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.SHIMMERBLOOM_FAN_STEM_EAST);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.SHIMMERBLOOM_FAN_STEM_WEST);
-        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ModPlacedFeatures.SULFUR_BLOB);
         generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ModPlacedFeatures.SAND_BLOB);
-        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.SHIMMERING_VINES);
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.GLEAMING_VINES);
 
         Biome biome = new Biome.BiomeBuilder()
                 .hasPrecipitation(true)
@@ -97,7 +98,6 @@ public class ModBiomes {
 
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
         BiomeDefaultFeatures.dripstoneCavesSpawns(spawns);
-        spawns.addSpawn(EntityTypes.ALLAY, MobCategory.AMBIENT, 8, UniformInt.of(1, 1));
 
         BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placedFeatures, carvers);
         BiomeDefaultFeatures.addDefaultCarversAndLakes(generation);
@@ -123,7 +123,7 @@ public class ModBiomes {
                 .downfall(0.4f)
                 .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x64ACE6))
                 .specialEffects(new BiomeSpecialEffects.Builder()
-                        .waterColor(4159204)
+                        .waterColor(VANILLA_WATER_COLOR)
                         .build())
                 .mobSpawnSettings(spawns.build())
                 .generationSettings(generation.build())
@@ -133,8 +133,8 @@ public class ModBiomes {
     }
 
     /**
-     * Ember Caves: scorchstone bands laid down exactly like lepidolite in the Shimmer Caves, and
-     * blackstone everywhere else (data/chromacore/worldgen/material_rule/ember_caves.json), so ordinary ores are rare. Big stone and deepslate blobs are put back into the blackstone first
+     * Scorching Caves: scorchstone bands laid down exactly like lepidolite in the Shimmer Caves, and
+     * blackstone everywhere else (data/chromacore/worldgen/material_rule/scorching_caves.json), so ordinary ores are rare. Big stone and deepslate blobs are put back into the blackstone first
      * (they are listed before the ores), then vanilla's own ore features fill them with stone and
      * deepslate ores as they would anywhere else. Glowing scorching vines, poppies and shrubs.
      */
@@ -149,8 +149,9 @@ public class ModBiomes {
         BiomeDefaultFeatures.addDefaultMonsterRoom(generation);
         BiomeDefaultFeatures.addDefaultSprings(generation);
 
-        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ModPlacedFeatures.EMBER_STONE_BLOB);
-        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ModPlacedFeatures.EMBER_DEEPSLATE_BLOB);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ModPlacedFeatures.SCORCHING_STONE_BLOB);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ModPlacedFeatures.PHOENIXTONE_ORE);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ModPlacedFeatures.SCORCHING_DEEPSLATE_BLOB);
         BiomeDefaultFeatures.addDefaultOres(generation);
 
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.SCORCHING_VINES);
@@ -166,7 +167,7 @@ public class ModBiomes {
                         new AmbientParticle(ParticleTypes.ASH, 0.012F),
                         new AmbientParticle(new DustParticleOptions(0xF26A1F, 0.7F), 0.006F)))
                 .specialEffects(new BiomeSpecialEffects.Builder()
-                        .waterColor(0xD8622B)
+                        .waterColor(VANILLA_WATER_COLOR)
                         .foliageColorOverride(0xC9552A)
                         .grassColorOverride(0xC9552A)
                         .build())
@@ -174,12 +175,34 @@ public class ModBiomes {
                 .generationSettings(generation.build())
                 .build();
 
-        context.register(EMBER_CAVES, biome);
+        context.register(SCORCHING_CAVES, biome);
+    }
+
+    private static void bootstrapYasharCaves(BootstrapContext<Biome> context, HolderGetter<PlacedFeature> placedFeatures, HolderGetter<WorldCarver> carvers) {
+        MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
+        BiomeDefaultFeatures.dripstoneCavesSpawns(spawns);
+
+        BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placedFeatures, carvers);
+        BiomeDefaultFeatures.addDefaultCarversAndLakes(generation);
+        BiomeDefaultFeatures.addDefaultCrystalFormations(generation);
+        BiomeDefaultFeatures.addDefaultMonsterRoom(generation);
+        BiomeDefaultFeatures.addDefaultSprings(generation);
+        BiomeDefaultFeatures.addDefaultOres(generation);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ModPlacedFeatures.YASHARIUM_ORE);
+
+        context.register(YASHAR_CAVES, new Biome.BiomeBuilder()
+                .hasPrecipitation(true)
+                .temperature(0.8F)
+                .downfall(0.7F)
+                .specialEffects(new BiomeSpecialEffects.Builder().waterColor(VANILLA_WATER_COLOR).build())
+                .mobSpawnSettings(spawns.build())
+                .generationSettings(generation.build())
+                .build());
     }
 
     /**
      * Gravitium Valley: the End version of Mythic Chasms' Citrine Caves. End highlands terrain with
-     * gravitium block veins in the end stone, Large Gravitium formations on the island tops and
+     * Large Gravitium formations on the island tops and
      * hanging from their undersides, and rarer extra-large ones. No chorus plants.
      * Placed by TerraBlender's End highlands/midlands pools (CommonClass.registerTerraBlenderRegions).
      */
@@ -190,22 +213,17 @@ public class ModBiomes {
 
         BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placedFeatures, carvers);
         generation.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, EndPlacements.END_GATEWAY_RETURN);
-        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ModPlacedFeatures.GRAVITIUM_CRYSTAL_BLOB);
         generation.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, ModPlacedFeatures.EXTRA_LARGE_GRAVITIUM);
         generation.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, ModPlacedFeatures.EXTRA_LARGE_GRAVITIUM_HANGING);
         generation.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, ModPlacedFeatures.LARGE_GRAVITIUM);
         generation.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, ModPlacedFeatures.LARGE_GRAVITIUM_HANGING);
-        generation.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, ModPlacedFeatures.EXTRA_LARGE_NYXITE);
-        generation.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, ModPlacedFeatures.EXTRA_LARGE_NYXITE_HANGING);
-        generation.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, ModPlacedFeatures.LARGE_NYXITE);
-        generation.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, ModPlacedFeatures.LARGE_NYXITE_HANGING);
 
         Biome biome = new Biome.BiomeBuilder()
                 .hasPrecipitation(false)
                 .temperature(0.5f)
                 .downfall(0.5f)
                 .setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, List.of(
-                        new AmbientParticle(new DustParticleOptions(0xCE2DDF, 0.8F), 0.004F),
+                        new AmbientParticle(new DustParticleOptions(0x79549C, 0.8F), 0.004F),
                         new AmbientParticle(ParticleTypes.REVERSE_PORTAL, 0.003F)))
                 .specialEffects(new BiomeSpecialEffects.Builder()
                         .waterColor(4159204)

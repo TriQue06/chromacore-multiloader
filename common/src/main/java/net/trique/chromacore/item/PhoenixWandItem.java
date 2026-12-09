@@ -26,8 +26,10 @@ import net.trique.chromacore.registry.ModSounds;
 
 /**
  * Phoenix Wand (the former Phoenix Charm). Hold right click: the arm draws the spiral for
- * {@link PhoenixSpellTimeline#CHANNEL_TICKS} ticks, then the Phoenix spell is cast at the caster's feet.
- * In survival each cast burns one Phoenixtone, costs durability and starts a long cooldown.
+ * {@link PhoenixSpellTimeline#CHANNEL_TICKS} ticks and the moment it is done the hold ends and the spell starts:
+ * the caster gets Phoenix, then a spinning phoenix sigil flies from the wand to every friend around, nearest first,
+ * one after another in quick succession, each giving Phoenix where it lands (see {@link PhoenixSpellEntity}).
+ * Every cast starts a cooldown; in survival it also burns one Phoenixtone and costs durability.
  */
 public class PhoenixWandItem extends Item {
 
@@ -78,11 +80,12 @@ public class PhoenixWandItem extends Item {
                     return stack;
                 }
                 fuel.shrink(1);
-                player.getCooldowns().addCooldown(stack, PhoenixSpellTimeline.COOLDOWN_TICKS);
                 stack.hurtAndBreak(1, user, user.getUsedItemHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             }
             PhoenixSpellEntity.cast(server, user);
             if (user instanceof Player player) {
+                // in creative too: the cooldown is part of the spell, not a survival cost
+                player.getCooldowns().addCooldown(stack, PhoenixSpellTimeline.COOLDOWN_TICKS);
                 player.awardStat(Stats.ITEM_USED.get(this));
             }
             user.swing(user.getUsedItemHand(), SwingAnimation.DEFAULT, true);

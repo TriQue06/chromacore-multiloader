@@ -107,7 +107,7 @@ public class ShadowstepDaggerItem extends Item {
     private ItemStack findChargeResource(Player player) {
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack s = player.getInventory().getItem(i);
-            if (s.is(ModItems.NYXITE.get())) return s;
+            if (s.is(ModItems.GRAVITIUM.get())) return s;
         }
         return ItemStack.EMPTY;
     }

@@ -17,27 +17,36 @@ import java.util.function.Supplier;
 
 public class ModMobEffects {
 
+    /** Every amount below is per level: vanilla multiplies attribute modifiers by (amplifier + 1). */
     public static final Supplier<MobEffect> SHIMMER = Services.REGISTRY.registerMobEffect("shimmer",
             () -> new ShimmerMobEffect(MobEffectCategory.BENEFICIAL, 0xB878E0)
-                    .addAttributeModifier(Attributes.ATTACK_DAMAGE,
-                            Identifier.fromNamespaceAndPath(Constants.MOD_ID,"effect.shimmer.attack_damage"),
-                            1.5, AttributeModifier.Operation.ADD_VALUE)
-                    .addAttributeModifier(Attributes.ATTACK_SPEED,
-                            Identifier.fromNamespaceAndPath(Constants.MOD_ID,"effect.shimmer.attack_speed"),
-                            0.33, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-                    // SCALE (+33%) is not a static modifier: ShimmerMobEffect grows it in over 1.5 s
-                    .addAttributeModifier(Attributes.BLOCK_INTERACTION_RANGE,
-                            Identifier.fromNamespaceAndPath(Constants.MOD_ID,"effect.shimmer.block_interaction_range"),
-                            1.5, AttributeModifier.Operation.ADD_VALUE)
-                    .addAttributeModifier(Attributes.MAX_HEALTH,
-                            Identifier.fromNamespaceAndPath(Constants.MOD_ID,"effect.shimmer.max_health"),
+                    .addAttributeModifier(Attributes.SCALE, ShimmerMobEffect.SCALE_ID,
                             1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+                    .addAttributeModifier(Attributes.BLOCK_INTERACTION_RANGE,
+                            Identifier.fromNamespaceAndPath(Constants.MOD_ID, "effect.shimmer.block_interaction_range"),
+                            0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+                    .addAttributeModifier(Attributes.ENTITY_INTERACTION_RANGE,
+                            Identifier.fromNamespaceAndPath(Constants.MOD_ID, "effect.shimmer.entity_interaction_range"),
+                            0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+                    .addAttributeModifier(Attributes.MAX_HEALTH,
+                            Identifier.fromNamespaceAndPath(Constants.MOD_ID, "effect.shimmer.max_health"),
+                            20.0, AttributeModifier.Operation.ADD_VALUE)
+                    // built-in Strength III: Strength gives +3 attack damage per level
+                    .addAttributeModifier(Attributes.ATTACK_DAMAGE,
+                            Identifier.fromNamespaceAndPath(Constants.MOD_ID, "effect.shimmer.attack_damage"),
+                            9.0, AttributeModifier.Operation.ADD_VALUE)
+                    // built-in Speed I: the same +20% movement speed as vanilla Speed (no Speed effect is given)
                     .addAttributeModifier(Attributes.MOVEMENT_SPEED,
-                            Identifier.fromNamespaceAndPath(Constants.MOD_ID,"effect.shimmer.movement_speed"),
-                            0.33, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+                            Identifier.fromNamespaceAndPath(Constants.MOD_ID, "effect.shimmer.movement_speed"),
+                            0.2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+                    // built-in Jump Boost I: vanilla Jump Boost adds 0.1 to the jump speed and 1 block of safe
+                    // fall per level (no Jump Boost effect is given)
                     .addAttributeModifier(Attributes.JUMP_STRENGTH,
-                            Identifier.fromNamespaceAndPath(Constants.MOD_ID,"effect.shimmer.jump_strength"),
-                            0.33, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+                            Identifier.fromNamespaceAndPath(Constants.MOD_ID, "effect.shimmer.jump_strength"),
+                            0.1, AttributeModifier.Operation.ADD_VALUE)
+                    .addAttributeModifier(Attributes.SAFE_FALL_DISTANCE,
+                            Identifier.fromNamespaceAndPath(Constants.MOD_ID, "effect.shimmer.safe_fall_distance"),
+                            1.0, AttributeModifier.Operation.ADD_VALUE));
 
     /** Given by shimmerbloom sneezes; regeneration, strength and growth all scale with its level. */
     public static final Supplier<MobEffect> CALM_SHIMMER = Services.REGISTRY.registerMobEffect("calm_shimmer",

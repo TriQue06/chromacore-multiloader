@@ -19,7 +19,7 @@ import net.trique.chromacore.registry.ModItems;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Ghost arrow (Ghost Bow / Nyxite): flies straight through blocks, hits the first entity in its path,
+ * Ghost arrow (Ghost Bow / Gravitium): flies straight through blocks, hits the first entity in its path,
  * and if it has hit nothing after {@link #MAX_LIFETIME_TICKS} it bursts in a small explosion that
  * hurts entities but never blocks. Never sticks, never drops, can't be picked up.
  */
@@ -144,7 +144,7 @@ public class GhostArrowEntity extends AbstractArrow {
     @Override
     protected ItemStack getDefaultPickupItem() {
         // never picked up (Pickup.DISALLOWED), but the stack is saved with the arrow and must not be empty
-        return new ItemStack(ModItems.NYXITE.get());
+        return new ItemStack(ModItems.GRAVITIUM.get());
     }
 
     @Override

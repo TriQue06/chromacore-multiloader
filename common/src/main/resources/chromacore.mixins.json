@@ -3,13 +3,18 @@
   "minVersion": "0.8",
   "package": "net.trique.chromacore.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": [],
+  "mixins": [
+    "LivingEntityBlockingMixin",
+    "PlayerBlockingMixin"
+  ],
   "client": [
     "MixinMinecraft",
+    "ShimmerTooltipMixin",
     "HumanoidModelMixin",
     "FirstPersonHandsAndItemsRendererMixin",
     "LivingEntityRenderStateMixin",
-    "LivingEntityRendererMixin"
+    "LivingEntityRendererMixin",
+    "SpecialModelRenderersMixin"
   ],
   "server": [],
   "injectors": {

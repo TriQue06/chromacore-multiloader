@@ -44,6 +44,8 @@ neoForge {
 }
 
 dependencies {
+    implementation("maven.modrinth:curios:NBT8yOsH")
+    implementation("maven.modrinth:geckolib:2s1O42FX")
     implementation("maven.modrinth:terrablender:${terrablender_version}-neoforge")
 }
 

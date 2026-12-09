@@ -1,6 +1,14 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "chromacore:item/celestine_hammer"
+    "type": "minecraft:condition",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "chromacore:item/celestine_hammer"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "chromacore:item/celestine_hammer_pulling"
+    },
+    "property": "minecraft:using_item"
   }
 }

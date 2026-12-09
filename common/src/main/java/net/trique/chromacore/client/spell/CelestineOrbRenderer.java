@@ -40,7 +40,7 @@ public class CelestineOrbRenderer extends EntityRenderer<CelestineOrbEntity, Cel
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         float t = state.age;
-        float radius = CelestineOrbEntity.RADIUS * CelestineOrbEntity.growth(t) * (1.0F + 0.03F * Mth.sin(t * 0.9F));
+        float radius = CelestineOrbEntity.RADIUS * state.scale * CelestineOrbEntity.growth(t) * (1.0F + 0.03F * Mth.sin(t * 0.9F));
         Vector3f cam = new Vector3f((float) (camera.pos.x - state.x), (float) (camera.pos.y - state.y), (float) (camera.pos.z - state.z));
 
         // energy: swirl band + core, additive, scrolling
@@ -66,7 +66,7 @@ public class CelestineOrbRenderer extends EntityRenderer<CelestineOrbEntity, Cel
 
     @Override
     protected AABB getBoundingBoxForCulling(CelestineOrbEntity entity, float partialTicks) {
-        return entity.getInterpolatedBoundingBox(partialTicks).inflate(CelestineOrbEntity.RADIUS + 0.5);
+        return entity.getInterpolatedBoundingBox(partialTicks).inflate(CelestineOrbEntity.RADIUS * entity.getScale() + 0.5);
     }
 
     @Override
@@ -78,9 +78,11 @@ public class CelestineOrbRenderer extends EntityRenderer<CelestineOrbEntity, Cel
     public void extractRenderState(CelestineOrbEntity entity, State state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
         state.age = entity.getAge() + partialTicks;
+        state.scale = entity.getScale();
     }
 
     public static class State extends EntityRenderState {
         public float age;
+        public float scale = 1.0F;
     }
 }

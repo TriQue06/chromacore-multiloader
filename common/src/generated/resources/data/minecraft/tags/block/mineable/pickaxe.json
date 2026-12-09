@@ -15,18 +15,14 @@
     "chromacore:lepidolite_brick_wall",
     "chromacore:celestine_block",
     "chromacore:celestine_spike",
+    "chromacore:wall_celestine_spike",
     "chromacore:scorchstone",
     "chromacore:gravitium_block",
     "chromacore:gravitium_cluster",
-    "chromacore:nyxite_cluster",
+    "chromacore:phoenixtone_ore",
     "chromacore:yasharium_ore",
-    "chromacore:deepslate_yasharium_ore",
-    "chromacore:nyxite_block",
-    "chromacore:venomyte_block",
+    "chromacore:yasharite",
     "chromacore:phoenixtone_block",
-    "chromacore:prismyte_block",
-    "chromacore:yasharium_block",
-    "chromacore:random_gem_vein",
-    "chromacore:deepslate_random_gem_vein"
+    "chromacore:yasharium_block"
   ]
 }

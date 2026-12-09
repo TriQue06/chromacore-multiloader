@@ -3,6 +3,7 @@ package net.trique.chromacore.item;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.RandomSource;
@@ -23,7 +24,8 @@ import net.trique.chromacore.registry.ModSounds;
 
 /**
  * Celestine Wand. Hold right click: the arm draws a spiral loop for {@link CelestineSpellTimeline#CHANNEL_TICKS}
- * ticks, then the Celestine spell is cast at the caster's feet. Letting go early cancels it.
+ * ticks, then the Celestine spell is cast at the caster's feet. Letting go early cancels it. Each cast uses up
+ * one Celestine Shard from the inventory (none in creative); without one the wand does not start.
  */
 public class CelestineWandItem extends Item {
 
@@ -33,6 +35,13 @@ public class CelestineWandItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        if (!CelestineShardItem.hasShard(player)) {
+            if (!level.isClientSide()) {
+                level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                        SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 0.8F, 1.6F);
+            }
+            return InteractionResult.FAIL;
+        }
         player.startUsingItem(hand);
         if (!level.isClientSide()) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
@@ -62,6 +71,10 @@ public class CelestineWandItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
         if (level instanceof ServerLevel server) {
+            // one Celestine Shard per cast (none in creative)
+            if (user instanceof Player player && !CelestineShardItem.consumeShard(player)) {
+                return stack;
+            }
             CelestineSpellEntity.cast(server, user);
             if (user instanceof Player player) {
                 player.getCooldowns().addCooldown(stack, CelestineSpellTimeline.COOLDOWN_TICKS);

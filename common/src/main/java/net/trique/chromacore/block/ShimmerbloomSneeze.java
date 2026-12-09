@@ -29,8 +29,8 @@ public final class ShimmerbloomSneeze {
 
     public static final BooleanProperty SNEEZING = BooleanProperty.create("sneezing");
 
-    public static final int IDLE_LIGHT = 6;
-    public static final int SNEEZE_LIGHT = 10;
+    public static final int IDLE_LIGHT = 5;
+    public static final int SNEEZE_LIGHT = 7;
     /** How long the flash and the emissive texture last. */
     private static final int SNEEZE_TICKS = 8;
     private static final int MIN_DELAY = 200;

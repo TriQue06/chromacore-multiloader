@@ -123,7 +123,6 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
-      "chromacore:sulfur_blob",
       "chromacore:sand_blob"
     ],
     [],
@@ -146,11 +145,12 @@
       "chromacore:shimmerbloom_fan_up",
       "chromacore:purple_mushroom",
       "chromacore:purple_mushroom_tree",
+      "chromacore:shimmerbloom_near_mushroom",
       "chromacore:shimmerbloom_fan_stem_north",
       "chromacore:shimmerbloom_fan_stem_south",
       "chromacore:shimmerbloom_fan_stem_east",
       "chromacore:shimmerbloom_fan_stem_west",
-      "chromacore:shimmering_vines"
+      "chromacore:gleaming_vines"
     ],
     [
       "minecraft:freeze_top_layer"

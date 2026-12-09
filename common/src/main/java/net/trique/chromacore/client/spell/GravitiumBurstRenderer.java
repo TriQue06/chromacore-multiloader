@@ -19,13 +19,12 @@ import net.trique.chromacore.client.shimmer.ShimmerGlyphs;
 import net.trique.chromacore.entity.GravitiumBurstEntity;
 
 /**
- * The gravitium (or nyxite) spell sprite: a flat 2D disc lying in the plane of the cluster's surface, blooming
+ * The gravitium spell sprite: a flat 2D disc lying in the plane of the cluster's surface, blooming
  * from a speck to 8 blocks across in 10 ticks while it fades out.
  */
 public class GravitiumBurstRenderer extends EntityRenderer<GravitiumBurstEntity, GravitiumBurstRenderer.State> {
 
     private static final RenderType GRAVITIUM = RenderTypes.text(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/entity/gravitium_spell/burst.png"));
-    private static final RenderType NYXITE = RenderTypes.text(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/entity/nyxite_spell/burst.png"));
 
     public GravitiumBurstRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -50,8 +49,7 @@ public class GravitiumBurstRenderer extends EntityRenderer<GravitiumBurstEntity,
             poseStack.rotateDegrees(Axis.YP, state.spin + state.age * 18.0F);
             int color = ARGB.white(alpha);
             float s = size;
-            RenderType type = state.variant == GravitiumBurstEntity.Variant.NYXITE ? NYXITE : GRAVITIUM;
-            collector.submitCustomGeometry(poseStack, type, (pose, buffer) -> ShimmerGlyphs.sigil(pose.pose(), buffer, s, color));
+            collector.submitCustomGeometry(poseStack, GRAVITIUM, (pose, buffer) -> ShimmerGlyphs.sigil(pose.pose(), buffer, s, color));
             poseStack.popPose();
         }
         super.submit(state, poseStack, collector, camera);
@@ -73,13 +71,11 @@ public class GravitiumBurstRenderer extends EntityRenderer<GravitiumBurstEntity,
         state.age = entity.getBurstAge(partialTicks);
         state.facing = entity.getFacing();
         state.spin = entity.getYRot();
-        state.variant = entity.getVariant();
     }
 
     public static class State extends EntityRenderState {
         public float age;
         public Direction facing = Direction.UP;
         public float spin;
-        public GravitiumBurstEntity.Variant variant = GravitiumBurstEntity.Variant.GRAVITIUM;
     }
 }

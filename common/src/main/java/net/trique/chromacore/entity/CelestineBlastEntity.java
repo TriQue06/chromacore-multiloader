@@ -62,7 +62,22 @@ public class CelestineBlastEntity extends Entity {
 
     /** The Celestine Hammer orb's blast. */
     public static void detonate(ServerLevel level, Vec3 at, @Nullable Entity cause) {
-        detonate(level, at, 1.0F, PUSH_CENTER, PUSH_EDGE, 5.0F, 0.95F + level.getRandom().nextFloat() * 0.1F);
+        detonate(level, at, cause, false);
+    }
+
+    /** The orb's blast; with {@code spareCause} it does not throw {@code cause} (the Celestine Shield's orbs). */
+    public static void detonate(ServerLevel level, Vec3 at, @Nullable Entity cause, boolean spareCause) {
+        detonate(level, at, cause, spareCause, 1.0F);
+    }
+
+    /**
+     * The blast of an orb {@code scale} times the hammer's (the Celestine Shard's are a quarter): the show, the
+     * reach, the outward throw and the lift all shrink with it, and the bang is quieter and higher.
+     */
+    public static void detonate(ServerLevel level, Vec3 at, @Nullable Entity cause, boolean spareCause, float scale) {
+        float pitch = (0.95F + level.getRandom().nextFloat() * 0.1F) / Mth.sqrt(scale);
+        spawnBlast(level, at, scale, 5.0F * scale, Math.min(pitch, 2.0F));
+        knockback(level, at, RADIUS * scale, PUSH_CENTER * scale, PUSH_EDGE * scale, scale, spareCause ? cause : null);
     }
 
     /**
@@ -70,19 +85,24 @@ public class CelestineBlastEntity extends Entity {
      * {@code pushCenter} blocks/tick in the middle down to {@code pushEdge} at its edge.
      */
     public static void detonate(ServerLevel level, Vec3 at, float scale, double pushCenter, double pushEdge, float volume, float pitch) {
+        spawnBlast(level, at, scale, volume, pitch);
+        knockback(level, at, RADIUS * scale, pushCenter, pushEdge, 1.0, null);
+    }
+
+    private static void spawnBlast(ServerLevel level, Vec3 at, float scale, float volume, float pitch) {
         CelestineBlastEntity blast = new CelestineBlastEntity(ModEntities.CELESTINE_BLAST.get(), level);
         blast.snapTo(at.x, at.y, at.z, level.getRandom().nextFloat() * 360.0F, 0.0F);
         blast.entityData.set(START_TIME, level.getGameTime());
         blast.entityData.set(SCALE, scale);
         level.addFreshEntity(blast);
         level.playSound(null, at.x, at.y, at.z, ModSounds.CELESTINE_ORB_EXPLODE.get(), SoundSource.PLAYERS, volume, pitch);
-        knockback(level, at, RADIUS * scale, pushCenter, pushEdge);
     }
 
-    private static void knockback(ServerLevel level, Vec3 center, double radius, double pushCenter, double pushEdge) {
+    private static void knockback(ServerLevel level, Vec3 center, double radius, double pushCenter, double pushEdge,
+                                  double liftScale, @Nullable Entity spared) {
         AABB area = new AABB(center, center).inflate(radius);
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, area,
-                e -> e.isAlive() && !e.isSpectator() && !(e instanceof ArmorStand))) {
+                e -> e != spared && e.isAlive() && !e.isSpectator() && !(e instanceof ArmorStand))) {
             if (target instanceof Player player && player.isCreative() && player.getAbilities().flying) {
                 continue;
             }
@@ -98,7 +118,7 @@ public class CelestineBlastEntity extends Entity {
             double power = (pushEdge + (pushCenter - pushEdge) * falloff) * (1.0 - resistance * 0.75);
             // knockback is horizontal only; height comes from the separate lift, so even a blast right
             // under your feet cannot send you higher than LIFT_CENTER allows
-            double lift = (LIFT_EDGE + (LIFT_CENTER - LIFT_EDGE) * falloff) * (1.0 - resistance * 0.75);
+            double lift = (LIFT_EDGE + (LIFT_CENTER - LIFT_EDGE) * falloff) * liftScale * (1.0 - resistance * 0.75);
             Vec3 current = target.getDeltaMovement();
             target.setDeltaMovement(current.x * 0.2 + dir.x * power, lift, current.z * 0.2 + dir.z * power);
             // syncVelocity also sends the new motion to the player themselves (needsSync only reaches

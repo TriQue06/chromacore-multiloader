@@ -14,7 +14,6 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.trique.chromacore.client.GhostArrowEntityRenderer;
-import net.trique.chromacore.client.shimmer.ShimmerBurstRenderer;
 import net.trique.chromacore.client.spell.CelestineBlastRenderer;
 import net.trique.chromacore.client.spell.CelestineFieldOverlay;
 import net.trique.chromacore.client.spell.CelestineFieldRenderer;
@@ -29,6 +28,7 @@ import net.trique.chromacore.client.spell.CelestineSpellRenderer;
 import net.trique.chromacore.client.spell.PhoenixAmbientSound;
 import net.trique.chromacore.client.spell.PhoenixAuraRenderer;
 import net.trique.chromacore.client.spell.PhoenixRebirthRenderer;
+import net.trique.chromacore.client.spell.PhoenixOreBurstRenderer;
 import net.trique.chromacore.client.spell.PhoenixSpellRenderer;
 import net.trique.chromacore.registry.ModEntities;
 import net.trique.chromacore.registry.ModParticles;
@@ -42,23 +42,31 @@ public class ChromacoreClient {
     }
 
     @SubscribeEvent
+    public static void setupAccessories(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            top.theillusivec4.curios.api.client.ICurioRenderer.register(net.trique.chromacore.registry.ModItems.SHIMMER_CAPSULE.get(), () -> new net.trique.chromacore.client.ShimmerAccessoryRenderer());
+            top.theillusivec4.curios.api.client.ICurioRenderer.register(net.trique.chromacore.registry.ModItems.YASHAR_VISOR.get(), () -> new net.trique.chromacore.client.YasharVisorRenderer());
+        });
+    }
+
+    @SubscribeEvent
     public static void registerParticles(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(ModParticles.AZURE_BEAM.get(), SonicBoomParticle.Provider::new);
-        event.registerSpriteSet(ModParticles.PHOENIX_BEAM.get(), SonicBoomParticle.Provider::new);
     }
 
     @SubscribeEvent
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntities.THUNDER_PRISM.get(), ctx -> new ThrownItemRenderer<>(ctx, 1.0F, false));
         event.registerEntityRenderer(ModEntities.GHOST_ARROW.get(), GhostArrowEntityRenderer::new);
         event.registerEntityRenderer(ModEntities.CELESTINE_SPELL.get(), CelestineSpellRenderer::new);
-        event.registerEntityRenderer(ModEntities.SHIMMER_BURST.get(), ShimmerBurstRenderer::new);
         event.registerEntityRenderer(ModEntities.GRAVITIUM_BURST.get(), GravitiumBurstRenderer::new);
         event.registerEntityRenderer(ModEntities.CELESTINE_ORB.get(), CelestineOrbRenderer::new);
         event.registerEntityRenderer(ModEntities.CELESTINE_BLAST.get(), CelestineBlastRenderer::new);
+        event.registerEntityRenderer(ModEntities.CONCEPT_BURST.get(), net.trique.chromacore.client.spell.ConceptBurstRenderer::new);
         event.registerEntityRenderer(ModEntities.CELESTINE_FIELD.get(), CelestineFieldRenderer::new);
         event.registerEntityRenderer(ModEntities.YASHARIUM_SPELL.get(), YashariumSpellRenderer::new);
         event.registerEntityRenderer(ModEntities.PHOENIX_SPELL.get(), PhoenixSpellRenderer::new);
+        event.registerEntityRenderer(ModEntities.PHOENIX_BOLT.get(), net.trique.chromacore.client.spell.PhoenixBoltRenderer::new);
+        event.registerEntityRenderer(ModEntities.PHOENIX_ORE_BURST.get(), PhoenixOreBurstRenderer::new);
         event.registerEntityRenderer(ModEntities.PHOENIX_AURA.get(), PhoenixAuraRenderer::new);
         event.registerEntityRenderer(ModEntities.PHOENIX_REBIRTH.get(), PhoenixRebirthRenderer::new);
     }

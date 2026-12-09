@@ -10,28 +10,20 @@ import net.trique.chromacore.entity.CelestineBlastEntity;
 import net.trique.chromacore.entity.CelestineFieldEntity;
 import net.trique.chromacore.entity.CelestineOrbEntity;
 import net.trique.chromacore.entity.CelestineSpellEntity;
+import net.trique.chromacore.entity.ConceptBurstEntity;
 import net.trique.chromacore.entity.PhoenixAuraEntity;
 import net.trique.chromacore.entity.PhoenixRebirthEntity;
+import net.trique.chromacore.entity.PhoenixOreBurstEntity;
+import net.trique.chromacore.entity.PhoenixBoltEntity;
 import net.trique.chromacore.entity.PhoenixSpellEntity;
 import net.trique.chromacore.entity.GhostArrowEntity;
 import net.trique.chromacore.entity.GravitiumBurstEntity;
 import net.trique.chromacore.entity.YashariumSpellEntity;
-import net.trique.chromacore.entity.ShimmerBurstEntity;
-import net.trique.chromacore.entity.ThunderPrismEntity;
 import net.trique.chromacore.platform.Services;
 
 import java.util.function.Supplier;
 
 public class ModEntities {
-
-    public static final Supplier<EntityType<ThunderPrismEntity>> THUNDER_PRISM =
-            Services.REGISTRY.registerEntityType("thunder_prism", () ->
-                    EntityType.Builder.<ThunderPrismEntity>of(ThunderPrismEntity::new, MobCategory.MISC)
-                            .noLootTable()
-                            .sized(0.5F, 0.5F)
-                            .clientTrackingRange(8)
-                            .updateInterval(1)
-                            .build(key("thunder_prism")));
 
     public static final Supplier<EntityType<GhostArrowEntity>> GHOST_ARROW =
             Services.REGISTRY.registerEntityType("ghost_arrow", () ->
@@ -51,16 +43,6 @@ public class ModEntities {
                             .clientTrackingRange(8)
                             .updateInterval(20)
                             .build(key("celestine_spell")));
-
-    public static final Supplier<EntityType<ShimmerBurstEntity>> SHIMMER_BURST =
-            Services.REGISTRY.registerEntityType("shimmer_burst", () ->
-                    EntityType.Builder.<ShimmerBurstEntity>of(ShimmerBurstEntity::new, MobCategory.MISC)
-                            .noLootTable()
-                            .sized(0.5F, 0.5F)
-                            .fireImmune()
-                            .clientTrackingRange(6)
-                            .updateInterval(20)
-                            .build(key("shimmer_burst")));
 
     public static final Supplier<EntityType<YashariumSpellEntity>> YASHARIUM_SPELL =
             Services.REGISTRY.registerEntityType("yasharium_spell", () ->
@@ -82,6 +64,16 @@ public class ModEntities {
                             .updateInterval(20)
                             .build(key("gravitium_burst")));
 
+    public static final Supplier<EntityType<PhoenixOreBurstEntity>> PHOENIX_ORE_BURST =
+            Services.REGISTRY.registerEntityType("phoenix_ore_burst", () ->
+                    EntityType.Builder.<PhoenixOreBurstEntity>of(PhoenixOreBurstEntity::new, MobCategory.MISC)
+                            .noLootTable()
+                            .sized(0.5F, 0.5F)
+                            .fireImmune()
+                            .clientTrackingRange(8)
+                            .updateInterval(20)
+                            .build(key("phoenix_ore_burst")));
+
     public static final Supplier<EntityType<PhoenixSpellEntity>> PHOENIX_SPELL =
             Services.REGISTRY.registerEntityType("phoenix_spell", () ->
                     EntityType.Builder.<PhoenixSpellEntity>of(PhoenixSpellEntity::new, MobCategory.MISC)
@@ -89,8 +81,18 @@ public class ModEntities {
                             .sized(0.5F, 0.1F)
                             .fireImmune()
                             .clientTrackingRange(8)
-                            .updateInterval(20)
+                            .updateInterval(1)
                             .build(key("phoenix_spell")));
+
+    public static final Supplier<EntityType<PhoenixBoltEntity>> PHOENIX_BOLT =
+            Services.REGISTRY.registerEntityType("phoenix_bolt", () ->
+                    EntityType.Builder.<PhoenixBoltEntity>of(PhoenixBoltEntity::new, MobCategory.MISC)
+                            .noLootTable()
+                            .sized(0.4F, 0.4F)
+                            .fireImmune()
+                            .clientTrackingRange(8)
+                            .updateInterval(1)
+                            .build(key("phoenix_bolt")));
 
     public static final Supplier<EntityType<PhoenixAuraEntity>> PHOENIX_AURA =
             Services.REGISTRY.registerEntityType("phoenix_aura", () ->
@@ -131,6 +133,16 @@ public class ModEntities {
                             .clientTrackingRange(10)
                             .updateInterval(20)
                             .build(key("celestine_blast")));
+
+    public static final Supplier<EntityType<ConceptBurstEntity>> CONCEPT_BURST =
+            Services.REGISTRY.registerEntityType("concept_burst", () ->
+                    EntityType.Builder.<ConceptBurstEntity>of(ConceptBurstEntity::new, MobCategory.MISC)
+                            .noLootTable()
+                            .sized(0.5F, 0.5F)
+                            .fireImmune()
+                            .clientTrackingRange(10)
+                            .updateInterval(1)
+                            .build(key("concept_burst")));
 
     public static final Supplier<EntityType<CelestineFieldEntity>> CELESTINE_FIELD =
             Services.REGISTRY.registerEntityType("celestine_field", () ->

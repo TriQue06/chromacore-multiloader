@@ -18,36 +18,24 @@ import net.trique.chromacore.client.shimmer.ShimmerGlyphs;
 import net.trique.chromacore.entity.YashariumSpellEntity;
 
 /**
- * Yasharium sigils. The wand spell draws three, one in each of the XZ, XY and YZ planes. During
- * the formation they appear one after another, each popping into place and starting to turn
- * slowly about its own axis; then all three speed up together, from a lazy drift to a blur, draw in
- * for a moment and burst: they swell to several times their size and fade, while a faster
- * shockwave copy races ahead and a bright core flares in the middle. The ore spell is a single
- * horizontal sigil that blooms, then bursts the same way.
+ * Yasharium sigils. The wand's reveal draws one on the ground under the caster and a wave running out to the edge
+ * of the revealed cube (see {@link #submitWand}). The ore spell is a single horizontal sigil
+ * that blooms, then bursts: it swells and fades while a faster shockwave copy races ahead.
  */
 public class YashariumSpellRenderer extends EntityRenderer<YashariumSpellEntity, YashariumSpellRenderer.State> {
 
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/entity/yasharium_spell/circle.png");
     private static final RenderType TYPE = RenderTypes.text(TEXTURE);
 
-    private static final float WAND_SIZE = 10.0F;
-    private static final float WAND_BURST_SIZE = 52.0F;
+    /** The wand's sigil on the ground. */
+    private static final float GROUND_SIZE = 6.0F;
+    /** The wand's wave ends this wide: the side of the revealed cube. */
+    private static final float WAVE_SIZE = (float) (YashariumSpellEntity.REVEAL_REACH * 2.0);
     private static final float ORE_SIZE = 8.0F;
     private static final float ORE_BURST_SIZE = 20.0F;
     /** Shockwave copy reaches this many times the burst size. */
     private static final float WAVE_SCALE = 1.35F;
 
-    /** Ticks a sigil takes to pop into place during the formation. */
-    private static final float APPEAR_TICKS = 14.0F;
-    /** Ticks of the "drawing in" just before the burst. */
-    private static final float SQUEEZE_TICKS = 8.0F;
-    private static final float SQUEEZE = 0.15F;
-    /** Spin speed in degrees per tick: slow while forming, very fast at the burst. */
-    private static final float SPIN_START = 1.2F;
-    private static final float SPIN_END = 48.0F;
-    private static final float SPIN_CURVE = 2.5F;
-    private static final float[] SPIN_DIR = {1.0F, -1.1F, 0.9F};
-    private static final float[] SEED_MUL = {1.0F, 0.7F, 1.3F};
 
     public YashariumSpellRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -64,53 +52,27 @@ public class YashariumSpellRenderer extends EntityRenderer<YashariumSpellEntity,
         super.submit(state, poseStack, collector, camera);
     }
 
+    /**
+     * The wand's reveal, on the ground at the caster's feet: a sigil blooms with a fast spin that slows to a drift,
+     * while a faint copy runs out along the ground to the edge of the revealed cube (the outlines light up as it
+     * passes them). The sigil then lingers, turning slowly, and fades out after a couple of seconds.
+     */
     private void submitWand(State state, PoseStack poseStack, SubmitNodeCollector collector) {
-        YashariumSpellEntity.Kind kind = state.kind;
         float t = state.age;
-        float build = kind.buildTicks;
-        float accel = build - kind.formTicks;
-        // extra spin shared by all three once they speed up together: the integral of
-        // (SPIN_END - SPIN_START) * u^SPIN_CURVE over the acceleration, then full speed through the burst
-        float u = Mth.clamp((t - kind.formTicks) / accel, 0.0F, 1.0F);
-        float extra = (SPIN_END - SPIN_START) * (accel * (float) Math.pow(u, SPIN_CURVE + 1.0F) / (SPIN_CURVE + 1.0F)
-                + Math.max(0.0F, t - build));
-
-        if (t < build) {
-            float squeeze = Mth.clamp((t - (build - SQUEEZE_TICKS)) / SQUEEZE_TICKS, 0.0F, 1.0F);
-            float squeezeScale = 1.0F - SQUEEZE * squeeze * squeeze;
-            for (int i = 0; i < 3; i++) {
-                float local = t - i * YashariumSpellEntity.FORM_STAGGER;
-                if (local <= 0.0F) {
-                    continue;
-                }
-                float appear = Mth.clamp(local / APPEAR_TICKS, 0.0F, 1.0F);
-                float size = WAND_SIZE * easeOutBack(appear) * squeezeScale;
-                float alpha = Mth.clamp(local / 6.0F, 0.0F, 1.0F);
-                float spin = state.seed * SEED_MUL[i] + SPIN_DIR[i] * (SPIN_START * local + extra);
-                this.sigil(poseStack, collector, size, spin, alpha, i);
-            }
-            return;
+        poseStack.pushPose();
+        poseStack.translate(0.0F, 0.06F, 0.0F);
+        // the sigil: pops in, spins down from a whirl to a drift, fades out after 2 s
+        float bloom = easeOutBack(Mth.clamp(t / 8.0F, 0.0F, 1.0F));
+        float spin = state.seed + 30.0F * 10.0F * (1.0F - (float) Math.exp(-t / 10.0F)) + 1.5F * t;
+        float out = Mth.clamp((t - 34.0F) / 10.0F, 0.0F, 1.0F);
+        this.sigil(poseStack, collector, GROUND_SIZE * bloom * (1.0F + 0.15F * out), spin, 1.0F - out * out, 0);
+        // the wave: runs to the edge of the cube with the outlines, fading as it goes
+        float w = Mth.clamp(t / YashariumSpellEntity.WAVE_TICKS, 0.0F, 1.0F);
+        if (w < 1.0F) {
+            float size = GROUND_SIZE + (WAVE_SIZE - GROUND_SIZE) * w;
+            this.sigil(poseStack, collector, size, -spin * 0.4F, 0.55F * (1.0F - w) * Mth.clamp(t / 2.0F, 0.0F, 1.0F), 0);
         }
-
-        float b = Mth.clamp((t - build) / kind.burstTicks, 0.0F, 1.0F);
-        float from = WAND_SIZE * (1.0F - SQUEEZE);
-        // main sigils swell and fade
-        float size = from + (WAND_BURST_SIZE - from) * easeOutQuart(b);
-        float alpha = (float) Math.pow(1.0F - b, 1.4F);
-        // the shockwave copy runs ahead and is gone by 60%
-        float wb = Math.min(1.0F, b * 1.6F);
-        float waveSize = from + (WAND_BURST_SIZE * WAVE_SCALE - from) * easeOutQuart(wb);
-        float waveAlpha = 0.6F * (float) Math.pow(1.0F - wb, 1.5F);
-        // a bright core flares in the first 40%
-        float cb = Math.min(1.0F, b * 2.5F);
-        float coreSize = WAND_SIZE * (0.3F + 1.4F * easeOutCubic(cb));
-        float coreAlpha = 0.9F * (1.0F - cb);
-        for (int i = 0; i < 3; i++) {
-            float spin = state.seed * SEED_MUL[i] + SPIN_DIR[i] * (SPIN_START * (t - i * YashariumSpellEntity.FORM_STAGGER) + extra);
-            this.sigil(poseStack, collector, waveSize, -spin * 0.5F + 45.0F, waveAlpha, i);
-            this.sigil(poseStack, collector, size, spin, alpha, i);
-            this.sigil(poseStack, collector, coreSize, -spin, coreAlpha, i);
-        }
+        poseStack.popPose();
     }
 
     private void submitOre(State state, PoseStack poseStack, SubmitNodeCollector collector) {
@@ -166,7 +128,7 @@ public class YashariumSpellRenderer extends EntityRenderer<YashariumSpellEntity,
 
     @Override
     protected AABB getBoundingBoxForCulling(YashariumSpellEntity entity, float partialTicks) {
-        return entity.getInterpolatedBoundingBox(partialTicks).inflate(WAND_BURST_SIZE * WAVE_SCALE * 0.5);
+        return entity.getInterpolatedBoundingBox(partialTicks).inflate(WAVE_SIZE * 0.5 + 1.0);
     }
 
     @Override

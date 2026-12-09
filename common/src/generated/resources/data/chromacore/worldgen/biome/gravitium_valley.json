@@ -19,7 +19,7 @@
       {
         "particle": {
           "type": "minecraft:dust",
-          "color": 13512159,
+          "color": 7951516,
           "scale": 0.8
         },
         "probability": 0.004
@@ -44,19 +44,11 @@
       "chromacore:extra_large_gravitium",
       "chromacore:extra_large_gravitium_hanging",
       "chromacore:large_gravitium",
-      "chromacore:large_gravitium_hanging",
-      "chromacore:extra_large_nyxite",
-      "chromacore:extra_large_nyxite_hanging",
-      "chromacore:large_nyxite",
-      "chromacore:large_nyxite_hanging"
+      "chromacore:large_gravitium_hanging"
     ],
     [],
     [
       "minecraft:end_gateway_return"
-    ],
-    [],
-    [
-      "chromacore:gravitium_crystal_blob"
     ]
   ],
   "has_precipitation": false,

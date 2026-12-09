@@ -12,6 +12,8 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
@@ -46,16 +48,16 @@ public class ModBlockLootSubProvider extends BlockLootSubProvider {
                 ModBlocks.SHIMMERLIGHT.get(),
                 ModBlocks.CELESTINE_BLOCK.get(),
                 ModBlocks.CELESTINE_SPIKE.get(),
-                ModBlocks.NYXITE_BLOCK.get(),
-                ModBlocks.VENOMYTE_BLOCK.get(),
+                ModBlocks.GRAVITIUM_BLOCK.get(),
                 ModBlocks.PHOENIXTONE_BLOCK.get(),
-                ModBlocks.PRISMYTE_BLOCK.get(),
                 ModBlocks.YASHARIUM_BLOCK.get()
         );
 
         for (Block block : selfDropping) {
             dropSelf(block);
         }
+        // the sideways spike is the same item placed on a block's side
+        dropOther(ModBlocks.WALL_CELESTINE_SPIKE.get(), ModItems.CELESTINE_SPIKE.get());
 
         add(ModBlocks.LEPIDOLITE_SLAB.get(), this::createSlabItemTable);
         add(ModBlocks.POLISHED_LEPIDOLITE_SLAB.get(), this::createSlabItemTable);
@@ -68,56 +70,29 @@ public class ModBlockLootSubProvider extends BlockLootSubProvider {
         add(ModBlocks.PURPLE_MUSHROOM_BLOCK.get(), block -> createMushroomBlockDrop(block, ModBlocks.PURPLE_MUSHROOM.get()));
         dropWhenSilkTouch(ModBlocks.PURPLE_MUSHROOM_STEM.get());
 
-        addNetherVinesDropTable(ModBlocks.SHIMMERING_VINES.get(), ModBlocks.SHIMMERING_VINES_PLANT.get());
+        addNetherVinesDropTable(ModBlocks.GLEAMING_VINES.get(), ModBlocks.GLEAMING_VINES_PLANT.get());
 
         addNetherVinesDropTable(ModBlocks.SCORCHING_VINES.get(), ModBlocks.SCORCHING_VINES_PLANT.get());
         dropSelf(ModBlocks.SCORCHSTONE.get());
         dropSelf(ModBlocks.SCORCHING_POPPY.get());
         add(ModBlocks.SCORCHING_SHRUB.get(), createShearsOnlyDrop(ModBlocks.SCORCHING_SHRUB.get()));
 
-        dropSelf(ModBlocks.GRAVITIUM_BLOCK.get());
         // silk touch keeps the cluster; otherwise 2-4 gravitium
         add(ModBlocks.GRAVITIUM_CLUSTER.get(), block -> createSilkTouchDispatchTable(block,
                 applyExplosionDecay(block, LootItem.lootTableItem(ModItems.GRAVITIUM.get())
                         .apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))));
-        // silk touch keeps the cluster; otherwise 2-4 nyxite
-        add(ModBlocks.NYXITE_CLUSTER.get(), block -> createSilkTouchDispatchTable(block,
-                applyExplosionDecay(block, LootItem.lootTableItem(ModItems.NYXITE.get())
-                        .apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))));
 
+        add(ModBlocks.YASHARIUM_LICHEN.get(), block -> createMultifaceBlockDrops(block, hasShears()));
         add(ModBlocks.YASHARIUM_ORE.get(), block -> createOreDrop(block, ModItems.YASHARIUM.get()));
-        add(ModBlocks.DEEPSLATE_YASHARIUM_ORE.get(), block -> createOreDrop(block, ModItems.YASHARIUM.get()));
+        dropSelf(ModBlocks.YASHARITE.get());
 
-        add(ModBlocks.RANDOM_GEM_VEIN.get(), block -> createRandomOreDrop(gems()));
-        add(ModBlocks.DEEPSLATE_RANDOM_GEM_VEIN.get(), block -> createRandomOreDrop(gems()));
+        // silk touch keeps the ore; otherwise 2-4 phoenixtone (more with fortune)
+        add(ModBlocks.PHOENIXTONE_ORE.get(), block -> createSilkTouchDispatchTable(block,
+                applyExplosionDecay(block, LootItem.lootTableItem(ModItems.PHOENIXTONE.get())
+                        .apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4)))
+                        .apply(ApplyBonusCount.addOreBonusCount(this.enchantments.getOrThrow(Enchantments.FORTUNE))))));
     }
 
-    private static Item[] gems() {
-        return new Item[] {
-                ModItems.NYXITE.get(),
-                ModItems.VENOMYTE.get(),
-                ModItems.PHOENIXTONE.get(),
-                ModItems.PRISMYTE.get(),
-                ModItems.GRAVITIUM.get(),
-                ModItems.YASHARIUM.get()
-        };
-    }
-
-    private LootTable.Builder createRandomOreDrop(Item... possibleDrops) {
-        LootPool.Builder pool = LootPool.lootPool()
-                .setRolls(ContextIntProviders.exactly(1));
-
-        for (Item item : possibleDrops) {
-            pool.add(
-                    LootItem.lootTableItem(item)
-                            .setWeight(1)
-                            .apply(ApplyBonusCount.addOreBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE)))
-                            .apply(ApplyExplosionDecay.explosionDecay())
-            );
-        }
-
-        return LootTable.lootTable().withPool(pool);
-    }
 
     private LootTable.Builder dropShimmerDustUnlessSilkTouch(ItemLike silkTouchDrop) {
         return LootTable.lootTable().withPool(LootPool.lootPool()

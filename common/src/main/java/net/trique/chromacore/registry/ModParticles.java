@@ -10,8 +10,6 @@ public class ModParticles {
     public static final Supplier<SimpleParticleType> AZURE_BEAM =
             Services.REGISTRY.registerParticleType("azure_beam", () -> new SimpleParticleType(true) {});
 
-    public static final Supplier<SimpleParticleType> PHOENIX_BEAM =
-            Services.REGISTRY.registerParticleType("phoenix_beam", () -> new SimpleParticleType(true) {});
 
     public static void init() {
     }

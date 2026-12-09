@@ -95,11 +95,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_celestine_spike", has(ModItems.CELESTINE_SPIKE.get()))
                 .save(output);
 
-        makeStorageRecipes(ModItems.NYXITE.get(), ModItems.NYXITE_BLOCK.get(), "nyxite");
-        makeStorageRecipes(ModItems.VENOMYTE.get(), ModItems.VENOMYTE_BLOCK.get(), "venomyte");
-        makeStorageRecipes(ModItems.PHOENIXTONE.get(), ModItems.PHOENIXTONE_BLOCK.get(), "phoenixtone");
-        makeStorageRecipes(ModItems.PRISMYTE.get(), ModItems.PRISMYTE_BLOCK.get(), "prismyte");
         makeStorageRecipes(ModItems.GRAVITIUM.get(), ModItems.GRAVITIUM_BLOCK.get(), "gravitium");
+        makeStorageRecipes(ModItems.PHOENIXTONE.get(), ModItems.PHOENIXTONE_BLOCK.get(), "phoenixtone");
         makeStorageRecipes(ModItems.YASHARIUM.get(), ModItems.YASHARIUM_BLOCK.get(), "yasharium");
 
     }

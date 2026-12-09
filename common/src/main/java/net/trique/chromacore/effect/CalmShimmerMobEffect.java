@@ -25,7 +25,7 @@ public class CalmShimmerMobEffect extends MobEffect {
 
     public static final Identifier SCALE_ID = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "effect.calm_shimmer.scale");
     /** Half of shimmer's growth, per level. */
-    public static final double SCALE_PER_LEVEL = ShimmerMobEffect.MAX_SCALE_BONUS * 0.5;
+    public static final double SCALE_PER_LEVEL = 0.165;
     private static final int GROW_TICKS = 10;
 
     public CalmShimmerMobEffect(MobEffectCategory category, int color) {

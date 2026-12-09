@@ -16,7 +16,7 @@ public class ModBiomeTagsProvider extends BiomeTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        tag(BiomeTags.IS_OVERWORLD).add(ModBiomes.SHIMMER_CAVES).add(ModBiomes.AZURE_CAVES).add(ModBiomes.EMBER_CAVES);
+        tag(BiomeTags.IS_OVERWORLD).add(ModBiomes.SHIMMER_CAVES).add(ModBiomes.AZURE_CAVES).add(ModBiomes.SCORCHING_CAVES).add(ModBiomes.YASHAR_CAVES);
         tag(BiomeTags.IS_END).add(ModBiomes.GRAVITIUM_VALLEY);
         // it stands in for highlands/midlands, so End cities (and their elytra) keep spawning there
         tag(BiomeTags.HAS_END_CITY).add(ModBiomes.GRAVITIUM_VALLEY);

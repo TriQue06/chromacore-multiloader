@@ -3,41 +3,85 @@ package net.trique.chromacore.item;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.trique.chromacore.entity.CelestineBlastEntity;
 import net.trique.chromacore.entity.CelestineOrbEntity;
 import net.trique.chromacore.entity.CelestineSpellEntity;
 import net.trique.chromacore.registry.ModSounds;
 
 /**
- * Celestine Hammer. Hold right click: the hammer is drawn back like a bow and gathers power for {@link #CHARGE_TICKS}
- * ticks (one second) with a rising charge sound and celestine light drawn into its head; the moment
- * it is full it fires itself, launching a big celestine orb straight where the wielder is looking.
- * Letting go before that cancels the shot.
+ * Celestine Hammer, a weapon with two uses. Both are paid in Celestine Shards from the inventory (none in creative).
+ * <ul>
+ *   <li>Right click (hold): the hammer is drawn back like a bow and gathers power for {@link #CHARGE_TICKS} ticks
+ *   (one second) with a rising charge sound and celestine light drawn into its head; the moment it is full it
+ *   fires itself, launching a big celestine orb straight where the wielder is looking. Letting go before that
+ *   cancels the shot. One shard per orb; without a shard it does not start.</li>
+ *   <li>Left click: a {@link #ATTACK_DAMAGE}-damage melee hit. Every enemy hit takes one shard and, if one was
+ *   paid, quakes around itself like a small orb blast centred on it (a quarter of the orb's, the same as a
+ *   Celestine Shard's orb). The wielder is never thrown by their own quake.</li>
+ * </ul>
+ * Held like a sword; only while charging is it held like a drawn bow (see the item model).
  */
 public class CelestineHammerItem extends Item {
 
     public static final int CHARGE_TICKS = 20;
     private static final int COOLDOWN_TICKS = 40;
+    /** Melee damage shown on the tooltip (the player's base 1 plus 4). */
+    public static final float ATTACK_DAMAGE = 5.0F;
+    /** Heavy swing: 1 attack per second. */
+    private static final float ATTACK_SPEED = 1.0F;
+    /** The quake around each enemy hit, next to the orb's blast. */
+    private static final float QUAKE_SCALE = 0.25F;
 
     public CelestineHammerItem(Properties properties) {
-        super(properties);
+        super(properties.attributes(ItemAttributeModifiers.builder()
+                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, ATTACK_DAMAGE - 1.0F,
+                        AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, ATTACK_SPEED - 4.0F,
+                        AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .build()));
+    }
+
+    @Override
+    public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+        super.hurtEnemy(stack, target, attacker);
+        if (!(attacker.level() instanceof ServerLevel server)) {
+            return;
+        }
+        if (attacker instanceof Player player && !CelestineShardItem.consumeShard(player)) {
+            return;
+        }
+        Vec3 center = target.position().add(0.0, target.getBbHeight() * 0.5, 0.0);
+        CelestineBlastEntity.detonate(server, center, attacker, true, QUAKE_SCALE);
     }
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        if (!CelestineShardItem.hasShard(player)) {
+            if (!level.isClientSide()) {
+                level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                        SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 0.8F, 1.6F);
+            }
+            return InteractionResult.FAIL;
+        }
         player.startUsingItem(hand);
         if (!level.isClientSide()) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
@@ -67,6 +111,9 @@ public class CelestineHammerItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
         if (level instanceof ServerLevel server) {
+            if (user instanceof Player player && !CelestineShardItem.consumeShard(player)) {
+                return stack;
+            }
             CelestineOrbEntity.launch(server, user);
             level.playSound(null, user.getX(), user.getY(), user.getZ(),
                     ModSounds.CELESTINE_HAMMER_FIRE.get(), SoundSource.PLAYERS, 1.2F, 0.95F + user.getRandom().nextFloat() * 0.1F);

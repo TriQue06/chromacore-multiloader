@@ -26,29 +26,39 @@ import net.trique.chromacore.registry.ModEntities;
 import net.trique.chromacore.registry.ModSounds;
 
 /**
- * The yasharium healing spell.
+ * The yasharium spells.
  *
- * WAND: three yasharium sigils on the X, Y and Z planes, centred 6 blocks above the caster.
- * Formation (3 s): the first sigil appears and starts turning slowly, a second later the second,
- * a second after that the third. Then all three speed up together for 4 s, from a slow drift to a
- * blur, and burst: in 1 s they swell far bigger and fade out.
- * ORE: a single horizontal sigil left by a broken yasharium ore, growing for 0.5 s, then bursting
- * the same way.
+ * WAND (the Yasharium Wand's reveal): cast at the caster's feet, it reveals the 32x32x32 cube around them. A
+ * yasharium sigil blooms on the ground under them and a green wave runs out along the ground to the edge of the
+ * cube in {@link #WAVE_TICKS} ticks; the revealed things light up as the wave passes them. For
+ * {@link #REVEAL_TICKS} ticks everything the Yashar Visor shows (ores, containers, valuables) and every mob in
+ * the cube shows through walls to every player nearby, like a Spelunker effect without the effect (drawn by the
+ * client, see YasharSight). Nothing is healed and no effect is given.
+ * ORE: a single horizontal sigil left by a broken yasharium ore, growing for 0.25 s, then bursting (in 0.25 s);
+ * at the burst every friendly living thing (anything that is not a monster and is not healed by harming, i.e.
+ * undead) in the 16x16x16 cube around it gets Instant Health III and Regeneration III for 5 seconds.
  *
- * At the burst every friendly living thing (anything that is not a monster and is not healed by
- * harming, i.e. undead) in the 16x16x16 cube around the centre gets Instant Health III and
- * Regeneration III for 5 seconds. All animation is computed on the client from the synced start time.
+ * All animation is computed on the client from the synced start time.
  */
 public class YashariumSpellEntity extends Entity {
 
-    public enum Kind {
-        WAND(60, 140, 20), ORE(0, 10, 10);
+    /** Half the side of the cube the wand reveals. */
+    public static final double REVEAL_REACH = 16.0;
+    /** Ticks the wand's ground wave takes to reach the edge of the cube. */
+    public static final float WAVE_TICKS = 16.0F;
+    /** How long the wand's reveal lasts after the cast. */
+    public static final int REVEAL_TICKS = 20 * 20;
+    /** Ticks over which the revealed outlines shrink away at the end. */
+    public static final float REVEAL_FADE_TICKS = 12.0F;
 
-        /** Length of the formation phase, in which the sigils appear one by one. */
+    public enum Kind {
+        WAND(0, (int) WAVE_TICKS, REVEAL_TICKS), ORE(0, 5, 5);
+
+        /** Unused by both spells; kept so the timing fields stay together. */
         public final int formTicks;
-        /** Ticks until the burst. */
+        /** Ticks until the burst (the wand: the wave reaching the edge of the cube, with its sound). */
         public final int buildTicks;
-        /** Length of the burst animation. */
+        /** Length of what follows the burst (the wand: the reveal). */
         public final int burstTicks;
 
         Kind(int formTicks, int buildTicks, int burstTicks) {
@@ -70,22 +80,17 @@ public class YashariumSpellEntity extends Entity {
     /** Yasharium greens, darkest to brightest. */
     public static final int[] PALETTE = {0x0C5A1E, 0x138A2A, 0x22B53A, 0x4CD94A, 0x9BF06A, 0xD9FFB0};
 
-    /** Half the side of the 16x16x16 healing cube. */
-    private static final double REACH = 8.0;
+    /** Half the side of the ore spell's 16x16x16 healing cube. */
+    private static final double HEAL_REACH = 8.0;
     private static final int REGEN_TICKS = 100;
     private static final int AMPLIFIER = 2;
-    public static final double WAND_HEIGHT = 6.0;
-    /** Ticks between the three sigils appearing during the formation. */
-    public static final int FORM_STAGGER = 20;
-    /** Radius of a wand sigil at rest, in blocks (half its drawn size). */
-    private static final double WAND_RADIUS = 5.0;
 
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(YashariumSpellEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Long> START_TIME = SynchedEntityData.defineId(YashariumSpellEntity.class, EntityDataSerializers.LONG);
 
     private boolean burst;
+    private boolean clientCast;
     private boolean clientBurst;
-    private int clientFormed;
 
     public YashariumSpellEntity(EntityType<? extends YashariumSpellEntity> type, Level level) {
         super(type, level);
@@ -93,11 +98,16 @@ public class YashariumSpellEntity extends Entity {
         this.setNoGravity(true);
     }
 
-    /** The wand spell, 6 blocks above the caster. */
+    /** The wand's reveal, at the caster's feet (the cube it reveals is centred one block higher, see {@link #revealCenter}). */
     public static void castFromWand(ServerLevel level, LivingEntity caster) {
-        spawn(level, caster.position().add(0.0, WAND_HEIGHT, 0.0), Kind.WAND);
-        level.playSound(null, caster.getX(), caster.getY() + WAND_HEIGHT, caster.getZ(),
-                ModSounds.YASHARIUM_SPELL_CAST.get(), SoundSource.PLAYERS, 1.2F, 1.0F);
+        Vec3 feet = caster.position();
+        spawn(level, feet, Kind.WAND);
+        level.playSound(null, feet.x, feet.y, feet.z, ModSounds.YASHARIUM_SPELL_CAST.get(), SoundSource.PLAYERS, 1.2F, 1.0F);
+    }
+
+    /** Centre of the cube a wand spell reveals: one block above where it was cast, about the caster's middle. */
+    public Vec3 revealCenter() {
+        return this.position().add(0.0, 1.0, 0.0);
     }
 
     /** The single sigil a broken yasharium ore leaves behind. */
@@ -131,6 +141,18 @@ public class YashariumSpellEntity extends Entity {
         return (float) (this.level().getGameTime() - start) + partialTicks;
     }
 
+    /**
+     * For the client's reveal: how big the outlines of this wand spell are at {@code age}, 0..1 (1 while the
+     * reveal lasts, shrinking to 0 over its last {@link #REVEAL_FADE_TICKS} ticks), or 0 for an ore spell.
+     */
+    public float revealStrength(float age) {
+        Kind kind = this.getKind();
+        if (kind != Kind.WAND) {
+            return 0.0F;
+        }
+        return Mth.clamp((kind.lifetime() - age) / REVEAL_FADE_TICKS, 0.0F, 1.0F);
+    }
+
     @Override
     public void tick() {
         super.tick();
@@ -139,9 +161,11 @@ public class YashariumSpellEntity extends Entity {
         if (this.level() instanceof ServerLevel server) {
             if (!this.burst && age >= kind.buildTicks) {
                 this.burst = true;
-                this.heal(server);
+                if (kind == Kind.ORE) {
+                    this.heal(server);
+                }
                 server.playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.YASHARIUM_SPELL_BURST.get(),
-                        SoundSource.PLAYERS, kind == Kind.WAND ? 1.6F : 1.0F, kind == Kind.WAND ? 1.0F : 1.15F);
+                        SoundSource.PLAYERS, kind == Kind.WAND ? 1.6F : 1.0F, kind == Kind.WAND ? 1.25F : 1.15F);
             }
             if (age >= kind.lifetime()) {
                 this.discard();
@@ -152,7 +176,7 @@ public class YashariumSpellEntity extends Entity {
     }
 
     private void heal(ServerLevel level) {
-        AABB area = new AABB(this.position(), this.position()).inflate(REACH);
+        AABB area = new AABB(this.position(), this.position()).inflate(HEAL_REACH);
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, area, YashariumSpellEntity::isFriendly)) {
             entity.addEffect(new MobEffectInstance(MobEffects.INSTANT_HEALTH, 1, AMPLIFIER));
             entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, REGEN_TICKS, AMPLIFIER));
@@ -161,17 +185,6 @@ public class YashariumSpellEntity extends Entity {
 
     private static boolean isFriendly(LivingEntity entity) {
         return entity.isAlive() && !(entity instanceof Enemy) && !entity.isInvertedHealAndHarm();
-    }
-
-    /** A point on the unit circle of the given sigil plane (0 = XZ, 1 = XY, 2 = YZ). */
-    private static Vec3 planePoint(int plane, double angle) {
-        double c = Math.cos(angle);
-        double s = Math.sin(angle);
-        return switch (plane) {
-            case 1 -> new Vec3(c, s, 0.0);
-            case 2 -> new Vec3(0.0, c, s);
-            default -> new Vec3(c, 0.0, s);
-        };
     }
 
     private static DustParticleOptions dust(RandomSource random, float scale) {
@@ -187,72 +200,34 @@ public class YashariumSpellEntity extends Entity {
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (age < kind.buildTicks) {
-            if (kind != Kind.WAND) {
-                return;
-            }
-            // each sigil announces itself with a ring of sparks in its own plane
-            while (this.clientFormed < 3 && age >= this.clientFormed * FORM_STAGGER) {
-                int plane = this.clientFormed++;
-                for (int i = 0; i < 48; i++) {
-                    double a = i / 48.0 * Mth.TWO_PI;
-                    Vec3 p = planePoint(plane, a);
-                    this.particle(dust(random, 1.3F), x + p.x * WAND_RADIUS, y + p.y * WAND_RADIUS, z + p.z * WAND_RADIUS, 0.0, 0.0, 0.0);
-                    if (i % 4 == 0) {
-                        this.particle(ParticleTypes.END_ROD, x + p.x * 0.5, y + p.y * 0.5, z + p.z * 0.5,
-                                p.x * 0.3, p.y * 0.3, p.z * 0.3);
-                    }
-                }
-            }
-            float charge = Mth.clamp((age - kind.formTicks) / (kind.buildTicks - kind.formTicks), 0.0F, 1.0F);
-            int sparks = random.nextFloat() < 0.3F + 0.7F * charge ? 1 + (int) (charge * 3.0F) : 0;
-            for (int i = 0; i < sparks; i++) {
-                // sparks drawn inwards as the sigils spin up
-                double a = random.nextDouble() * Mth.TWO_PI;
-                double b = (random.nextDouble() - 0.5) * Math.PI;
-                double r = 6.0 + random.nextDouble() * 2.0;
-                double dx = Math.cos(a) * Math.cos(b) * r;
-                double dy = Math.sin(b) * r;
-                double dz = Math.sin(a) * Math.cos(b) * r;
-                this.particle(dust(random, 1.2F), x + dx, y + dy, z + dz, -dx * 0.08, -dy * 0.08, -dz * 0.08);
-            }
-            return;
-        }
-        if (this.clientBurst) {
-            return;
-        }
-        this.clientBurst = true;
         if (kind == Kind.WAND) {
-            this.wandBurstParticles(random, x, y, z);
-        } else {
+            if (!this.clientCast && age < kind.buildTicks) {
+                this.clientCast = true;
+                this.wandCastParticles(random, x, y, z);
+            }
+            return;
+        }
+        if (age >= kind.buildTicks && !this.clientBurst) {
+            this.clientBurst = true;
             this.oreBurstParticles(random, x, y, z);
         }
     }
 
-    private void wandBurstParticles(RandomSource random, double x, double y, double z) {
-        // a dense green cloud filling the healing cube
-        for (int i = 0; i < 160; i++) {
-            Vec3 d = new Vec3(random.nextGaussian(), random.nextGaussian(), random.nextGaussian()).normalize()
-                    .scale(Math.pow(random.nextDouble(), 0.5) * 8.0);
-            this.particle(dust(random, 1.6F + random.nextFloat() * 1.4F), x + d.x, y + d.y, z + d.z, 0.0, 0.0, 0.0);
+    /** The cast: a ring of green light racing out along the ground, keeping pace with the sigil's wave. */
+    private void wandCastParticles(RandomSource random, double x, double y, double z) {
+        double speed = REVEAL_REACH / WAVE_TICKS;
+        for (int i = 0; i < 72; i++) {
+            double a = i / 72.0 * Mth.TWO_PI;
+            double c = Math.cos(a);
+            double s = Math.sin(a);
+            this.particle(i % 3 == 0 ? ParticleTypes.END_ROD : dust(random, 1.6F), x + c * 0.6, y + 0.15, z + s * 0.6,
+                    c * speed, 0.0, s * speed);
         }
-        // three shockwave rings racing out along the sigil planes
-        for (int plane = 0; plane < 3; plane++) {
-            for (int i = 0; i < 64; i++) {
-                Vec3 p = planePoint(plane, i / 64.0 * Mth.TWO_PI);
-                double speed = plane == 0 ? 1.1 : 0.8;
-                this.particle(ParticleTypes.END_ROD, x + p.x, y + p.y, z + p.z, p.x * speed, p.y * speed, p.z * speed);
-            }
-        }
-        // a fountain of totem sparkles
-        for (int i = 0; i < 90; i++) {
-            Vec3 d = new Vec3(random.nextGaussian(), random.nextGaussian(), random.nextGaussian()).normalize();
-            double speed = 0.6 + random.nextDouble() * 0.9;
-            this.particle(ParticleTypes.TOTEM_OF_UNDYING, x, y, z, d.x * speed, d.y * speed + 0.2, d.z * speed);
-        }
-        for (int i = 0; i < 50; i++) {
-            this.particle(ParticleTypes.HAPPY_VILLAGER, x + (random.nextDouble() - 0.5) * 16.0,
-                    y + (random.nextDouble() - 0.5) * 16.0, z + (random.nextDouble() - 0.5) * 16.0, 0.0, 0.0, 0.0);
+        for (int i = 0; i < 24; i++) {
+            double a = random.nextDouble() * Mth.TWO_PI;
+            double r = random.nextDouble() * 1.5;
+            this.particle(dust(random, 1.2F), x + Math.cos(a) * r, y + 0.1, z + Math.sin(a) * r,
+                    0.0, 0.08 + random.nextDouble() * 0.12, 0.0);
         }
     }
 

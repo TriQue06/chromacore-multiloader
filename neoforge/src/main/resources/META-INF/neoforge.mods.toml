@@ -40,3 +40,15 @@ side = "BOTH"
 # stop your mod loading on the server for example.
 #[features.${mod_id}]
 #openGLVersion="[3.2,)"
+[[dependencies.chromacore]]
+modId = "curios"
+type = "required"
+versionRange = "[17.0.1,)"
+ordering = "AFTER"
+side = "BOTH"
+[[dependencies.chromacore]]
+modId = "geckolib"
+type = "required"
+versionRange = "[5.5.7,)"
+ordering = "AFTER"
+side = "BOTH"

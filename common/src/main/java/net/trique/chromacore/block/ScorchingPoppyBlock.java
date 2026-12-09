@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Ember Caves flower. Grows only on scorchstone; its bloom glows. */
+/** Scorching Caves flower. Grows only on scorchstone; its bloom glows. */
 public class ScorchingPoppyBlock extends FlowerBlock {
 
     public ScorchingPoppyBlock(BlockBehaviour.Properties properties) {

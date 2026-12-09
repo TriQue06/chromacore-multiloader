@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:condition",
+  "if_true": {
+    "type": "minecraft:biome",
+    "biome_is": "chromacore:scorching_caves"
+  },
+  "then_run": {
+    "type": "minecraft:sequence",
+    "sequence": [
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:noise_threshold",
+          "noise": "minecraft:surface",
+          "min_threshold": -0.375,
+          "max_threshold": 0.375
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": "chromacore:scorchstone"
+        }
+      },
+      {
+        "type": "minecraft:block",
+        "result_state": "minecraft:blackstone"
+      }
+    ]
+  }
+}

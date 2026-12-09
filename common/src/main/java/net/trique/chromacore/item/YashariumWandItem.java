@@ -25,8 +25,10 @@ import net.trique.chromacore.registry.ModSounds;
 /**
  * Yasharium Wand. Hold right click: like the Celestine and Phoenix wands, the arm draws the spiral
  * for {@link #CHANNEL_TICKS} ticks with a channel sound and green sparkles at the tip, then the
- * yasharium healing spell is cast 4 blocks above the caster. Letting go early cancels it. Each cast
- * uses up one yasharium (free in creative); the cooldown matches the spell's 5 seconds.
+ * reveal is cast: for {@link YashariumSpellEntity#REVEAL_TICKS} ticks every ore and every mob in the
+ * 32x32x32 cube around the caster shows through walls to every player nearby (see
+ * {@link YashariumSpellEntity}). Letting go early cancels it. Each cast uses up one yasharium (free in
+ * creative); the cooldown lasts as long as the reveal.
  */
 public class YashariumWandItem extends Item {
 

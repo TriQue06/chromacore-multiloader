@@ -19,6 +19,15 @@ import java.util.function.Supplier;
 
 public interface IRegistryHelper {
 
+    default Item createShimmerCapsule(Item.Properties properties) {
+        return new Item(properties);
+    }
+
+    /** The Yashar Visor; a plain item where Curios is not available. */
+    default Item createYasharVisor(Item.Properties properties) {
+        return new Item(properties);
+    }
+
     <T extends Block> Supplier<T> registerBlock(String id, Supplier<T> block);
 
     <T extends Item> Supplier<T> registerItem(String id, Supplier<T> item);

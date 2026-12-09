@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:item/handheld",
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        0.0,
+        90.0,
+        -25.0
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "translation": [
+        1.13,
+        -0.754,
+        -0.309
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0.0,
+        -90.0,
+        25.0
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "translation": [
+        1.13,
+        -0.754,
+        -0.309
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0.0,
+        90.0,
+        -55.0
+      ],
+      "scale": [
+        1.275,
+        1.275,
+        1.275
+      ],
+      "translation": [
+        0.0,
+        -1.031,
+        1.387
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0.0,
+        -90.0,
+        55.0
+      ],
+      "scale": [
+        1.275,
+        1.275,
+        1.275
+      ],
+      "translation": [
+        0.0,
+        -1.031,
+        1.387
+      ]
+    }
+  },
+  "textures": {
+    "layer0": "chromacore:item/concept_weapon"
+  }
+}

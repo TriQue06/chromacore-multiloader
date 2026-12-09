@@ -1,0 +1,14 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.yashar_visor.idle": {
+			"loop": true,
+			"animation_length": 1.0,
+			"bones": {
+				"visor": {
+					"rotation": {"0.0": [0, 0, 0]}
+				}
+			}
+		}
+	}
+}

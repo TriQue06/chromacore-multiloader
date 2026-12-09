@@ -5,17 +5,20 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.trique.chromacore.entity.PhoenixSpellEntity;
 import net.trique.chromacore.entity.PhoenixSpellTimeline;
 
-import java.util.ArrayList;
-import java.util.List;
-
-/** Draws the Phoenix spell's circle and flame-cross planes. */
+/**
+ * The Phoenix spell while it sends its sigils: a phoenix circle spinning hard under the caster's feet with a flame
+ * cross turning the other way beneath it. Both punch in at the cast, beat with every sigil sent, and shrink away
+ * once the last one has landed.
+ */
 public class PhoenixSpellRenderer extends EntityRenderer<PhoenixSpellEntity, PhoenixRenderState> {
 
-    private final List<PhoenixSpellAnimator.Layer> layers = new ArrayList<>();
+    private static final float CIRCLE_SIZE = 4.5F;
+    private static final float CROSS_SIZE = 7.0F;
 
     public PhoenixSpellRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -24,21 +27,27 @@ public class PhoenixSpellRenderer extends EntityRenderer<PhoenixSpellEntity, Pho
 
     @Override
     public void submit(PhoenixRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
-        this.layers.clear();
-        PhoenixSpellAnimator.collect(state.age, this.layers);
-        for (PhoenixSpellAnimator.Layer layer : this.layers) {
-            PhoenixPlanes.submit(poseStack, collector,
-                    layer.texture() == PhoenixSpellAnimator.Texture.CIRCLE ? PhoenixPlanes.CIRCLE : PhoenixPlanes.CROSS,
-                    layer.y(), layer.size(), state.yRot + layer.angle(), layer.alpha());
-        }
+        float a = state.age;
+        float pop = easeOutBack(Mth.clamp(a / 6.0F, 0.0F, 1.0F));
+        float gone = state.outro < 0.0F ? 0.0F : Mth.clamp(state.outro / PhoenixSpellEntity.OUTRO_TICKS, 0.0F, 1.0F);
+        float shrink = 1.0F - gone * gone;
+        // a kick on every sigil leaving the wand
+        float beat = 1.0F + 0.08F * (float) Math.exp(-(a % PhoenixSpellTimeline.DISPATCH_INTERVAL) / 1.6F) * (1.0F - gone);
+        float spin = 24.0F * a;
+        PhoenixPlanes.submit(poseStack, collector, PhoenixPlanes.CROSS, 0.05F, CROSS_SIZE * pop * shrink, state.yRot - spin * 0.5F, 0.9F);
+        PhoenixPlanes.submit(poseStack, collector, PhoenixPlanes.CIRCLE, 0.1F, CIRCLE_SIZE * pop * shrink * beat, state.yRot + spin, 1.0F);
         super.submit(state, poseStack, collector, camera);
+    }
+
+    private static float easeOutBack(float x) {
+        float c1 = 2.2F;
+        float u = x - 1.0F;
+        return 1.0F + (c1 + 1.0F) * u * u * u + c1 * u * u;
     }
 
     @Override
     protected AABB getBoundingBoxForCulling(PhoenixSpellEntity entity, float partialTicks) {
-        // the crosses are up to 60 blocks wide and the shockwaves reach 45 blocks out
-        return entity.getInterpolatedBoundingBox(partialTicks).inflate(45.0, 1.0, 45.0)
-                .expandTowards(0.0, PhoenixSpellTimeline.CROWN_Y + 1.0, 0.0);
+        return entity.getInterpolatedBoundingBox(partialTicks).inflate(CROSS_SIZE * 0.6, 1.0, CROSS_SIZE * 0.6);
     }
 
     @Override
@@ -50,6 +59,7 @@ public class PhoenixSpellRenderer extends EntityRenderer<PhoenixSpellEntity, Pho
     public void extractRenderState(PhoenixSpellEntity entity, PhoenixRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
         state.age = entity.getSpellAge(partialTicks);
+        state.outro = entity.getOutroAge(partialTicks);
         state.yRot = entity.getYRot();
     }
 }

@@ -23,6 +23,16 @@ import java.util.function.Supplier;
 
 public class NeoForgeRegistryHelper implements IRegistryHelper {
 
+    @Override
+    public Item createShimmerCapsule(Item.Properties properties) {
+        return new net.trique.chromacore.item.ShimmerAccessoryItem(properties);
+    }
+
+    @Override
+    public Item createYasharVisor(Item.Properties properties) {
+        return new net.trique.chromacore.item.YasharVisorItem(properties);
+    }
+
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Constants.MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Constants.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Constants.MOD_ID);

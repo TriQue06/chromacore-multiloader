@@ -9,7 +9,6 @@ import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public class ModDataGenerators {
 
@@ -19,7 +18,6 @@ public class ModDataGenerators {
                 .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
                 .add(Registries.BIOME, ModBiomes::bootstrap)
                 .add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap)
-                .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap)
                 .lootTable(new LootTableProvider.SubProviderEntry(ModBlockLootSubProvider::new, LootContextParamSets.BLOCK))
                 .recipe(ModRecipeProvider::new);
     }

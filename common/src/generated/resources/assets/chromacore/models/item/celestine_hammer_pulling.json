@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:item/bow",
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        0.0,
+        90.0,
+        -25.0
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "translation": [
+        1.13,
+        3.878,
+        1.377
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0.0,
+        -90.0,
+        25.0
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "translation": [
+        1.13,
+        3.878,
+        1.377
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        -80.0,
+        -280.0,
+        40.0
+      ],
+      "scale": [
+        1.35,
+        1.35,
+        1.35
+      ],
+      "translation": [
+        -1.33,
+        -0.127,
+        2.661
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        -80.0,
+        260.0,
+        -40.0
+      ],
+      "scale": [
+        1.35,
+        1.35,
+        1.35
+      ],
+      "translation": [
+        -1.33,
+        -0.127,
+        2.661
+      ]
+    }
+  },
+  "textures": {
+    "layer0": "chromacore:item/celestine_hammer"
+  }
+}

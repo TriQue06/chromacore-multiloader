@@ -1,6 +1,7 @@
 package net.trique.chromacore.datagen;
 
 import net.trique.chromacore.Constants;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -8,6 +9,8 @@ import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -214,8 +217,8 @@ public class ModBlockStateProvider implements DataProvider {
 
         addSimpleBlock(blockStates, models, items, "shimmerlight");
 
-        addCrossBlockCustomItemIcon(blockStates, models, items, "shimmering_vines", "shimmering_vines_plant");
-        addCrossBlockNoItem(blockStates, models, "shimmering_vines_plant");
+        addCrossBlockCustomItemIcon(blockStates, models, items, "gleaming_vines", "gleaming_vines_plant");
+        addCrossBlockNoItem(blockStates, models, "gleaming_vines_plant");
 
         addSimpleBlock(blockStates, models, items, "scorchstone");
         addCrossBlockCustomItemIcon(blockStates, models, items, "scorching_vines", "scorching_vines_plant");
@@ -225,42 +228,50 @@ public class ModBlockStateProvider implements DataProvider {
 
         addSimpleBlock(blockStates, models, items, "celestine_block");
         addPointedCrystal(blockStates, models, items, "celestine_spike");
+        addWallPointedCrystal(blockStates, "wall_celestine_spike", "celestine_spike");
 
-        addPillarBlock(blockStates, models, items, "gravitium_block");
         addClusterBlock(blockStates, models, items, "gravitium_cluster");
-        addClusterBlock(blockStates, models, items, "nyxite_cluster");
 
 
         addSimpleItem(models, items, "shimmer_dust");
+        addSimpleItem(models, items, "shimmer_capsule");
         addSimpleItem(models, items, "celestine_shard");
-        addSimpleItem(models, items, "shimmer");
+        addSimpleItem(models, items, "shimmer_0");
+        addSimpleItem(models, items, "shimmer_1");
+        addSimpleItem(models, items, "shimmer_2");
+        items.remove(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "shimmer_0"));
+        items.remove(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "shimmer_1"));
+        items.remove(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "shimmer_2"));
+        items.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "shimmer"), JsonParser.parseString("""
+                {"model":{"type":"minecraft:range_dispatch","property":"minecraft:custom_model_data","index":0,
+                "fallback":{"type":"minecraft:model","model":"chromacore:item/shimmer_0"},
+                "entries":[{"threshold":1,"model":{"type":"minecraft:model","model":"chromacore:item/shimmer_1"}},
+                {"threshold":2,"model":{"type":"minecraft:model","model":"chromacore:item/shimmer_2"}}]}}
+                """));
 
-        addPillarBlock(blockStates, models, items, "nyxite_block");
-        addSimpleBlock(blockStates, models, items, "venomyte_block");
+        addPillarBlock(blockStates, models, items, "gravitium_block");
         addSimpleBlock(blockStates, models, items, "phoenixtone_block");
-        addSimpleBlock(blockStates, models, items, "prismyte_block");
+        addSimpleBlock(blockStates, models, items, "phoenixtone_ore");
         addSimpleBlock(blockStates, models, items, "yasharium_block");
         addSimpleBlock(blockStates, models, items, "yasharium_ore");
-        addSimpleBlock(blockStates, models, items, "deepslate_yasharium_ore");
-        addSimpleBlock(blockStates, models, items, "random_gem_vein");
-        addSimpleBlock(blockStates, models, items, "deepslate_random_gem_vein");
+        addSimpleBlock(blockStates, models, items, "yasharite");
 
-        addHandheldItem(models, items, "celestine_wand");
-        addBowHeldItem(models, items, "celestine_hammer");
-        addHandheldItem(models, items, "echo_wand");
-        addHandheldItem(models, items, "yasharium_wand");
+        addBigHeldItem(models, items, "celestine_wand", false);
+        addCelestineHammer(models, items);
+        // held by the blue gem in the middle of the sprite, not by a handle
+        addBigHeldModel(models, "concept_weapon", "concept_weapon", false, CONCEPT_WEAPON_GRIP);
+        items.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "concept_weapon"), itemDefinition(Constants.MOD_ID + ":item/concept_weapon"));
+        addCelestineShield(items);
+        addBigHeldItem(models, items, "yasharium_wand", false);
         addHandheldItem(models, items, "shadowstep_dagger");
-        addHandheldItem(models, items, "venomfang_blade");
-        addHandheldItem(models, items, "phoenix_wand");
-        addHandheldItem(models, items, "thunder_prism");
-        addHandheldItem(models, items, "gravity_horn");
-        addHandheldItem(models, items, "phoenixfire_staff");
-        addSimpleItem(models, items, "nyxite");
-        addSimpleItem(models, items, "venomyte");
-        addSimpleItem(models, items, "phoenixtone");
-        addSimpleItem(models, items, "prismyte");
+        addBigHeldItem(models, items, "phoenix_wand", false);
         addSimpleItem(models, items, "gravitium");
+        addSimpleItem(models, items, "yashar_visor");
+        addSimpleItem(models, items, "phoenixtone");
         addSimpleItem(models, items, "yasharium");
+        addSimpleItem(models, items, "yasharium_lichen");
+        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/yasharium_lichen"),
+                JsonParser.parseString("{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"chromacore:block/yasharium_lichen\"}}"));
         addBowItem(models, items, "ghost_bow");
 
         PackOutput.PathProvider blockStatePath = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "blockstates");
@@ -594,6 +605,29 @@ public class ModBlockStateProvider implements DataProvider {
         items.put(id, itemDefinition(inventoryModelId));
     }
 
+    /**
+     * Sideways pointed crystal: the vertical crystal's "up" models turned on their side, tip pointing along
+     * {@code facing} (x 90 turns up into north, y then swings it round).
+     */
+    private void addWallPointedCrystal(Map<Identifier, JsonElement> blockStates, String name, String verticalName) {
+        JsonObject variants = new JsonObject();
+        String[] facings = {"north", "east", "south", "west"};
+        for (int i = 0; i < facings.length; i++) {
+            for (String thickness : SPELEOTHEM_THICKNESSES) {
+                JsonObject variant = new JsonObject();
+                variant.addProperty("model", Constants.MOD_ID + ":block/" + verticalName + "_up_" + thickness);
+                variant.addProperty("x", 90);
+                if (i > 0) {
+                    variant.addProperty("y", i * 90);
+                }
+                variants.add("facing=" + facings[i] + ",thickness=" + thickness, variant);
+            }
+        }
+        JsonObject blockState = new JsonObject();
+        blockState.add("variants", variants);
+        blockStates.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, name), blockState);
+    }
+
     private void addPointedCrystal(Map<Identifier, JsonElement> blockStates, Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name) {
 
         Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
@@ -650,6 +684,120 @@ public class ModBlockStateProvider implements DataProvider {
         addItemWithParent(models, items, name, "minecraft:item/bow");
     }
 
+    // ---------------------------------------------------------------- big held items (wands, staff, hammer)
+
+    /** How much bigger wands and the hammer look in other players' hands (third person) and in your own (first person). */
+    private static final float THIRD_PERSON_SCALE = 1.5F;
+    private static final float FIRST_PERSON_SCALE = 1.25F;
+    /** The pixel the hand closes on, from the texture centre (x right, y up): low on the shaft of the diagonal sprites. */
+    private static final Vector3f WAND_GRIP = new Vector3f(-5.0F, -5.0F, 0.0F);
+    private static final Vector3f HAMMER_GRIP = new Vector3f(-3.0F, -3.0F, 0.0F);
+    /** The Concept Weapon's blue pixel, (7, 8) on the texture. */
+    private static final Vector3f CONCEPT_WEAPON_GRIP = new Vector3f(-0.5F, -0.5F, 0.0F);
+
+    /**
+     * A handheld (or bow-held) item drawn bigger in the hands. The parent's hand poses are scaled up and moved so
+     * the grip stays in the fist instead of the whole sprite growing around its centre; ground, GUI and frame
+     * poses stay the parent's.
+     */
+    private void addBigHeldItem(Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name, boolean bowHeld) {
+        addBigHeldModel(models, name, name, bowHeld);
+        items.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, name), itemDefinition(Constants.MOD_ID + ":item/" + name));
+    }
+
+    /**
+     * Celestine Hammer: held like a sword or any other handheld tool (it is also a melee weapon), and like a
+     * drawn bow only while right click is held to charge an orb.
+     */
+    private void addCelestineHammer(Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items) {
+        addBigHeldModel(models, "celestine_hammer", "celestine_hammer", false);
+        addBigHeldModel(models, "celestine_hammer_pulling", "celestine_hammer", true);
+        items.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "celestine_hammer"), JsonParser.parseString("""
+                {
+                  "model": {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:using_item",
+                    "on_false": {"type": "minecraft:model", "model": "chromacore:item/celestine_hammer"},
+                    "on_true": {"type": "minecraft:model", "model": "chromacore:item/celestine_hammer_pulling"}
+                  }
+                }"""));
+    }
+
+    /**
+     * Model {@code item/<model>} of a handheld (or bow-held) item drawn bigger in the hands. The parent's hand poses
+     * are scaled up and moved so the grip stays in the fist instead of the whole sprite growing around its centre;
+     * ground, GUI and frame poses stay the parent's.
+     */
+    private void addBigHeldModel(Map<Identifier, JsonElement> models, String model, String texture, boolean bowHeld) {
+        addBigHeldModel(models, model, texture, bowHeld, bowHeld ? HAMMER_GRIP : WAND_GRIP);
+    }
+
+    /**
+     * As above, with the hand closing on {@code grip} (a pixel from the texture centre) instead: the sprite is moved
+     * so that pixel lands where the parent model puts the hand (on its handle, {@link #WAND_GRIP} / {@link #HAMMER_GRIP}).
+     */
+    private void addBigHeldModel(Map<Identifier, JsonElement> models, String model, String texture, boolean bowHeld, Vector3f grip) {
+        JsonObject json = new JsonObject();
+        json.addProperty("parent", bowHeld ? "minecraft:item/bow" : "minecraft:item/handheld");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("layer0", Constants.MOD_ID + ":item/" + texture);
+        json.add("textures", textures);
+        Vector3f hand = bowHeld ? HAMMER_GRIP : WAND_GRIP;
+        JsonObject display = new JsonObject();
+        if (bowHeld) {
+            // minecraft:item/bow
+            addScaledPose(display, "thirdperson", new float[]{-80, 260, -40}, new float[]{-80, -280, 40}, new float[]{-1, -2, 2.5F}, 0.9F, THIRD_PERSON_SCALE, hand, grip);
+        } else {
+            // minecraft:item/handheld
+            addScaledPose(display, "thirdperson", new float[]{0, -90, 55}, new float[]{0, 90, -55}, new float[]{0, 4, 0.5F}, 0.85F, THIRD_PERSON_SCALE, hand, grip);
+        }
+        addScaledPose(display, "firstperson", new float[]{0, -90, 25}, new float[]{0, 90, -25}, new float[]{1.13F, 3.2F, 1.13F}, 0.68F, FIRST_PERSON_SCALE, hand, grip);
+        json.add("display", display);
+        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/" + model), json);
+    }
+
+    /**
+     * Right and left hand poses for one perspective. The parent pose puts the hand on sprite pixel {@code hand}; scaled
+     * by {@code factor}, pixel {@code grip} should sit there instead. A sprite point p ends up at T + R(scale * p), so
+     * the translation becomes T + R(scale * hand) - R(scale * factor * grip) (with grip = hand this only undoes the
+     * drift of scaling around the centre). For the left hand the game negates the entry's Y/Z rotation and X
+     * translation before applying it, so the shift is worked out with that final rotation and its X goes back in negated.
+     */
+    private static void addScaledPose(JsonObject display, String perspective, float[] rightRot, float[] leftRot,
+                                      float[] translation, float scale, float factor, Vector3f hand, Vector3f grip) {
+        Vector3f right = gripShift(rightRot[0], rightRot[1], rightRot[2], scale, factor, hand, grip);
+        Vector3f left = gripShift(leftRot[0], -leftRot[1], -leftRot[2], scale, factor, hand, grip);
+        display.add(perspective + "_righthand", pose(rightRot,
+                new float[]{translation[0] + right.x, translation[1] + right.y, translation[2] + right.z}, scale * factor));
+        display.add(perspective + "_lefthand", pose(leftRot,
+                new float[]{translation[0] - left.x, translation[1] + left.y, translation[2] + left.z}, scale * factor));
+    }
+
+    /** R(scale * hand) - R(scale * factor * grip), in pixels, for the rotation (rx, ry, rz). */
+    private static Vector3f gripShift(float rx, float ry, float rz, float scale, float factor, Vector3f hand, Vector3f grip) {
+        Quaternionf rotation = new Quaternionf().rotationXYZ((float) Math.toRadians(rx), (float) Math.toRadians(ry),
+                (float) Math.toRadians(rz));
+        Vector3f from = rotation.transform(new Vector3f(hand).mul(scale));
+        Vector3f to = rotation.transform(new Vector3f(grip).mul(scale * factor));
+        return from.sub(to);
+    }
+
+    private static JsonObject pose(float[] rotation, float[] translation, float scale) {
+        JsonObject pose = new JsonObject();
+        pose.add("rotation", array(rotation));
+        pose.add("translation", array(translation));
+        pose.add("scale", array(new float[]{scale, scale, scale}));
+        return pose;
+    }
+
+    private static JsonArray array(float[] values) {
+        JsonArray array = new JsonArray();
+        for (float v : values) {
+            array.add(Math.round(v * 1000.0F) / 1000.0F);
+        }
+        return array;
+    }
+
     private void addItemWithParent(Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name, String parent) {
 
         Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
@@ -662,6 +810,20 @@ public class ModBlockStateProvider implements DataProvider {
         model.add("textures", textures);
         models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/" + name), model);
         items.put(id, itemDefinition(itemModelId));
+    }
+
+    /** Drawn by the chromacore:celestine_shield special renderer, in the vanilla shield's poses. */
+    private void addCelestineShield(Map<Identifier, JsonElement> items) {
+        items.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "celestine_shield"), JsonParser.parseString("""
+                {
+                  "model": {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:using_item",
+                    "on_false": {"type": "minecraft:special", "base": "minecraft:item/shield", "model": {"type": "chromacore:celestine_shield"}},
+                    "on_true": {"type": "minecraft:special", "base": "minecraft:item/shield_blocking", "model": {"type": "chromacore:celestine_shield"}},
+                    "transformation": {"left_rotation": [0, 0, 0, 1], "right_rotation": [0, 0, 0, 1], "scale": [1, -1, -1], "translation": [0, 0, 0]}
+                  }
+                }"""));
     }
 
     private void addBowItem(Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name) {

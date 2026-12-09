@@ -21,12 +21,10 @@ public class ShimmerCavesRegion extends Region {
     private static final Climate.ParameterPoint DRIPSTONE_CAVES_ORIGINAL = Climate.parameters(
             FULL_RANGE, FULL_RANGE, Climate.Parameter.span(0.8F, 1.0F), FULL_RANGE, DEPTH_UNDERGROUND, FULL_RANGE, 0.0F);
 
-    // Average of the three original biomes' humidity/continentalness spans, so all three
-    // cave biomes claim an equal share of climate-parameter space (equal rarity).
-    // Widths kept identical across all three; centers kept distinct so no two biomes
-    // end up with a fully identical 6-axis parameter point (which would make one unreachable).
+    // Yaşar Caves use the wetter end of this region's former Azure Caves band.
     private static final Climate.Parameter EQUALIZED_HUMIDITY_LOW = Climate.Parameter.span(-0.4833F, 0.4833F);
-    private static final Climate.Parameter EQUALIZED_HUMIDITY_HIGH = Climate.Parameter.span(0.0333F, 1.0F);
+    private static final Climate.Parameter AZURE_HUMIDITY = Climate.Parameter.span(0.0333F, 0.6F);
+    private static final Climate.Parameter YASHAR_HUMIDITY = Climate.Parameter.span(0.6F, 1.0F);
     private static final Climate.Parameter EQUALIZED_CONTINENTALNESS_SHIMMER = Climate.Parameter.span(0.1533F, 1.0F);
     private static final Climate.Parameter EQUALIZED_CONTINENTALNESS_AZURE = Climate.Parameter.span(-0.2233F, 0.6233F);
     private static final Climate.Parameter EQUALIZED_CONTINENTALNESS_EMBER = Climate.Parameter.span(-0.2433F, 0.6033F);
@@ -39,14 +37,18 @@ public class ShimmerCavesRegion extends Region {
             FULL_RANGE, Climate.Parameter.span(0.7F, 1.0F), FULL_RANGE, FULL_RANGE, DEPTH_UNDERGROUND, FULL_RANGE, 0.0F);
 
     private static final Climate.ParameterPoint LUSH_CAVES_MEDIUM = Climate.parameters(
-            FULL_RANGE, EQUALIZED_HUMIDITY_HIGH, EQUALIZED_CONTINENTALNESS_AZURE, Climate.Parameter.span(-0.6F, 1.0F),
+            FULL_RANGE, AZURE_HUMIDITY, EQUALIZED_CONTINENTALNESS_AZURE, Climate.Parameter.span(-0.6F, 1.0F),
+            DEPTH_UNDERGROUND, Climate.Parameter.span(-1.0F, 0.3F), 0.0F);
+
+    private static final Climate.ParameterPoint YASHAR_CAVES = Climate.parameters(
+            FULL_RANGE, YASHAR_HUMIDITY, EQUALIZED_CONTINENTALNESS_AZURE, Climate.Parameter.span(-0.6F, 1.0F),
             DEPTH_UNDERGROUND, Climate.Parameter.span(-1.0F, 0.3F), 0.0F);
 
     private static final Climate.ParameterPoint SULFUR_CAVES_ORIGINAL = Climate.parameters(
             FULL_RANGE, FULL_RANGE, Climate.Parameter.span(-0.19F, 0.55F), Climate.Parameter.span(0.45F, 1.0F),
             DEPTH_UNDERGROUND, Climate.Parameter.span(-1.1F, -0.85F), 0.0F);
 
-    private static final Climate.ParameterPoint EMBER_CAVES_MEDIUM = Climate.parameters(
+    private static final Climate.ParameterPoint SCORCHING_CAVES_MEDIUM = Climate.parameters(
             FULL_RANGE, EQUALIZED_HUMIDITY_LOW, EQUALIZED_CONTINENTALNESS_EMBER, Climate.Parameter.span(-0.6F, 1.0F),
             DEPTH_UNDERGROUND, Climate.Parameter.span(-1.0F, 0.3F), 0.0F);
 
@@ -63,8 +65,9 @@ public class ShimmerCavesRegion extends Region {
             builder.replaceParameter(LUSH_CAVES_ORIGINAL, LUSH_CAVES_MEDIUM);
             builder.replaceBiome(LUSH_CAVES_ORIGINAL, ModBiomes.AZURE_CAVES);
 
-            builder.replaceParameter(SULFUR_CAVES_ORIGINAL, EMBER_CAVES_MEDIUM);
-            builder.replaceBiome(SULFUR_CAVES_ORIGINAL, ModBiomes.EMBER_CAVES);
+            builder.replaceParameter(SULFUR_CAVES_ORIGINAL, SCORCHING_CAVES_MEDIUM);
+            builder.replaceBiome(SULFUR_CAVES_ORIGINAL, ModBiomes.SCORCHING_CAVES);
         });
+        addBiome(mapper, YASHAR_CAVES, ModBiomes.YASHAR_CAVES);
     }
 }

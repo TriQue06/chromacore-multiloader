@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.trique.chromacore.registry.ModBlocks;
 
 /**
- * Scorchstone, the Ember Caves' own stone. The scorching plants only grow on it, and bone meal on
+ * Scorchstone, the Scorching Caves' own stone. The scorching plants only grow on it, and bone meal on
  * its top face sprouts scorching shrubs (and now and then a poppy) on the scorchstone around it,
  * the way nylium sprouts nether vegetation.
  */

@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Ember Caves ground cover: a low, smouldering shrub; grows only on scorchstone. */
+/** Scorching Caves ground cover: a low, smouldering shrub; grows only on scorchstone. */
 public class ScorchingShrubBlock extends VegetationBlock {
 
     private static final VoxelShape SHAPE = Block.column(12.0, 0.0, 13.0);

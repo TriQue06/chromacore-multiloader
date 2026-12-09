@@ -49,86 +49,6 @@
       }
     ]
   },
-  "effect.shimmer.onset": {
-    "subtitle": "subtitles.chromacore.effect.shimmer.onset",
-    "sounds": [
-      {
-        "name": "chromacore:shimmer/onset",
-        "volume": 0.85
-      }
-    ]
-  },
-  "effect.shimmer.music": {
-    "subtitle": "subtitles.chromacore.effect.shimmer.music",
-    "sounds": [
-      {
-        "name": "chromacore:shimmer/music",
-        "volume": 0.5,
-        "stream": true
-      }
-    ]
-  },
-  "effect.shimmer.heartbeat": {
-    "subtitle": "subtitles.chromacore.effect.shimmer.heartbeat",
-    "sounds": [
-      {
-        "name": "chromacore:shimmer/heartbeat",
-        "volume": 0.9
-      }
-    ]
-  },
-  "effect.shimmer.whispers": {
-    "subtitle": "subtitles.chromacore.effect.shimmer.whispers",
-    "sounds": [
-      {
-        "name": "chromacore:shimmer/whispers"
-      }
-    ]
-  },
-  "effect.shimmer.scream": {
-    "subtitle": "subtitles.chromacore.effect.shimmer.scream",
-    "sounds": [
-      {
-        "name": "chromacore:shimmer/scream",
-        "volume": 0.7
-      }
-    ]
-  },
-  "effect.shimmer.glitch": {
-    "subtitle": "subtitles.chromacore.effect.shimmer.glitch",
-    "sounds": [
-      {
-        "name": "chromacore:shimmer/glitch",
-        "volume": 0.75
-      }
-    ]
-  },
-  "effect.shimmer.blast": {
-    "subtitle": "subtitles.chromacore.effect.shimmer.blast",
-    "sounds": [
-      {
-        "name": "chromacore:shimmer/blast",
-        "volume": 0.8
-      }
-    ]
-  },
-  "effect.shimmer.blackout": {
-    "subtitle": "subtitles.chromacore.effect.shimmer.blackout",
-    "sounds": [
-      {
-        "name": "chromacore:shimmer/blackout",
-        "volume": 0.9
-      }
-    ]
-  },
-  "effect.shimmer.end": {
-    "subtitle": "subtitles.chromacore.effect.shimmer.end",
-    "sounds": [
-      {
-        "name": "chromacore:shimmer/end"
-      }
-    ]
-  },
   "block.shimmerbloom.sneeze": {
     "subtitle": "subtitles.chromacore.block.shimmerbloom.sneeze",
     "sounds": [
@@ -213,14 +133,6 @@
       }
     ]
   },
-  "block.gravitium_cluster.burst": {
-    "subtitle": "subtitles.chromacore.block.gravitium_cluster.burst",
-    "sounds": [
-      {
-        "name": "chromacore:gravitium/burst"
-      }
-    ]
-  },
   "spell.yasharium.cast": {
     "subtitle": "subtitles.chromacore.spell.yasharium.cast",
     "sounds": [
@@ -245,11 +157,11 @@
       }
     ]
   },
-  "block.nyxite_cluster.burst": {
-    "subtitle": "subtitles.chromacore.block.nyxite_cluster.burst",
+  "block.gravitium_cluster.burst": {
+    "subtitle": "subtitles.chromacore.block.gravitium_cluster.burst",
     "sounds": [
       {
-        "name": "chromacore:nyxite/burst"
+        "name": "chromacore:gravitium/burst"
       }
     ]
   },
@@ -282,6 +194,25 @@
     "sounds": [
       {
         "name": "chromacore:celestine/orb_explode"
+      }
+    ]
+  },
+  "item.concept_weapon.burst": {
+    "subtitle": "subtitles.chromacore.item.concept_weapon.burst",
+    "sounds": [
+      {
+        "name": "chromacore:celestine/orb_explode",
+        "pitch": 1.3
+      }
+    ]
+  },
+  "item.shimmer.gulp": {
+    "subtitle": "subtitles.chromacore.item.shimmer.gulp",
+    "sounds": [
+      {
+        "name": "minecraft:random/burp",
+        "pitch": 0.55,
+        "volume": 1.0
       }
     ]
   }

@@ -17,38 +17,24 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.trique.chromacore.block.NyxiteClusterBlock;
+import net.trique.chromacore.block.GravitiumClusterBlock;
 import net.trique.chromacore.registry.ModEntities;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The flat spell sprite a charged gravitium or nyxite cluster leaves behind when it breaks. It grows
+ * The flat spell sprite a charged gravitium cluster leaves behind when it breaks. It grows
  * from a speck to 8 blocks across in 10 ticks (0.5 s), lying in the plane of the surface the cluster
  * grew from. The sprite itself is drawn by GravitiumBurstRenderer from the synced start time.
  *
- * The nyxite one also carries out the burst's blinks on the server: everything caught by the burst
- * is teleported again {@link NyxiteClusterBlock#BLINK_INTERVAL} ticks after the previous blink.
+ * It also carries out the burst's blinks on the server: everything caught by the burst
+ * is teleported again {@link GravitiumClusterBlock#BLINK_INTERVAL} ticks after the previous blink.
  */
 public class GravitiumBurstEntity extends Entity {
 
-    public enum Variant {
-        GRAVITIUM(new int[]{0x591468, 0x771587, 0xAE25C0, 0xCE2DDF, 0xE77CF0, 0xF6C8FA}),
-        NYXITE(new int[]{0x28133F, 0x331E4C, 0x432862, 0x79549C, 0xC4A7DE, 0xF6E8FE});
-
-        /** Darkest to brightest. */
-        public final int[] palette;
-
-        Variant(int[] palette) {
-            this.palette = palette;
-        }
-
-        static Variant byId(int id) {
-            Variant[] values = values();
-            return values[Mth.clamp(id, 0, values.length - 1)];
-        }
-    }
+    /** Darkest to brightest. */
+    public static final int[] PALETTE = {0x28133F, 0x331E4C, 0x432862, 0x79549C, 0xC4A7DE, 0xF6E8FE};
 
     /** Ticks for the sprite to reach full size. */
     public static final float GROW_TICKS = 10.0F;
@@ -58,10 +44,9 @@ public class GravitiumBurstEntity extends Entity {
 
     private static final EntityDataAccessor<Long> START_TIME = SynchedEntityData.defineId(GravitiumBurstEntity.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Integer> FACING = SynchedEntityData.defineId(GravitiumBurstEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(GravitiumBurstEntity.class, EntityDataSerializers.INT);
 
     private boolean puffed;
-    /** Server only: who the nyxite burst caught, and how many blinks they have had. */
+    /** Server only: who the burst caught, and how many blinks they have had. */
     private final List<LivingEntity> blinkTargets = new ArrayList<>();
     private int blinksDone;
 
@@ -71,12 +56,11 @@ public class GravitiumBurstEntity extends Entity {
         this.setNoGravity(true);
     }
 
-    public static GravitiumBurstEntity spawn(ServerLevel level, Vec3 pos, Direction facing, Variant variant) {
+    public static GravitiumBurstEntity spawn(ServerLevel level, Vec3 pos, Direction facing) {
         GravitiumBurstEntity burst = new GravitiumBurstEntity(ModEntities.GRAVITIUM_BURST.get(), level);
         burst.snapTo(pos.x, pos.y, pos.z, level.getRandom().nextFloat() * 360.0F, 0.0F);
         burst.entityData.set(START_TIME, level.getGameTime());
         burst.entityData.set(FACING, facing.get3DDataValue());
-        burst.entityData.set(VARIANT, variant.ordinal());
         level.addFreshEntity(burst);
         return burst;
     }
@@ -92,11 +76,6 @@ public class GravitiumBurstEntity extends Entity {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(START_TIME, -1L);
         builder.define(FACING, Direction.UP.get3DDataValue());
-        builder.define(VARIANT, Variant.GRAVITIUM.ordinal());
-    }
-
-    public Variant getVariant() {
-        return Variant.byId(this.entityData.get(VARIANT));
     }
 
     public Direction getFacing() {
@@ -116,11 +95,11 @@ public class GravitiumBurstEntity extends Entity {
         super.tick();
         if (this.level() instanceof ServerLevel server) {
             float age = this.getBurstAge(0.0F);
-            while (!this.blinkTargets.isEmpty() && this.blinksDone < NyxiteClusterBlock.BLINKS
-                    && age >= this.blinksDone * NyxiteClusterBlock.BLINK_INTERVAL) {
+            while (!this.blinkTargets.isEmpty() && this.blinksDone < GravitiumClusterBlock.BLINKS
+                    && age >= this.blinksDone * GravitiumClusterBlock.BLINK_INTERVAL) {
                 this.blinksDone++;
                 for (LivingEntity target : this.blinkTargets) {
-                    NyxiteClusterBlock.blink(server, target, this.position());
+                    GravitiumClusterBlock.blink(server, target, this.position());
                 }
             }
             if (age >= LIFETIME) {
@@ -147,25 +126,18 @@ public class GravitiumBurstEntity extends Entity {
                 case Z -> new Vec3(u, v, 0.0);
                 case X -> new Vec3(0.0, u, v);
             };
-            int[] palette = this.getVariant().palette;
+            int[] palette = PALETTE;
             int color = palette[2 + random.nextInt(palette.length - 2)];
             level.addParticle(new DustParticleOptions(color, 1.2F + random.nextFloat()), this.getX(), this.getY(), this.getZ(),
                     velocity.x, velocity.y, velocity.z);
         }
-        if (this.getVariant() == Variant.NYXITE) {
-            for (int i = 0; i < 14; i++) {
-                level.addParticle(ParticleTypes.PORTAL, this.getX(), this.getY(), this.getZ(),
-                        (random.nextDouble() - 0.5) * 2.0, (random.nextDouble() - 0.5) * 2.0, (random.nextDouble() - 0.5) * 2.0);
-            }
-            for (int i = 0; i < 6; i++) {
-                level.addParticle(ParticleTypes.LARGE_SMOKE, this.getX(), this.getY(), this.getZ(),
-                        (random.nextDouble() - 0.5) * 0.15, 0.02 + random.nextDouble() * 0.05, (random.nextDouble() - 0.5) * 0.15);
-            }
-            return;
+        for (int i = 0; i < 14; i++) {
+            level.addParticle(ParticleTypes.PORTAL, this.getX(), this.getY(), this.getZ(),
+                    (random.nextDouble() - 0.5) * 2.0, (random.nextDouble() - 0.5) * 2.0, (random.nextDouble() - 0.5) * 2.0);
         }
         for (int i = 0; i < 6; i++) {
-            level.addParticle(ParticleTypes.END_ROD, this.getX(), this.getY(), this.getZ(),
-                    (random.nextDouble() - 0.5) * 0.25, 0.08 + random.nextDouble() * 0.12, (random.nextDouble() - 0.5) * 0.25);
+            level.addParticle(ParticleTypes.LARGE_SMOKE, this.getX(), this.getY(), this.getZ(),
+                    (random.nextDouble() - 0.5) * 0.15, 0.02 + random.nextDouble() * 0.05, (random.nextDouble() - 0.5) * 0.15);
         }
     }
 

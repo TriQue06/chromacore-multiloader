@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "chromacore:block/gleaming_vines_plant"
+  }
+}

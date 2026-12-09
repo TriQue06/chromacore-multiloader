@@ -17,7 +17,7 @@ import net.trique.chromacore.block.BurstingClusterBlock;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Large Gravitium / Large Nyxite: the End counterpart of Mythic Chasms' Large Citrine. A round
+ * Large Gravitium: the End counterpart of Mythic Chasms' Large Citrine. A round
  * footprint of solid {@code column} blocks, tallest in the middle and falling off towards the rim,
  * every column tipped with a burst-ready (on-crystal) {@code cluster}: always on the centre, by
  * chance elsewhere.
