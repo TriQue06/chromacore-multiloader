@@ -8,7 +8,6 @@
     "PlayerBlockingMixin"
   ],
   "client": [
-    "MixinMinecraft",
     "ShimmerTooltipMixin",
     "HumanoidModelMixin",
     "FirstPersonHandsAndItemsRendererMixin",

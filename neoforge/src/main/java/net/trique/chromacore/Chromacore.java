@@ -33,8 +33,6 @@ public class Chromacore {
 
         NeoForge.EVENT_BUS.addListener(Chromacore::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(Chromacore::onPlayerTick);
-
-        Constants.LOG.info("Hello NeoForge world!");
     }
 
     private static void onIncomingDamage(LivingIncomingDamageEvent event) {
