@@ -31,8 +31,10 @@ import net.trique.chromacore.registry.ModMobEffects;
 import net.trique.chromacore.registry.ModSounds;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Deque;
 import java.util.List;
 import java.util.UUID;
 
@@ -41,10 +43,9 @@ import static net.trique.chromacore.entity.PhoenixSpellTimeline.*;
 /**
  * The Phoenix Wand spell. The moment it is cast the caster gets Phoenix and every friend within
  * {@link PhoenixSpellTimeline#EFFECT_RADIUS} blocks (players and every mob that is not a monster) is listed,
- * nearest first. Then, one every {@link PhoenixSpellTimeline#DISPATCH_INTERVAL} ticks, a spinning phoenix sigil
- * ({@link PhoenixBoltEntity}) leaves the wand for each of them in that order and gives them Phoenix when it
- * arrives: if they take a lethal hit while it lasts, they rise again where they received it. The spell ends once
- * the last sigil has landed.
+ * nearest first. A spinning sigil flies from the wand to each target, with the next launch triggered at
+ * the previous flight's halfway point. It gives the target Phoenix on arrival. The spell ends after the
+ * last sigil lands.
  * <p>
  * While it runs, a phoenix circle and flame cross spin under the caster's feet (it follows them), popping in at
  * the cast and shrinking away at the end. Its age comes from the synced start time.
@@ -58,6 +59,8 @@ public class PhoenixSpellEntity extends Entity {
             SynchedEntityData.defineId(PhoenixSpellEntity.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Integer> OWNER =
             SynchedEntityData.defineId(PhoenixSpellEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Long> LAST_DISPATCH =
+            SynchedEntityData.defineId(PhoenixSpellEntity.class, EntityDataSerializers.LONG);
 
     /** Phoenix palette, darkest to lightest, taken from the circle texture. */
     public static final int[] PALETTE = {0x6D1402, 0x9F2004, 0xCC3E08, 0xF26A1F, 0xFEC15C, 0xFCE7BD};
@@ -67,10 +70,11 @@ public class PhoenixSpellEntity extends Entity {
 
     private @Nullable UUID ownerId;
     /** Server: friends still waiting for their sigil, nearest first. */
-    private final List<LivingEntity> queue = new ArrayList<>();
+    private final Deque<LivingEntity> queue = new ArrayDeque<>();
     private final List<PhoenixBoltEntity> inFlight = new ArrayList<>();
+    private @Nullable PhoenixBoltEntity lastBolt;
+    private InteractionHand castingHand = InteractionHand.MAIN_HAND;
     private int sent;
-    private int nextDispatch;
     private boolean clientCast;
 
     public PhoenixSpellEntity(EntityType<? extends PhoenixSpellEntity> type, Level level) {
@@ -83,6 +87,7 @@ public class PhoenixSpellEntity extends Entity {
         PhoenixSpellEntity spell = new PhoenixSpellEntity(ModEntities.PHOENIX_SPELL.get(), level);
         spell.snapTo(caster.getX(), caster.getY(), caster.getZ(), caster.getYRot(), 0.0F);
         spell.ownerId = caster.getUUID();
+        spell.castingHand = caster.getUsedItemHand();
         spell.entityData.set(START_TIME, level.getGameTime());
         spell.entityData.set(OWNER, caster.getId());
 
@@ -119,6 +124,7 @@ public class PhoenixSpellEntity extends Entity {
         builder.define(START_TIME, -1L);
         builder.define(END_TIME, -1L);
         builder.define(OWNER, -1);
+        builder.define(LAST_DISPATCH, -1L);
     }
 
     public float getSpellAge(float partialTicks) {
@@ -136,6 +142,11 @@ public class PhoenixSpellEntity extends Entity {
             return -1.0F;
         }
         return (float) (this.level().getGameTime() - end) + partialTicks;
+    }
+
+    public float getDispatchAge(float partialTicks) {
+        long start = this.entityData.get(LAST_DISPATCH);
+        return start < 0L ? -1.0F : (float) (this.level().getGameTime() - start) + partialTicks;
     }
 
     private @Nullable Entity owner() {
@@ -170,16 +181,22 @@ public class PhoenixSpellEntity extends Entity {
             this.finish(server);
             return;
         }
-        if (!this.queue.isEmpty() && this.getSpellAge(0.0F) >= this.nextDispatch) {
-            LivingEntity target = this.queue.removeFirst();
-            if (target.isAlive() && target.level() == server) {
-                this.inFlight.add(PhoenixBoltEntity.launch(server, wandTip(caster), target, caster));
+        if (this.lastBolt == null || this.lastBolt.isRemoved() || this.lastBolt.hasReachedHalfway()) {
+            LivingEntity target;
+            while ((target = this.queue.pollFirst()) != null) {
+                if (!canBeReborn(target) || target.level() != server) {
+                    continue;
+                }
+                PhoenixBoltEntity bolt = PhoenixBoltEntity.launch(server, wandTip(caster, this.castingHand), target, caster);
+                this.lastBolt = bolt;
+                this.inFlight.add(bolt);
+                this.entityData.set(LAST_DISPATCH, server.getGameTime());
                 // a rising whoosh, a little higher for every sigil
                 server.playSound(null, caster.getX(), caster.getY(), caster.getZ(), SoundEvents.BLAZE_SHOOT,
                         SoundSource.PLAYERS, 0.7F, Math.min(2.0F, 1.0F + 0.06F * this.sent));
                 this.sent++;
+                break;
             }
-            this.nextDispatch = (int) this.getSpellAge(0.0F) + DISPATCH_INTERVAL;
         }
         this.inFlight.removeIf(Entity::isRemoved);
         if (this.queue.isEmpty() && this.inFlight.isEmpty()) {
@@ -192,11 +209,10 @@ public class PhoenixSpellEntity extends Entity {
     }
 
     /** Roughly where the wand's tip is: in front of the caster, on the side of the hand holding it. */
-    public static Vec3 wandTip(LivingEntity caster) {
+    private static Vec3 wandTip(LivingEntity caster, InteractionHand hand) {
         Vec3 look = caster.getLookAngle();
         Vec3 right = look.cross(new Vec3(0.0, 1.0, 0.0));
         right = right.lengthSqr() < 1.0E-4 ? new Vec3(1.0, 0.0, 0.0) : right.normalize();
-        InteractionHand hand = caster.getUsedItemHand();
         boolean rightHand = (hand == InteractionHand.MAIN_HAND) == (caster.getMainArm() == HumanoidArm.RIGHT);
         return caster.getEyePosition()
                 .add(look.scale(0.8))

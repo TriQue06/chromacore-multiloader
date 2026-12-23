@@ -9,11 +9,14 @@ import net.trique.chromacore.Constants;
 public final class ModBlockTags {
 
     /**
-     * What the Yashar Visor and the Yasharium Wand's reveal show through walls: ores, containers, valuables (Mythic
+     * What the Yashar Visor shows through walls: ores, containers, valuables (Mythic
      * Upgrades' Spelunker list).
      */
     public static final TagKey<Block> YASHAR_VISOR_HIGHLIGHTED = TagKey.create(Registries.BLOCK,
             Identifier.fromNamespaceAndPath(Constants.MOD_ID, "yashar_visor_highlighted"));
+
+    public static final TagKey<Block> YASHARIUM_SCAN_ORES = TagKey.create(Registries.BLOCK,
+            Identifier.fromNamespaceAndPath(Constants.MOD_ID, "yasharium_scan_ores"));
 
     private ModBlockTags() {
     }

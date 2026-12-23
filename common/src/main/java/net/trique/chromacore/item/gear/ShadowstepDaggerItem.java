@@ -1,5 +1,7 @@
 package net.trique.chromacore.item.gear;
 
+import net.trique.chromacore.entity.YashariumSpellEntity;
+
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -59,8 +61,8 @@ public class ShadowstepDaggerItem extends Item {
     @Override
     public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         if (!(attacker instanceof Player player)) return;
-        Level level = player.level();
-        if (level.isClientSide()) return;
+        if (!(player.level() instanceof ServerLevel level)) return;
+        YashariumSpellEntity.markGhostHit(level, target);
 
         CustomData cd = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
         CompoundTag tag = cd.copyTag();
@@ -76,7 +78,7 @@ public class ShadowstepDaggerItem extends Item {
         }
 
         if (player instanceof ServerPlayer sp && target.isAlive()) {
-            tryTeleportAround((ServerLevel) level, sp, target);
+            tryTeleportAround(level, sp, target);
             sp.lookAt(EntityAnchorArgument.Anchor.EYES, target.getEyePosition());
         }
 
@@ -86,10 +88,12 @@ public class ShadowstepDaggerItem extends Item {
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
 
         if (combo >= MAX_COMBO) {
-            if (player.getAbilities().instabuild || !findChargeResource(player).isEmpty()) {
-                if (!player.getAbilities().instabuild)
-                    findChargeResource(player).shrink(1);
-                player.getCooldowns().addCooldown(stack, COOLDOWN_TICKS);
+            if (!player.getAbilities().instabuild) {
+                ItemStack fuel = findChargeResource(player);
+                if (!fuel.isEmpty()) {
+                    fuel.shrink(1);
+                    player.getCooldowns().addCooldown(stack, COOLDOWN_TICKS);
+                }
             }
             clearCombo(player, stack);
         }

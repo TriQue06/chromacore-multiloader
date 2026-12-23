@@ -1,6 +1,5 @@
 // 26.3	2026-11-25T18:03:15.8242529	Registries for World (chromacore[0]): [chromacore]
-1a5a7cea1a1a7f0730f4f2e62a348388e25ac3a9 data/chromacore/damage_type/azure_beam.json
-7ebbd69f11a28f189c5bd57add52a75ad64eb152 data/chromacore/worldgen/biome/azure_caves.json
+7ebbd69f11a28f189c5bd57add52a75ad64eb152 data/chromacore/worldgen/biome/celestine_caves.json
 1b9190be731ad7d38325fa382f1e15755d188b08 data/chromacore/worldgen/biome/gravitium_valley.json
 3107cc6164c62d9ad767d29a54711f15a5956039 data/chromacore/worldgen/biome/scorching_caves.json
 0284a1bfe56a7cbc8e1859d949413c4af461e544 data/chromacore/worldgen/biome/shimmer_caves.json

@@ -51,8 +51,9 @@ public class GemforgedEvents {
 
         if (until > 0 && level.getGameTime() > until) {
             dagger.clearCombo(player, main);
-            player.getCooldowns().addCooldown(main,
-                    ShadowstepDaggerItem.COOLDOWN_TICKS);
+            if (!player.isCreative()) {
+                player.getCooldowns().addCooldown(main, ShadowstepDaggerItem.COOLDOWN_TICKS);
+            }
         }
     }
 

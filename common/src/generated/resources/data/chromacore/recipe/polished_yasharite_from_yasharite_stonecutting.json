@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "chromacore:yasharite",
+  "result": {
+    "id": "chromacore:polished_yasharite"
+  }
+}

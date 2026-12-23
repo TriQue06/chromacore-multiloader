@@ -32,7 +32,7 @@ import java.util.function.Consumer;
  * climate bands (which are each about equally common) every patch covers roughly the same share,
  * about 5-7% of that ordinary underground, i.e. scattered pockets rather than a takeover.
  * <ul>
- *   <li>Azure Caves (icy): cold and dry, temperature -1..-0.45, humidity -1..-0.25</li>
+ *   <li>Celestine Caves (icy): cold and dry, temperature -1..-0.45, humidity -1..-0.25</li>
  *   <li>Shimmer Caves: cool and moderate, temperature -0.45..-0.15, humidity 0..0.4</li>
  *   <li>Yashar Caves (lush green): warm and humid, temperature 0.05..0.55, humidity 0.2..0.69,
  *       next to where lush caves begin</li>
@@ -55,7 +55,7 @@ public class ChromacoreOverworldRegion extends Region {
     /** Above sulfur caves' weirdness (-1.1..-0.85). */
     private static final Climate.Parameter WEIRDNESS = Climate.Parameter.span(-0.8F, 1.0F);
 
-    private static final Climate.ParameterPoint AZURE_CAVES = cave(-1.0F, -0.45F, -1.0F, -0.25F);
+    private static final Climate.ParameterPoint CELESTINE_CAVES = cave(-1.0F, -0.45F, -1.0F, -0.25F);
     private static final Climate.ParameterPoint SHIMMER_CAVES = cave(-0.45F, -0.15F, 0.0F, 0.4F);
     private static final Climate.ParameterPoint YASHAR_CAVES = cave(0.05F, 0.55F, 0.2F, 0.69F);
     private static final Climate.ParameterPoint SCORCHING_CAVES = cave(0.55F, 1.0F, -1.0F, -0.25F);
@@ -76,7 +76,7 @@ public class ChromacoreOverworldRegion extends Region {
         // the whole vanilla overworld, untouched
         addModifiedVanillaOverworldBiomes(mapper, builder -> {});
 
-        addBiome(mapper, AZURE_CAVES, ModBiomes.AZURE_CAVES);
+        addBiome(mapper, CELESTINE_CAVES, ModBiomes.CELESTINE_CAVES);
         addBiome(mapper, SHIMMER_CAVES, ModBiomes.SHIMMER_CAVES);
         addBiome(mapper, YASHAR_CAVES, ModBiomes.YASHAR_CAVES);
         addBiome(mapper, SCORCHING_CAVES, ModBiomes.SCORCHING_CAVES);

@@ -4,7 +4,6 @@ import com.mojang.serialization.MapCodec;
 import net.trique.chromacore.Constants;
 import net.trique.chromacore.platform.services.IRegistryHelper;
 import net.minecraft.core.Registry;
-import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -60,12 +59,6 @@ public class FabricRegistryHelper implements IRegistryHelper {
     @Override
     public <T extends MobEffect> Supplier<T> registerMobEffect(String id, Supplier<T> effect) {
         T value = Registry.register(BuiltInRegistries.MOB_EFFECT, Identifier.fromNamespaceAndPath(Constants.MOD_ID, id), effect.get());
-        return () -> value;
-    }
-
-    @Override
-    public <T extends ParticleType<?>> Supplier<T> registerParticleType(String id, Supplier<T> type) {
-        T value = Registry.register(BuiltInRegistries.PARTICLE_TYPE, Identifier.fromNamespaceAndPath(Constants.MOD_ID, id), type.get());
         return () -> value;
     }
 

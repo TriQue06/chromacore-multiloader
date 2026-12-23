@@ -65,13 +65,13 @@ public class CelestineBlastEntity extends Entity {
         detonate(level, at, cause, false);
     }
 
-    /** The orb's blast; with {@code spareCause} it does not throw {@code cause} (the Celestine Shield's orbs). */
+    /** The orb's blast; with {@code spareCause} it does not throw {@code cause}. */
     public static void detonate(ServerLevel level, Vec3 at, @Nullable Entity cause, boolean spareCause) {
         detonate(level, at, cause, spareCause, 1.0F);
     }
 
     /**
-     * The blast of an orb {@code scale} times the hammer's (the Celestine Shard's are a quarter): the show, the
+     * The blast of an orb at {@code scale} times its usual size: the show, the
      * reach, the outward throw and the lift all shrink with it, and the bang is quieter and higher.
      */
     public static void detonate(ServerLevel level, Vec3 at, @Nullable Entity cause, boolean spareCause, float scale) {
@@ -112,19 +112,25 @@ public class CelestineBlastEntity extends Entity {
             if (dist > radius) {
                 continue;
             }
-            Vec3 dir = dist > 1.0E-3 ? offset.scale(1.0 / dist) : new Vec3(0.0, 1.0, 0.0);
-            double falloff = 1.0 - dist / radius;
-            double resistance = Mth.clamp(target.getAttributeValue(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE), 0.0, 1.0);
-            double power = (pushEdge + (pushCenter - pushEdge) * falloff) * (1.0 - resistance * 0.75);
-            // knockback is horizontal only; height comes from the separate lift, so even a blast right
-            // under your feet cannot send you higher than LIFT_CENTER allows
-            double lift = (LIFT_EDGE + (LIFT_CENTER - LIFT_EDGE) * falloff) * liftScale * (1.0 - resistance * 0.75);
-            Vec3 current = target.getDeltaMovement();
-            target.setDeltaMovement(current.x * 0.2 + dir.x * power, lift, current.z * 0.2 + dir.z * power);
-            // syncVelocity also sends the new motion to the player themselves (needsSync only reaches
-            // the players watching them), so the shooter is launched too
-            target.syncVelocity = true;
+            launch(target, offset, dist, radius, pushCenter, pushEdge, liftScale);
         }
+    }
+
+    static void launchFromHammerBlast(Entity target, Vec3 offset) {
+        launch(target, offset, offset.length(), RADIUS, PUSH_CENTER, PUSH_EDGE, 1.0);
+    }
+
+    private static void launch(Entity target, Vec3 offset, double distance, double radius,
+                               double pushCenter, double pushEdge, double liftScale) {
+        Vec3 dir = distance > 1.0E-3 ? offset.scale(1.0 / distance) : Vec3.ZERO;
+        double falloff = Math.max(0.0, 1.0 - distance / radius);
+        double resistance = target instanceof LivingEntity living
+                ? Mth.clamp(living.getAttributeValue(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE), 0.0, 1.0) : 0.0;
+        double power = Mth.lerp(falloff, pushEdge, pushCenter) * (1.0 - resistance * 0.75);
+        double lift = Mth.lerp(falloff, LIFT_EDGE, LIFT_CENTER) * liftScale * (1.0 - resistance * 0.75);
+        Vec3 current = target.getDeltaMovement();
+        target.setDeltaMovement(current.x * 0.2 + dir.x * power, lift, current.z * 0.2 + dir.z * power);
+        target.syncVelocity = true;
     }
 
     @Override

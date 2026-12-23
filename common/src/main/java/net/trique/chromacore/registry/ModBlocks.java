@@ -76,6 +76,10 @@ public class ModBlocks {
 
     public static final Supplier<Block> YASHARITE = register("yasharite",
             () -> new Block(baseProperties("yasharite").mapColor(MapColor.TERRACOTTA_GREEN)));
+    public static final Supplier<Block> POLISHED_YASHARITE = register("polished_yasharite",
+            () -> new Block(copyProperties("polished_yasharite", YASHARITE)));
+    public static final Supplier<Block> YASHARITE_BRICKS = register("yasharite_bricks",
+            () -> new Block(copyProperties("yasharite_bricks", YASHARITE)));
 
     // Scorching Caves stone: laid down by the scorching_caves material rule exactly like lepidolite in the Shimmer Caves
     public static final Supplier<Block> SCORCHSTONE = register("scorchstone", () -> new ScorchstoneBlock(BlockBehaviour.Properties.ofLegacyCopy(LEPIDOLITE.get())

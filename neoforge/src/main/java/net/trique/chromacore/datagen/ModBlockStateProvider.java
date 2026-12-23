@@ -255,14 +255,13 @@ public class ModBlockStateProvider implements DataProvider {
         addSimpleBlock(blockStates, models, items, "yasharium_block");
         addSimpleBlock(blockStates, models, items, "yasharium_ore");
         addSimpleBlock(blockStates, models, items, "yasharite");
+        addSimpleBlock(blockStates, models, items, "polished_yasharite");
+        addSimpleBlock(blockStates, models, items, "yasharite_bricks");
 
         addBigHeldItem(models, items, "celestine_wand", false);
         addCelestineHammer(models, items);
         // held by the blue gem in the middle of the sprite, not by a handle
-        addBigHeldModel(models, "concept_weapon", "concept_weapon", false, CONCEPT_WEAPON_GRIP);
-        items.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "concept_weapon"), itemDefinition(Constants.MOD_ID + ":item/concept_weapon"));
         addCelestineShield(items);
-        addBigHeldItem(models, items, "yasharium_wand", false);
         addHandheldItem(models, items, "shadowstep_dagger");
         addBigHeldItem(models, items, "phoenix_wand", false);
         addSimpleItem(models, items, "gravitium");
@@ -693,7 +692,6 @@ public class ModBlockStateProvider implements DataProvider {
     private static final Vector3f WAND_GRIP = new Vector3f(-5.0F, -5.0F, 0.0F);
     private static final Vector3f HAMMER_GRIP = new Vector3f(-3.0F, -3.0F, 0.0F);
     /** The Concept Weapon's blue pixel, (7, 8) on the texture. */
-    private static final Vector3f CONCEPT_WEAPON_GRIP = new Vector3f(-0.5F, -0.5F, 0.0F);
 
     /**
      * A handheld (or bow-held) item drawn bigger in the hands. The parent's hand poses are scaled up and moved so

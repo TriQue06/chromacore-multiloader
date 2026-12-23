@@ -11,8 +11,7 @@ public class Chromacore implements ModInitializer {
     public void onInitialize() {
 
         CommonClass.init();
-
-        CommonClass.registerDispenserBehaviors();
+        ChromacoreTrinkets.init();
 
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) ->
                 !GemforgedEvents.onIncomingDamage(entity, source, amount));

@@ -1,10 +1,12 @@
 package net.trique.chromacore.entity;
 
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -133,6 +135,16 @@ public class GhostArrowEntity extends AbstractArrow {
         super.onHitEntity(result);
         if (!this.level().isClientSide()) {
             this.discard();
+        }
+    }
+
+    @Override
+    protected void doPostHurtEffects(LivingEntity target) {
+        super.doPostHurtEffects(target);
+        ItemStack weapon = this.getWeaponItem();
+        if (target instanceof Mob && weapon != null && weapon.is(ModItems.GHOST_BOW.get())
+                && this.level() instanceof ServerLevel server) {
+            YashariumSpellEntity.spawnGhostWave(server, target.getBoundingBox().getCenter(), Mob.class);
         }
     }
 

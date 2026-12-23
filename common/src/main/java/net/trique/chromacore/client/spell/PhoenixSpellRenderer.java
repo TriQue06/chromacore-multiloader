@@ -8,7 +8,6 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.trique.chromacore.entity.PhoenixSpellEntity;
-import net.trique.chromacore.entity.PhoenixSpellTimeline;
 
 /**
  * The Phoenix spell while it sends its sigils: a phoenix circle spinning hard under the caster's feet with a flame
@@ -32,7 +31,8 @@ public class PhoenixSpellRenderer extends EntityRenderer<PhoenixSpellEntity, Pho
         float gone = state.outro < 0.0F ? 0.0F : Mth.clamp(state.outro / PhoenixSpellEntity.OUTRO_TICKS, 0.0F, 1.0F);
         float shrink = 1.0F - gone * gone;
         // a kick on every sigil leaving the wand
-        float beat = 1.0F + 0.08F * (float) Math.exp(-(a % PhoenixSpellTimeline.DISPATCH_INTERVAL) / 1.6F) * (1.0F - gone);
+        float beat = state.dispatchAge < 0.0F ? 1.0F
+                : 1.0F + 0.08F * (float) Math.exp(-state.dispatchAge / 1.6F) * (1.0F - gone);
         float spin = 24.0F * a;
         PhoenixPlanes.submit(poseStack, collector, PhoenixPlanes.CROSS, 0.05F, CROSS_SIZE * pop * shrink, state.yRot - spin * 0.5F, 0.9F);
         PhoenixPlanes.submit(poseStack, collector, PhoenixPlanes.CIRCLE, 0.1F, CIRCLE_SIZE * pop * shrink * beat, state.yRot + spin, 1.0F);
@@ -60,6 +60,7 @@ public class PhoenixSpellRenderer extends EntityRenderer<PhoenixSpellEntity, Pho
         super.extractRenderState(entity, state, partialTicks);
         state.age = entity.getSpellAge(partialTicks);
         state.outro = entity.getOutroAge(partialTicks);
+        state.dispatchAge = entity.getDispatchAge(partialTicks);
         state.yRot = entity.getYRot();
     }
 }

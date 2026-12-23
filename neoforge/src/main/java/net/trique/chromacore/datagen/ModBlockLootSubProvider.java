@@ -85,6 +85,8 @@ public class ModBlockLootSubProvider extends BlockLootSubProvider {
         add(ModBlocks.YASHARIUM_LICHEN.get(), block -> createMultifaceBlockDrops(block, hasShears()));
         add(ModBlocks.YASHARIUM_ORE.get(), block -> createOreDrop(block, ModItems.YASHARIUM.get()));
         dropSelf(ModBlocks.YASHARITE.get());
+        dropSelf(ModBlocks.POLISHED_YASHARITE.get());
+        dropSelf(ModBlocks.YASHARITE_BRICKS.get());
 
         // silk touch keeps the ore; otherwise 2-4 phoenixtone (more with fortune)
         add(ModBlocks.PHOENIXTONE_ORE.get(), block -> createSilkTouchDispatchTable(block,

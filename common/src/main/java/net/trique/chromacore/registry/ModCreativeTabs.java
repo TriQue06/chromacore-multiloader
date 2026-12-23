@@ -27,9 +27,10 @@ public class ModCreativeTabs {
                     ModItems.PHOENIXTONE,
                     ModItems.PHOENIXTONE_BLOCK,
 
-                    ModItems.YASHARIUM_WAND,
                     ModItems.YASHARIUM_ORE,
                     ModItems.YASHARITE,
+                    ModItems.POLISHED_YASHARITE,
+                    ModItems.YASHARITE_BRICKS,
                     ModItems.YASHARIUM,
                     ModItems.YASHARIUM_BLOCK,
                     ModItems.YASHARIUM_LICHEN,
@@ -70,9 +71,7 @@ public class ModCreativeTabs {
                     ModItems.GHOST_BOW,
                     ModItems.SHADOWSTEP_DAGGER,
                     ModItems.GRAVITIUM,
-                    ModItems.GRAVITIUM_BLOCK,
-
-                    ModItems.CONCEPT_WEAPON
+                    ModItems.GRAVITIUM_BLOCK
             ));
 
     public static void init() {

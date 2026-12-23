@@ -44,8 +44,8 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 
 /**
- * The big translucent celestine sphere fired by the Celestine Hammer (and, a quarter of the size, by the
- * Celestine Shard). The entity's position is the sphere's centre. It flies straight at what the caster aimed
+ * The big translucent celestine sphere fired by the Celestine Hammer.
+ * The entity's position is the sphere's centre. It flies straight at what the caster aimed
  * at, barely pulled down by gravity, and blows up ({@link CelestineBlastEntity}) when it touches a block or
  * an entity, or on its own after {@link #FUSE_TICKS} ticks. Movement is simulated identically on both sides,
  * so it looks smooth.
@@ -93,21 +93,9 @@ public class CelestineOrbEntity extends Entity {
     }
 
     public static void launch(ServerLevel level, LivingEntity caster) {
-        launch(level, caster, caster.getLookAngle(), false, 1.0F);
-    }
-
-    /**
-     * Sends an orb from the caster's eyes along {@code direction} (unit length). With
-     * {@code sparesOwner} its blast does not throw the caster (the Celestine Shield's answer).
-     */
-    public static void launch(ServerLevel level, LivingEntity caster, Vec3 direction, boolean sparesOwner) {
-        launch(level, caster, direction, sparesOwner, 1.0F);
-    }
-
-    /** As above, for an orb {@code scale} times the hammer's (size, reach, blast). */
-    public static void launch(ServerLevel level, LivingEntity caster, Vec3 direction, boolean sparesOwner, float scale) {
-        Vec3 start = caster.getEyePosition().add(direction.scale(1.6 * Math.max(scale, 0.5F)));
-        spawn(level, start, direction, caster.getUUID(), sparesOwner, scale, 0);
+        Vec3 direction = caster.getLookAngle();
+        Vec3 start = caster.getEyePosition().add(direction.scale(1.6));
+        spawn(level, start, direction, caster.getUUID(), false, 1.0F, 0);
     }
 
     private static CelestineOrbEntity spawn(ServerLevel level, Vec3 start, Vec3 direction, @Nullable UUID owner,

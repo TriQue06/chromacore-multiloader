@@ -29,7 +29,7 @@ import net.trique.chromacore.registry.ModSounds;
  * {@link PhoenixSpellTimeline#CHANNEL_TICKS} ticks and the moment it is done the hold ends and the spell starts:
  * the caster gets Phoenix, then a spinning phoenix sigil flies from the wand to every friend around, nearest first,
  * one after another in quick succession, each giving Phoenix where it lands (see {@link PhoenixSpellEntity}).
- * Every cast starts a cooldown; in survival it also burns one Phoenixtone and costs durability.
+ * Outside creative, each cast starts a cooldown, burns one Phoenixtone and costs durability.
  */
 public class PhoenixWandItem extends Item {
 
@@ -84,8 +84,9 @@ public class PhoenixWandItem extends Item {
             }
             PhoenixSpellEntity.cast(server, user);
             if (user instanceof Player player) {
-                // in creative too: the cooldown is part of the spell, not a survival cost
-                player.getCooldowns().addCooldown(stack, PhoenixSpellTimeline.COOLDOWN_TICKS);
+                if (!player.isCreative()) {
+                    player.getCooldowns().addCooldown(stack, PhoenixSpellTimeline.COOLDOWN_TICKS);
+                }
                 player.awardStat(Stats.ITEM_USED.get(this));
             }
             user.swing(user.getUsedItemHand(), SwingAnimation.DEFAULT, true);

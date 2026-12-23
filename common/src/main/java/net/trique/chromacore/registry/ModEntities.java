@@ -10,7 +10,7 @@ import net.trique.chromacore.entity.CelestineBlastEntity;
 import net.trique.chromacore.entity.CelestineFieldEntity;
 import net.trique.chromacore.entity.CelestineOrbEntity;
 import net.trique.chromacore.entity.CelestineSpellEntity;
-import net.trique.chromacore.entity.ConceptBurstEntity;
+import net.trique.chromacore.entity.CelestineShieldBurstEntity;
 import net.trique.chromacore.entity.PhoenixAuraEntity;
 import net.trique.chromacore.entity.PhoenixRebirthEntity;
 import net.trique.chromacore.entity.PhoenixOreBurstEntity;
@@ -134,15 +134,15 @@ public class ModEntities {
                             .updateInterval(20)
                             .build(key("celestine_blast")));
 
-    public static final Supplier<EntityType<ConceptBurstEntity>> CONCEPT_BURST =
-            Services.REGISTRY.registerEntityType("concept_burst", () ->
-                    EntityType.Builder.<ConceptBurstEntity>of(ConceptBurstEntity::new, MobCategory.MISC)
+    public static final Supplier<EntityType<CelestineShieldBurstEntity>> CELESTINE_SHIELD_BURST =
+            Services.REGISTRY.registerEntityType("celestine_shield_burst", () ->
+                    EntityType.Builder.<CelestineShieldBurstEntity>of(CelestineShieldBurstEntity::new, MobCategory.MISC)
                             .noLootTable()
                             .sized(0.5F, 0.5F)
                             .fireImmune()
                             .clientTrackingRange(10)
                             .updateInterval(1)
-                            .build(key("concept_burst")));
+                            .build(key("celestine_shield_burst")));
 
     public static final Supplier<EntityType<CelestineFieldEntity>> CELESTINE_FIELD =
             Services.REGISTRY.registerEntityType("celestine_field", () ->

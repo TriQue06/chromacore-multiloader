@@ -19,7 +19,7 @@ public class ModSounds {
     public static final Supplier<SoundEvent> CELESTINE_HAMMER_FIRE = register("item.celestine_hammer.fire");
     public static final Supplier<SoundEvent> CELESTINE_ORB_FLY = register("entity.celestine_orb.fly");
     public static final Supplier<SoundEvent> CELESTINE_ORB_EXPLODE = register("entity.celestine_orb.explode");
-    public static final Supplier<SoundEvent> CONCEPT_WEAPON_BURST = register("item.concept_weapon.burst");
+    public static final Supplier<SoundEvent> CELESTINE_SHIELD_BURST_SOUND = register("item.celestine_shield.burst");
 
     public static final Supplier<SoundEvent> PHOENIX_WAND_CHANNEL = register("item.phoenix_wand.channel");
     public static final Supplier<SoundEvent> PHOENIX_SPELL_IGNITE = register("spell.phoenix.ignite");
@@ -37,8 +37,6 @@ public class ModSounds {
 
     public static final Supplier<SoundEvent> GRAVITIUM_BURST = register("block.gravitium_cluster.burst");
 
-    public static final Supplier<SoundEvent> YASHARIUM_WAND_CHANNEL = register("item.yasharium_wand.channel");
-    public static final Supplier<SoundEvent> YASHARIUM_SPELL_CAST = register("spell.yasharium.cast");
     public static final Supplier<SoundEvent> YASHARIUM_SPELL_BURST = register("spell.yasharium.burst");
 
     private static Supplier<SoundEvent> register(String id) {

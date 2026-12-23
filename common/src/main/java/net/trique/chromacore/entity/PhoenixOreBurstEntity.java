@@ -30,9 +30,8 @@ import net.trique.chromacore.registry.ModSounds;
  */
 public class PhoenixOreBurstEntity extends Entity {
 
-    /** Same timing as the yasharium ore sigil (YashariumSpellEntity.Kind.ORE). */
-    public static final int BUILD_TICKS = YashariumSpellEntity.Kind.ORE.buildTicks;
-    public static final int BURST_TICKS = YashariumSpellEntity.Kind.ORE.burstTicks;
+    public static final int BUILD_TICKS = 6;
+    public static final int BURST_TICKS = 24;
 
     private static final double REACH = 6.0;
     private static final float FIRE_SECONDS = 3.0F;

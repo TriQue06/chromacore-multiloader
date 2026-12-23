@@ -3,11 +3,9 @@ package net.trique.chromacore.registry;
 import net.trique.chromacore.item.CelestineHammerItem;
 import net.trique.chromacore.item.CelestineWandItem;
 import net.trique.chromacore.item.PhoenixWandItem;
-import net.trique.chromacore.item.YashariumWandItem;
 import net.trique.chromacore.Constants;
 import net.trique.chromacore.item.CelestineShardItem;
 import net.trique.chromacore.item.CelestineSpikeItem;
-import net.trique.chromacore.item.ConceptWeaponItem;
 import net.trique.chromacore.item.CelestineShieldItem;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -78,8 +76,6 @@ public class ModItems {
     public static final Supplier<Item> CELESTINE_SHARD = Services.REGISTRY.registerItem("celestine_shard", () -> new CelestineShardItem(new Item.Properties().setId(key("celestine_shard"))));
     public static final Supplier<Item> SCORCHSTONE = register("scorchstone", ModBlocks.SCORCHSTONE);
     public static final Supplier<Item> CELESTINE_HAMMER = Services.REGISTRY.registerItem("celestine_hammer", () -> new CelestineHammerItem(new Item.Properties().setId(key("celestine_hammer")).stacksTo(1).rarity(Rarity.EPIC)));
-    /** Working name: the Celestine Hammer's golden counterpart. */
-    public static final Supplier<Item> CONCEPT_WEAPON = Services.REGISTRY.registerItem("concept_weapon", () -> new ConceptWeaponItem(new Item.Properties().setId(key("concept_weapon")).stacksTo(1).rarity(Rarity.EPIC)));
     public static final Supplier<Item> CELESTINE_SHIELD = Services.REGISTRY.registerItem("celestine_shield", () -> new CelestineShieldItem(new Item.Properties()
             .setId(key("celestine_shield"))
             .durability(672)
@@ -132,6 +128,8 @@ public class ModItems {
     public static final Supplier<Item> YASHARIUM_LICHEN = register("yasharium_lichen", ModBlocks.YASHARIUM_LICHEN);
     public static final Supplier<Item> YASHARIUM_ORE = register("yasharium_ore", ModBlocks.YASHARIUM_ORE);
     public static final Supplier<Item> YASHARITE = register("yasharite", ModBlocks.YASHARITE);
+    public static final Supplier<Item> POLISHED_YASHARITE = register("polished_yasharite", ModBlocks.POLISHED_YASHARITE);
+    public static final Supplier<Item> YASHARITE_BRICKS = register("yasharite_bricks", ModBlocks.YASHARITE_BRICKS);
 
     public static final Supplier<Item> SHADOWSTEP_DAGGER = Services.REGISTRY.registerItem("shadowstep_dagger", () -> new ShadowstepDaggerItem(new Item.Properties().setId(key("shadowstep_dagger")).rarity(Rarity.EPIC).durability(240)));
     public static final Supplier<Item> PHOENIX_WAND = Services.REGISTRY.registerItem("phoenix_wand", () -> new PhoenixWandItem(new Item.Properties().setId(key("phoenix_wand")).stacksTo(1).durability(250).rarity(Rarity.EPIC)));
@@ -140,7 +138,6 @@ public class ModItems {
     public static final Supplier<Item> GRAVITIUM = Services.REGISTRY.registerItem("gravitium", () -> new GravitiumAsArrowItem(new Item.Properties().setId(key("gravitium")).rarity(Rarity.UNCOMMON)));
     public static final Supplier<Item> PHOENIXTONE = Services.REGISTRY.registerItem("phoenixtone", () -> new Item(new Item.Properties().setId(key("phoenixtone")).rarity(Rarity.UNCOMMON)));
     public static final Supplier<Item> YASHARIUM = Services.REGISTRY.registerItem("yasharium", () -> new Item(new Item.Properties().setId(key("yasharium")).rarity(Rarity.UNCOMMON)));
-    public static final Supplier<Item> YASHARIUM_WAND = Services.REGISTRY.registerItem("yasharium_wand", () -> new YashariumWandItem(new Item.Properties().setId(key("yasharium_wand")).stacksTo(1).rarity(Rarity.EPIC)));
 
 
     private static Supplier<Item> register(String id, Supplier<Block> block) {

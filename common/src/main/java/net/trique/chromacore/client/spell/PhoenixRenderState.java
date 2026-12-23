@@ -9,10 +9,8 @@ public class PhoenixRenderState extends EntityRenderState {
     public float yRot;
     /** Phoenix spell only: ticks since it finished, negative while it runs. */
     public float outro = -1.0F;
-    /** Phoenix bolt only: its flight direction (unit length). */
-    public float dirX;
-    public float dirY = 1.0F;
-    public float dirZ;
+    /** Phoenix spell only: ticks since the last sigil left the wand. */
+    public float dispatchAge = -1.0F;
     /** Aura only: where the host is, relative to the aura entity, and its size. */
     public boolean hasHost;
     public float hostX;

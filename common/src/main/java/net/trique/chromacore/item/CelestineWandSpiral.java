@@ -10,7 +10,7 @@ import net.trique.chromacore.entity.CelestineSpellTimeline;
  * collapses back to the start point (a spiral out and back in), with a counter-rotating triple
  * epicycle on top so the line is a rosette rather than a plain circle.
  *
- * Shared by the Celestine, Phoenix and Yasharium wands: the third-person arm pose, the first-person hand
+ * Shared by the Celestine and Phoenix wands: the third-person arm pose, the first-person hand
  * transform and the tip particles.
  * Units are abstract (about radians of arm swing); x = right, y = up.
  */
@@ -51,6 +51,6 @@ public final class CelestineWandSpiral {
 
     /** Wands whose channel draws this spiral. */
     public static boolean isSpiralWand(ItemStack stack) {
-        return stack.is(ModItems.CELESTINE_WAND.get()) || stack.is(ModItems.PHOENIX_WAND.get()) || stack.is(ModItems.YASHARIUM_WAND.get());
+        return stack.is(ModItems.CELESTINE_WAND.get()) || stack.is(ModItems.PHOENIX_WAND.get());
     }
 }

@@ -1,7 +1,6 @@
 package net.trique.chromacore.platform.services;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.core.particles.ParticleType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.network.chat.Component;
@@ -19,13 +18,14 @@ import java.util.function.Supplier;
 
 public interface IRegistryHelper {
 
+    /** The Shimmer Capsule; NeoForge returns its Curios version. */
     default Item createShimmerCapsule(Item.Properties properties) {
-        return new Item(properties);
+        return new net.trique.chromacore.item.ShimmerCapsuleItem(properties);
     }
 
-    /** The Yashar Visor; a plain item where Curios is not available. */
+    /** The Yashar Visor; NeoForge returns its Curios version. */
     default Item createYasharVisor(Item.Properties properties) {
-        return new Item(properties);
+        return new net.trique.chromacore.item.YasharVisorItem(properties);
     }
 
     <T extends Block> Supplier<T> registerBlock(String id, Supplier<T> block);
@@ -38,7 +38,6 @@ public interface IRegistryHelper {
 
     <T extends MobEffect> Supplier<T> registerMobEffect(String id, Supplier<T> effect);
 
-    <T extends ParticleType<?>> Supplier<T> registerParticleType(String id, Supplier<T> type);
 
     <T extends Entity> Supplier<EntityType<T>> registerEntityType(String id, Supplier<EntityType<T>> type);
 

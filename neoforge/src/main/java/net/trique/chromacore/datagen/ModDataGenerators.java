@@ -1,6 +1,5 @@
 package net.trique.chromacore.datagen;
 
-import net.trique.chromacore.registry.ModDamageTypes;
 import net.trique.chromacore.worldgen.ModBiomes;
 import net.trique.chromacore.worldgen.ModConfiguredFeatures;
 import net.trique.chromacore.worldgen.ModPlacedFeatures;
@@ -17,7 +16,6 @@ public class ModDataGenerators {
         event.add(Registries.FEATURE, ModConfiguredFeatures::bootstrap)
                 .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
                 .add(Registries.BIOME, ModBiomes::bootstrap)
-                .add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap)
                 .lootTable(new LootTableProvider.SubProviderEntry(ModBlockLootSubProvider::new, LootContextParamSets.BLOCK))
                 .recipe(ModRecipeProvider::new);
     }

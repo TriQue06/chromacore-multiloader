@@ -10,8 +10,7 @@ import net.trique.chromacore.entity.YashariumSpellEntity;
 
 /**
  * Yasharium ore: drops a lot of experience, and when it is broken (mined or blown up, not pushed
- * by a piston) it leaves a horizontal yasharium sigil that blooms and bursts, healing everything
- * friendly around it (see {@link YashariumSpellEntity}).
+ * by a piston) it sends out a brief Yasharium scan (see {@link YashariumSpellEntity}).
  */
 public class YashariumOreBlock extends DropExperienceBlock {
 
@@ -23,7 +22,7 @@ public class YashariumOreBlock extends DropExperienceBlock {
     protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
         super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
         if (!movedByPiston) {
-            YashariumSpellEntity.spawnOreBurst(level, Vec3.atCenterOf(pos));
+            YashariumSpellEntity.spawnOreScan(level, Vec3.atCenterOf(pos));
         }
     }
 }

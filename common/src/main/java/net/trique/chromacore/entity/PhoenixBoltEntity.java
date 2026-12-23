@@ -26,20 +26,18 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * One phoenix sigil the Phoenix Wand spell sends from the wand to a friend: a small spinning phoenix circle and
- * flame cross, face forward, trailing fire. It first blooms at the wand's tip for {@link #HOLD_TICKS} ticks, then
- * flies to its target along a gentle arc (rising, then dropping onto them), easing in and out, always aimed at
+ * flame cross, trailing fire. It first blooms at the wand's tip for {@link #HOLD_TICKS} ticks, then
+ * flies straight to its target, always aimed at
  * where the target is now. When it reaches them they get Phoenix (see {@link PhoenixSpellEntity}) in a burst of
  * flame. If the target is gone it fizzles out.
  */
 public class PhoenixBoltEntity extends Entity {
 
     /** Ticks the sigil blooms at the wand's tip before it flies. */
-    public static final int HOLD_TICKS = 5;
+    public static final int HOLD_TICKS = 2;
     /** Average speed of the flight, blocks per tick. */
     private static final double SPEED = 0.8;
     private static final int MIN_FLIGHT = 8;
-    /** The arc rises this much per block of distance, plus one block. */
-    private static final double ARC = 0.3;
 
     private static final EntityDataAccessor<Long> START_TIME = SynchedEntityData.defineId(PhoenixBoltEntity.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Integer> TARGET = SynchedEntityData.defineId(PhoenixBoltEntity.class, EntityDataSerializers.INT);
@@ -87,7 +85,15 @@ public class PhoenixBoltEntity extends Entity {
     }
 
     private static Vec3 aimPoint(LivingEntity target) {
-        return target.position().add(0.0, target.getBbHeight() * 0.6, 0.0);
+        return target.getBoundingBox().getCenter();
+    }
+
+    public boolean hasReachedHalfway() {
+        return this.flightProgress(this.getBoltAge(0.0F)) >= 0.5F;
+    }
+
+    private float flightProgress(float age) {
+        return Mth.clamp((age - HOLD_TICKS) / this.flightTicks, 0.0F, 1.0F);
     }
 
     @Override
@@ -106,17 +112,12 @@ public class PhoenixBoltEntity extends Entity {
                 return;
             }
             Vec3 to = aimPoint(target);
-            float p = Mth.clamp((age - HOLD_TICKS) / this.flightTicks, 0.0F, 1.0F);
+            float p = this.flightProgress(age);
             if (p >= 1.0F) {
                 this.arrive(server, target, to);
                 return;
             }
-            // ease in and out along a quadratic arc through a point raised above the middle of the path
-            double e = 0.5 - 0.5 * Math.cos(Math.PI * p);
-            Vec3 control = this.start.lerp(to, 0.5).add(0.0, 1.0 + this.start.distanceTo(to) * ARC, 0.0);
-            Vec3 a = this.start.lerp(control, e);
-            Vec3 b = control.lerp(to, e);
-            Vec3 next = a.lerp(b, e);
+            Vec3 next = this.start.lerp(to, p);
             this.setDeltaMovement(next.subtract(from));
             this.setPos(next);
         } else {

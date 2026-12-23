@@ -133,27 +133,11 @@
       }
     ]
   },
-  "spell.yasharium.cast": {
-    "subtitle": "subtitles.chromacore.spell.yasharium.cast",
-    "sounds": [
-      {
-        "name": "chromacore:yasharium/cast"
-      }
-    ]
-  },
   "spell.yasharium.burst": {
     "subtitle": "subtitles.chromacore.spell.yasharium.burst",
     "sounds": [
       {
         "name": "chromacore:yasharium/burst"
-      }
-    ]
-  },
-  "item.yasharium_wand.channel": {
-    "subtitle": "subtitles.chromacore.item.yasharium_wand.channel",
-    "sounds": [
-      {
-        "name": "chromacore:yasharium/wand_channel"
       }
     ]
   },
@@ -197,8 +181,8 @@
       }
     ]
   },
-  "item.concept_weapon.burst": {
-    "subtitle": "subtitles.chromacore.item.concept_weapon.burst",
+  "item.celestine_shield.burst": {
+    "subtitle": "subtitles.chromacore.item.celestine_shield.burst",
     "sounds": [
       {
         "name": "chromacore:celestine/orb_explode",
@@ -212,7 +196,7 @@
       {
         "name": "minecraft:random/burp",
         "pitch": 0.55,
-        "volume": 1.0
+        "volume": 1
       }
     ]
   }

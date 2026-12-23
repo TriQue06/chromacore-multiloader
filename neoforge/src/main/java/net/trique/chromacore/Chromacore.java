@@ -4,7 +4,6 @@ import net.trique.chromacore.datagen.ModDataGenerators;
 import net.trique.chromacore.platform.NeoForgeRegistryHelper;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -23,13 +22,11 @@ public class Chromacore {
         NeoForgeRegistryHelper.CREATIVE_MODE_TABS.register(eventBus);
         NeoForgeRegistryHelper.FEATURE_TYPES.register(eventBus);
         NeoForgeRegistryHelper.MOB_EFFECTS.register(eventBus);
-        NeoForgeRegistryHelper.PARTICLE_TYPES.register(eventBus);
         NeoForgeRegistryHelper.ENTITY_TYPES.register(eventBus);
         NeoForgeRegistryHelper.SOUND_EVENTS.register(eventBus);
 
         eventBus.addListener(ModDataGenerators::gatherRegistryEntries);
         eventBus.addListener(ModDataGenerators::gatherData);
-        eventBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(CommonClass::registerDispenserBehaviors));
 
         NeoForge.EVENT_BUS.addListener(Chromacore::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(Chromacore::onPlayerTick);

@@ -77,7 +77,9 @@ public class CelestineWandItem extends Item {
             }
             CelestineSpellEntity.cast(server, user);
             if (user instanceof Player player) {
-                player.getCooldowns().addCooldown(stack, CelestineSpellTimeline.COOLDOWN_TICKS);
+                if (!player.isCreative()) {
+                    player.getCooldowns().addCooldown(stack, CelestineSpellTimeline.COOLDOWN_TICKS);
+                }
                 player.awardStat(Stats.ITEM_USED.get(this));
             }
             user.swing(user.getUsedItemHand(), SwingAnimation.DEFAULT, true);

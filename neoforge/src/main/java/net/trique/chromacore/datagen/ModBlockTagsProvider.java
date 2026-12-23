@@ -80,13 +80,14 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         List<ResourceKey<Block>> yashariumOres = keys(List.of(ModBlocks.YASHARIUM_ORE));
         tag(BlockTags.MINEABLE_WITH_PICKAXE).addAll(yashariumOres);
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.YASHARITE.get().builtInRegistryHolder().key());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).addAll(keys(List.of(
+                ModBlocks.YASHARITE, ModBlocks.POLISHED_YASHARITE, ModBlocks.YASHARITE_BRICKS)));
         tag(BlockTags.NEEDS_STONE_TOOL).addAll(yashariumOres);
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE).addAll(gemBlocks);
         tag(BlockTags.NEEDS_IRON_TOOL).addAll(gemBlocks);
 
-        // Yashar Visor and Yasharium Wand: the same valuables as Mythic Upgrades' Spelunker, plus this mod's ores and gem blocks
+        // Yashar Visor: the same valuables as Mythic Upgrades' Spelunker, plus this mod's ores and gem blocks.
         var highlighted = tag(net.trique.chromacore.registry.ModBlockTags.YASHAR_VISOR_HIGHLIGHTED);
         for (String common : List.of("ores", "chests", "barrels", "clusters",
                 "storage_blocks/coal", "storage_blocks/emerald", "storage_blocks/diamond", "storage_blocks/copper",

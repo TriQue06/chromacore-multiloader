@@ -48,6 +48,12 @@ public class ModRecipeProvider extends RecipeProvider {
         generateRecipes(lepidolite, FeatureFlags.VANILLA_SET);
         generateRecipes(polishedLepidolite, FeatureFlags.VANILLA_SET);
         generateRecipes(lepidoliteBricks, FeatureFlags.VANILLA_SET);
+        generateRecipes(new BlockFamily.Builder(ModBlocks.YASHARITE.get())
+                .polished(ModBlocks.POLISHED_YASHARITE.get())
+                .getFamily(), FeatureFlags.VANILLA_SET);
+        generateRecipes(new BlockFamily.Builder(ModBlocks.POLISHED_YASHARITE.get())
+                .bricks(ModBlocks.YASHARITE_BRICKS.get())
+                .getFamily(), FeatureFlags.VANILLA_SET);
 
         stonecutting(RecipeCategory.BUILDING_BLOCKS, ModItems.LEPIDOLITE_STAIRS.get(), ModItems.LEPIDOLITE.get(), 1);
         stonecutting(RecipeCategory.BUILDING_BLOCKS, ModItems.LEPIDOLITE_SLAB.get(), ModItems.LEPIDOLITE.get(), 2);
@@ -61,6 +67,8 @@ public class ModRecipeProvider extends RecipeProvider {
         stonecutting(RecipeCategory.BUILDING_BLOCKS, ModItems.LEPIDOLITE_BRICK_STAIRS.get(), ModItems.LEPIDOLITE_BRICKS.get(), 1);
         stonecutting(RecipeCategory.BUILDING_BLOCKS, ModItems.LEPIDOLITE_BRICK_SLAB.get(), ModItems.LEPIDOLITE_BRICKS.get(), 2);
         stonecutting(RecipeCategory.DECORATIONS, ModItems.LEPIDOLITE_BRICK_WALL.get(), ModItems.LEPIDOLITE_BRICKS.get(), 1);
+        stonecutting(RecipeCategory.BUILDING_BLOCKS, ModItems.POLISHED_YASHARITE.get(), ModItems.YASHARITE.get(), 1);
+        stonecutting(RecipeCategory.BUILDING_BLOCKS, ModItems.YASHARITE_BRICKS.get(), ModItems.POLISHED_YASHARITE.get(), 1);
 
         shapeless(RecipeCategory.FOOD, ModItems.SHIMMER.get())
                 .requires(Items.GLASS_BOTTLE)

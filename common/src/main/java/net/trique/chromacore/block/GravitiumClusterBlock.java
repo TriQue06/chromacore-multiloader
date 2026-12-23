@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.trique.chromacore.entity.GravitiumBurstEntity;
+import net.trique.chromacore.entity.YashariumSpellEntity;
 import net.trique.chromacore.registry.ModBlocks;
 import net.trique.chromacore.registry.ModSounds;
 
@@ -52,6 +53,7 @@ public class GravitiumClusterBlock extends BurstingClusterBlock {
         Vec3 center = Vec3.atCenterOf(pos);
         AABB area = new AABB(center, center).inflate(BURST_REACH);
         List<LivingEntity> caught = level.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive);
+        YashariumSpellEntity.spawnGhostWave(level, center, LivingEntity.class);
         GravitiumBurstEntity burst = GravitiumBurstEntity.spawn(level, center, state.getValue(FACING));
         burst.setBlinkTargets(caught);
         level.playSound(null, center.x, center.y, center.z, ModSounds.GRAVITIUM_BURST.get(), SoundSource.BLOCKS,

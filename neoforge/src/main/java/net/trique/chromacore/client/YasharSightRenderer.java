@@ -7,14 +7,14 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import net.trique.chromacore.Constants;
 import net.trique.chromacore.client.sight.YasharSight;
-import net.trique.chromacore.item.YasharVisorItem;
+import net.trique.chromacore.item.CurioYasharVisorItem;
 
 /** NeoForge hooks for the shared {@link YasharSight} (the Fabric client calls the same two methods). */
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public final class YasharSightRenderer {
 
     static {
-        YasharSight.visorWorn = YasharVisorItem::isWorn;
+        YasharSight.visorWorn = CurioYasharVisorItem::isWorn;
     }
 
     private YasharSightRenderer() {

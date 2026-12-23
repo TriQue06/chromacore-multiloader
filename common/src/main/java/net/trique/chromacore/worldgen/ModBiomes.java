@@ -28,7 +28,7 @@ public class ModBiomes {
     private static final int VANILLA_WATER_COLOR = 0x3F76E4;
 
     public static final ResourceKey<Biome> SHIMMER_CAVES = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "shimmer_caves"));
-    public static final ResourceKey<Biome> AZURE_CAVES = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "azure_caves"));
+    public static final ResourceKey<Biome> CELESTINE_CAVES = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "celestine_caves"));
     public static final ResourceKey<Biome> SCORCHING_CAVES = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "scorching_caves"));
     public static final ResourceKey<Biome> YASHAR_CAVES = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "yashar_caves"));
     public static final ResourceKey<Biome> GRAVITIUM_VALLEY = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(Constants.MOD_ID, "gravitium_valley"));
@@ -39,7 +39,7 @@ public class ModBiomes {
         HolderGetter<WorldCarver> carvers = context.lookup(Registries.CARVER);
 
         bootstrapShimmerCaves(context, placedFeatures, carvers);
-        bootstrapAzureCaves(context, placedFeatures, carvers);
+        bootstrapCelestineCaves(context, placedFeatures, carvers);
         bootstrapEmberCaves(context, placedFeatures, carvers);
         bootstrapYasharCaves(context, placedFeatures, carvers);
         bootstrapGravitiumValley(context, placedFeatures, carvers);
@@ -94,7 +94,7 @@ public class ModBiomes {
         context.register(SHIMMER_CAVES, biome);
     }
 
-    private static void bootstrapAzureCaves(BootstrapContext<Biome> context, HolderGetter<PlacedFeature> placedFeatures, HolderGetter<WorldCarver> carvers) {
+    private static void bootstrapCelestineCaves(BootstrapContext<Biome> context, HolderGetter<PlacedFeature> placedFeatures, HolderGetter<WorldCarver> carvers) {
 
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
         BiomeDefaultFeatures.dripstoneCavesSpawns(spawns);
@@ -129,7 +129,7 @@ public class ModBiomes {
                 .generationSettings(generation.build())
                 .build();
 
-        context.register(AZURE_CAVES, biome);
+        context.register(CELESTINE_CAVES, biome);
     }
 
     /**

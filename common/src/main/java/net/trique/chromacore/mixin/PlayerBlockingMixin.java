@@ -10,15 +10,16 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Player.hurtServer returns early for creative players (and on peaceful), before LivingEntity's
- * version runs, so the Celestine Shield check is made here too. A second call in the same tick is
- * ignored by the shield's own cooldown.
+ * Creative invulnerability can skip the normal shield blocking path.
  */
 @Mixin(Player.class)
 public abstract class PlayerBlockingMixin {
 
     @Inject(method = "hurtServer", at = @At("HEAD"))
     private void chromacore$celestineShieldRetaliate(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
-        CelestineShieldItem.onAttacked(level, (Player) (Object) this, source);
+        Player player = (Player) (Object) this;
+        if (player.isCreative()) {
+            CelestineShieldItem.onCreativeHit(level, player, source, damage);
+        }
     }
 }

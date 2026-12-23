@@ -8,6 +8,9 @@ dependencies {
     implementation("net.fabricmc.fabric-api:fabric-api:${fabric_version}")
 
     implementation("maven.modrinth:terrablender:${terrablender_version}-fabric")
+    // Trinkets Updated 4.2.1 and GeckoLib 5.5.7 (Fabric): the accessory slots and their 3D models
+    implementation("maven.modrinth:trinkets-updated:lVR1OKgV")
+    implementation("maven.modrinth:geckolib:kSxHvs99")
 }
 
 loom {

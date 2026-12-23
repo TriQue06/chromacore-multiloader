@@ -29,7 +29,9 @@
         "fabric-api": "*",
         "minecraft": "~${minecraft_version}",
         "java": ">=${java_version}",
-        "terrablender": ">=${terrablender_version}"
+        "terrablender": ">=${terrablender_version}",
+        "trinkets_updated": ">=4.2.1",
+        "geckolib": ">=5.5.7"
     }
 }
   

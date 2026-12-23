@@ -1,0 +1,2052 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Chromacore · Geliştirici rehberi</title>
+<style>
+:root{color-scheme:dark;--bg:#141513;--surface:#1a1b18;--raised:#20221e;--line:#35372f;--fg:#f0eee3;--dim:#b9b9ac;--green:#cce49c;--mono:ui-monospace,Consolas,monospace;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--fg)}[hidden]{display:none!important}a{color:inherit}button,select,input{font:inherit}button,select{cursor:pointer}:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.wrap{width:min(1360px,100%);margin:auto;padding-inline:clamp(16px,4vw,60px)}.top{border-bottom:1px solid var(--line);background:#181a16}.bar{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}.brand img{width:24px;height:24px;object-fit:contain;image-rendering:pixelated}.top small{color:var(--green);font:11px var(--mono);overflow-wrap:anywhere}.top nav{display:flex;gap:17px;font-size:.86rem;color:var(--dim)}.top nav a{text-decoration:none}.top nav a:hover{color:var(--fg)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:32px;padding:43px 0 34px;border-bottom:1px solid var(--line)}.eyebrow{font:11px/1.4 var(--mono);color:var(--green);letter-spacing:.11em;text-transform:uppercase;margin:0 0 9px}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.9rem,6.6vw,6.35rem);font-weight:770;letter-spacing:-.08em;line-height:.98}.lead{color:var(--dim);max-width:510px;margin-top:18px;font-size:clamp(.97rem,1.3vw,1.13rem)}.stats{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:20px;color:var(--dim);font-size:.84rem}.stats b{color:var(--fg);margin-right:5px;font:700 1rem var(--mono)}
+.samples{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px;align-items:stretch}.samples a{position:relative;display:grid;grid-column:span 4;place-items:center;min-height:88px;padding:12px 5px 9px;gap:3px;text-decoration:none;border:1px solid color-mix(in srgb,var(--tone) 30%,var(--line));border-radius:8px;background:radial-gradient(ellipse at 60% 0%,color-mix(in srgb,var(--tone) 24%,#1a1c17),#1a1c17 85%);color:var(--fg);font-size:.69rem;text-align:center}.samples a:nth-last-child(-n+2){grid-column:span 6}.samples a:hover{border-color:var(--tone)}.samples img{height:44px;width:44px;image-rendering:pixelated;object-fit:contain}
+.section{margin-top:29px}h2{font-size:clamp(1.38rem,3vw,1.92rem);letter-spacing:-.04em;line-height:1.15}.issues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}.issue{border:1px solid var(--line);background:var(--surface);padding:13px 15px;border-radius:8px}.issue h3{font-size:.94rem;margin-bottom:4px}.issue p{color:var(--dim);font-size:.82rem}.issue a{color:var(--green);display:inline-block;margin-top:6px;font-size:.8rem}
+.filters{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:7px;margin-top:9px;padding:9px 0;background:var(--bg);border-bottom:1px solid var(--line)}.filters input,.filters select,.filters button{background:var(--raised);color:var(--fg);border:1px solid #44473c;border-radius:6px;padding:9px 10px;min-width:0;width:100%;font-size:.86rem}.filters input::placeholder{color:var(--dim)}.filters button:hover:not(:disabled){background:#303529}.filters button:disabled{opacity:.55;cursor:default}.result{color:var(--dim);font:12px var(--mono);margin-top:9px}
+.group{margin:23px 0 34px;--tone:var(--green)}.group-head{border:1px solid var(--line);border-left:3px solid var(--tone);border-radius:9px;padding:16px 18px;background:linear-gradient(105deg,color-mix(in srgb,var(--tone) 9%,var(--surface)),var(--surface) 63%);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}.location{color:var(--tone);font:.72rem/1.4 var(--mono);margin-bottom:5px}.identity{color:var(--dim);font-size:.87rem;margin-top:7px;max-width:800px}.group-assets{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.sprites,.swatches{display:flex;gap:4px;justify-content:flex-end}.sprites img,.icon{width:38px;height:38px;object-fit:contain;image-rendering:pixelated;background:#131510;border:1px solid var(--line);border-radius:6px;padding:5px}.swatches span{height:9px;width:20px;display:block;border-radius:2px;background:var(--chip);border:1px solid #ffffff3b}
+.notes{border:1px solid var(--line);border-radius:7px;margin:7px 0 11px;background:var(--surface)}summary{cursor:pointer}.notes summary,.technical summary{padding:9px 12px;color:var(--fg);font-size:.87rem}.notes dl{margin:0;padding:0 12px 11px;display:grid;grid-template-columns:minmax(100px,145px) 1fr;gap:5px 10px;font-size:.82rem}.notes dt{font-weight:650}.notes dd{margin:0;color:var(--dim)}.notes details{margin:0 12px 8px;border-top:1px solid var(--line)}.notes details summary{padding-left:0;color:var(--dim);font-size:.77rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,274px),1fr));gap:8px}.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:11px;min-width:0}.card-head{display:flex;gap:8px;align-items:center}.icon{width:43px;height:43px;flex:none}.card h3{font-size:.94rem;line-height:1.18}.card p{margin:6px 0 0;color:var(--dim);font-size:.82rem}.card p.use{color:#e5e3d8}code{font:.72rem var(--mono);overflow-wrap:anywhere;color:#c5c6b7}.badge{display:inline-block;background:color-mix(in srgb,var(--tone) 11%,var(--surface));color:var(--tone);padding:2px 6px;margin-top:8px;border-radius:4px;font-size:.69rem}.card details{border-top:1px solid var(--line);margin-top:8px;padding-top:6px;font-size:.78rem}.card ul{margin:4px 0 0;padding-left:17px;color:var(--dim)}.craft-pattern{margin:1px 0 4px;white-space:pre;color:var(--dim);font:.74rem var(--mono)}
+.technical{border:1px solid var(--line);border-radius:6px;background:var(--surface);margin-top:7px}.technical p,.technical .chips{margin:0 12px 10px}.chips{display:flex;flex-wrap:wrap;gap:4px}.chips code{padding:3px 6px;background:var(--raised);border-radius:4px}.tech-intro,footer{color:var(--dim);font-size:.84rem}.tech-intro{margin:7px 0 11px}.rowlinks{display:flex;flex-wrap:wrap;gap:5px 13px}.rowlinks a{color:var(--green)}footer{border-top:1px solid var(--line);margin:28px 0 32px;padding-top:10px}footer p{margin-bottom:7px}
+.variants{display:flex;flex-wrap:wrap;gap:8px;margin-top:3px}.variants figure{margin:0;display:grid;justify-items:center;gap:3px;color:var(--dim);font-size:.72rem}.variants img{width:53px;height:53px}
+@media(max-width:820px){.hero{gap:16px}.issues{grid-template-columns:1fr}.group-assets .sprites img:nth-child(n+3){display:none}.top nav{gap:10px}}@media(max-width:570px){.top nav{display:none}.hero{grid-template-columns:1fr;padding-top:29px}.samples{gap:5px}.samples a{min-height:65px}.samples img{width:30px;height:30px}.filters{grid-template-columns:1fr 1fr auto}.filters input{grid-column:1/-1}html{scroll-padding-top:128px}.notes dl{display:block}.notes dd{margin-bottom:7px}.group-assets .sprites img:nth-child(n+2){display:none}.swatches span{width:11px}.group-head{padding-inline:11px}.top .bar{min-height:51px}}
+</style>
+</head>
+<body>
+<div class="top" id="top"><div class="wrap bar">
+  <a class="brand" href="#top"><img id="brand" alt="">Chromacore</a>
+  <small id="revision"></small>
+  <nav aria-label="Sayfa bölümleri"><a href="#design">Tasarım</a><a href="#catalog">Katalog</a><a href="#technical">Teknik dizin</a></nav>
+</div></div>
+<main class="wrap">
+  <header class="hero"><div>
+    <p class="eyebrow">Geliştirici rehberi</p><h1>Chromacore</h1>
+    <p class="lead">Biyomların dokuları, kaynak döngüleri ve büyü mekanikleri. Deneysel dalın uygulanmış içeriği ve tasarım kararları.</p>
+    <div class="stats" id="stats"></div>
+  </div><nav id="samples" class="samples" aria-label="Biyomlara git"></nav></header>
+  <section class="section" id="design"><h2>Tasarımda karar bekleyenler</h2><div class="issues">
+    <article class="issue"><h3>Keşif araçlarının rolleri</h3><p>Yaşar Vizörü, hareket hâlinde kişisel tarama sağlar. Kırılan cevherin kısa dalgasını ise yakındaki herkes görebilir. Vizörün edinim yolu hâlâ açık.</p><a href="#yashar">Yaşar Mağaraları</a></article>
+    <article class="issue"><h3>İmza eşyalarının edinimi</h3><p>Cevher ve iksir döngüleri yerinde. Kapsül, vizör ve kalıcı imza ekipmanının tarif veya ganimet kaynakları bu dalda henüz tanımlı değil.</p><a href="#catalog">Ekipman kataloğu</a></article>
+    <article class="issue"><h3>Giyilebilir eşya ve malzeme dili</h3><p>Işıltı ve Yaşar Curios aksesuarına sahip. Selestin’in savunması elde taşınıyor. Kavurucu Mağaralar ve Gravityum için pasif ekipman kararı açık.</p><a href="#celestine">Selestin ekipmanı</a></article>
+  </div></section>
+  <section class="section" id="catalog"><h2>İçerik kataloğu</h2>
+    <form class="filters" role="search" id="filters" aria-label="Kataloğu filtrele">
+      <input id="query" type="search" aria-label="Katalogda ara" placeholder="İsim, mekanik veya kayıt kimliği ara">
+      <select id="theme" aria-label="Tema"><option value="">Tüm temalar</option></select>
+      <select id="type" aria-label="İçerik türü"><option value="">Tüm içerikler</option><option value="inventory">Envanter eşyaları</option><option value="block">Bloklar</option><option>Aktif eşya</option><option>Aksesuar</option><option>Malzeme</option><option>Etki</option><option>Oyun varlığı</option><option>Doku</option></select>
+      <button id="clear" type="reset">Temizle</button>
+    </form>
+    <p class="result" id="result" aria-live="polite"></p>
+    <div id="groups"></div>
+  </section>
+  <section class="section" id="technical"><h2>Teknik dizin</h2>
+    <p class="tech-intro">Minecraft 26.3 · Chromacore 0.1.0 · Fabric ve NeoForge. Overworld mağaraları TerraBlender iklim ceplerinden, vadi End Highlands ve Midlands havuzlarından yerleşiyor. Aksesuar yuvaları ve giyilebilir modeller NeoForge’da Curios + GeckoLib kullanıyor.</p>
+    <div id="registries"></div>
+  </section>
+  <footer>
+    <p>Envanter sayısına yerleştirilebilir blok eşyaları da dahil. Tema paletleri rehberin renk örnekleri. Kart görselleri projedeki PNG’lerin önizlemesi. Tarifler ve ganimet kimlikleri dalın üretilmiş kaynaklarından alınmıştır.</p>
+    <div class="rowlinks">
+      <a href="../common/src/main/java/net/trique/chromacore/registry/ModItems.java">Eşya kayıtları</a>
+      <a href="../common/src/main/java/net/trique/chromacore/registry/ModBlocks.java">Blok kayıtları</a>
+      <a href="../common/src/main/java/net/trique/chromacore/worldgen/ModBiomes.java">Biyomlar</a>
+      <a href="../common/src/main/java/net/trique/chromacore/worldgen/ModPlacedFeatures.java">Yerleştirme</a>
+      <a href="../neoforge/src/main/java/net/trique/chromacore/datagen/ModRecipeProvider.java">Tarif üretimi</a>
+      <a href="../neoforge/src/main/java/net/trique/chromacore/datagen/ModBlockLootSubProvider.java">Ganimet üretimi</a>
+    </div>
+  </footer>
+  <noscript>Kataloğu görüntülemek ve filtrelemek için JavaScript’i etkinleştir.</noscript>
+</main>
+<script>
+const data = {
+  "groups": [
+    {
+      "id": "shimmer",
+      "biome": "shimmer_caves",
+      "title": "Shimmer Mağaraları",
+      "place": "Overworld / serin, orta nemli",
+      "palette": [
+        "#564460",
+        "#aa63ce",
+        "#db90d6",
+        "#b1e6f4"
+      ],
+      "preview": [
+        "block/lepidolite",
+        "block/purple_mushroom_block",
+        "block/shimmerbloom",
+        "item/shimmer_capsule"
+      ],
+      "identity": "Lepidolit kuşakları, mor dev mantarlar ve açık mavi çiçekler. Mantar diplerine ve gövdelerine bağlanan çiçekler, biyomun ortak yaşamını görünür kılıyor.",
+      "terrain": "Lepidolit yüzey kuralı, kum cepleri, büyük mantarlar, gövde yelpazeleri ve aşağı sarkan Parıldayan Sarmaşık. Mor sis #B878E0, özel su rengi #9374DB.",
+      "loop": "Shimmerbloom → Işıltı Tozu + mor mantar → Işıltı → Işıltı Kapsülü. Canlı çiçekten doğrudan Sakin Işıltı.",
+      "active": "Işıltı iksiri",
+      "accessory": "Işıltı Kapsülü · NeoForge / capsule",
+      "design": "Kapsül bir süreklilik tercihi. Şişe başına nominal 135 sn etkisi, elle içilen 90 sn’den daha uzun. 1 sn erken yenileme nedeniyle kesintisiz kullanım süresi biraz daha kısa. Yeni eşyalar bu temanın güç ve bedel dengesini koruyabilir.",
+      "rows": [
+        {
+          "id": "lepidolite",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Mağaranın ana taş ailesi ve dekoratif tariflerin hammaddesi.",
+          "source": "",
+          "name": "Lepidolite",
+          "english": "Lepidolite",
+          "image": "block/lepidolite",
+          "inventory": true,
+          "loot": [
+            "chromacore:lepidolite"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "polished_lepidolite",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Düz yüzeyli cilalı taban. Lepidolit tuğlası için ara malzeme.",
+          "source": "",
+          "name": "Polished Lepidolite",
+          "english": "Polished Lepidolite",
+          "image": "block/polished_lepidolite",
+          "inventory": true,
+          "loot": [
+            "chromacore:polished_lepidolite"
+          ],
+          "recipes": [
+            {
+              "id": "polished_lepidolite",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "S": "chromacore:lepidolite"
+              },
+              "pattern": [
+                "SS",
+                "SS"
+              ],
+              "result": {
+                "count": 4,
+                "id": "chromacore:polished_lepidolite"
+              }
+            },
+            {
+              "id": "polished_lepidolite_from_lepidolite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:lepidolite",
+              "result": {
+                "id": "chromacore:polished_lepidolite"
+              }
+            }
+          ]
+        },
+        {
+          "id": "chiseled_lepidolite",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Oyma desenli vurgu bloğu.",
+          "source": "",
+          "name": "Chiseled Lepidolite",
+          "english": "Chiseled Lepidolite",
+          "image": "block/chiseled_lepidolite",
+          "inventory": true,
+          "loot": [
+            "chromacore:chiseled_lepidolite"
+          ],
+          "recipes": [
+            {
+              "id": "chiseled_lepidolite",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:lepidolite_slab"
+              },
+              "pattern": [
+                "#",
+                "#"
+              ],
+              "result": {
+                "id": "chromacore:chiseled_lepidolite"
+              }
+            },
+            {
+              "id": "chiseled_lepidolite_from_lepidolite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:lepidolite",
+              "result": {
+                "id": "chromacore:chiseled_lepidolite"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lepidolite_bricks",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Tuğla dokulu yapı bloğu ve tuğla ailesi için taban.",
+          "source": "",
+          "name": "Lepidolite Bricks",
+          "english": "Lepidolite Bricks",
+          "image": "block/lepidolite_bricks",
+          "inventory": true,
+          "loot": [
+            "chromacore:lepidolite_bricks"
+          ],
+          "recipes": [
+            {
+              "id": "lepidolite_bricks",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:polished_lepidolite"
+              },
+              "pattern": [
+                "##",
+                "##"
+              ],
+              "result": {
+                "count": 4,
+                "id": "chromacore:lepidolite_bricks"
+              }
+            },
+            {
+              "id": "lepidolite_bricks_from_polished_lepidolite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:polished_lepidolite",
+              "result": {
+                "id": "chromacore:lepidolite_bricks"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lepidolite_stairs",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Ham lepidolit ailesinde merdiven ve kademeli kenar.",
+          "source": "",
+          "name": "Lepidolite Stairs",
+          "english": "Lepidolite Stairs",
+          "image": "block/lepidolite",
+          "inventory": true,
+          "loot": [
+            "chromacore:lepidolite_stairs"
+          ],
+          "recipes": [
+            {
+              "id": "lepidolite_stairs",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:lepidolite"
+              },
+              "pattern": [
+                "#  ",
+                "## ",
+                "###"
+              ],
+              "result": {
+                "count": 4,
+                "id": "chromacore:lepidolite_stairs"
+              }
+            },
+            {
+              "id": "lepidolite_stairs_from_lepidolite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:lepidolite",
+              "result": {
+                "id": "chromacore:lepidolite_stairs"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lepidolite_slab",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Ham lepidolit ailesinde yarım blok ve döşeme.",
+          "source": "",
+          "name": "Lepidolite Slab",
+          "english": "Lepidolite Slab",
+          "image": "block/lepidolite",
+          "inventory": true,
+          "loot": [
+            "chromacore:lepidolite_slab"
+          ],
+          "recipes": [
+            {
+              "id": "lepidolite_slab",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:lepidolite"
+              },
+              "pattern": [
+                "###"
+              ],
+              "result": {
+                "count": 6,
+                "id": "chromacore:lepidolite_slab"
+              }
+            },
+            {
+              "id": "lepidolite_slab_from_lepidolite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:lepidolite",
+              "result": {
+                "count": 2,
+                "id": "chromacore:lepidolite_slab"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lepidolite_wall",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Ham lepidolit ailesinde birleşen alçak duvar.",
+          "source": "",
+          "name": "Lepidolite Wall",
+          "english": "Lepidolite Wall",
+          "image": "block/lepidolite",
+          "inventory": true,
+          "loot": [
+            "chromacore:lepidolite_wall"
+          ],
+          "recipes": [
+            {
+              "id": "lepidolite_wall",
+              "type": "minecraft:crafting_shaped",
+              "key": {
+                "#": "chromacore:lepidolite"
+              },
+              "pattern": [
+                "###",
+                "###"
+              ],
+              "result": {
+                "count": 6,
+                "id": "chromacore:lepidolite_wall"
+              }
+            },
+            {
+              "id": "lepidolite_wall_from_lepidolite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:lepidolite",
+              "result": {
+                "id": "chromacore:lepidolite_wall"
+              }
+            }
+          ]
+        },
+        {
+          "id": "polished_lepidolite_stairs",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Cilalı lepidolit ailesinde merdiven ve kademeli kenar.",
+          "source": "",
+          "name": "Polished Lepidolite Stairs",
+          "english": "Polished Lepidolite Stairs",
+          "image": "block/polished_lepidolite",
+          "inventory": true,
+          "loot": [
+            "chromacore:polished_lepidolite_stairs"
+          ],
+          "recipes": [
+            {
+              "id": "polished_lepidolite_stairs",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:polished_lepidolite"
+              },
+              "pattern": [
+                "#  ",
+                "## ",
+                "###"
+              ],
+              "result": {
+                "count": 4,
+                "id": "chromacore:polished_lepidolite_stairs"
+              }
+            },
+            {
+              "id": "polished_lepidolite_stairs_from_polished_lepidolite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:polished_lepidolite",
+              "result": {
+                "id": "chromacore:polished_lepidolite_stairs"
+              }
+            }
+          ]
+        },
+        {
+          "id": "polished_lepidolite_slab",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Cilalı lepidolit ailesinde yarım blok ve döşeme.",
+          "source": "",
+          "name": "Polished Lepidolite Slab",
+          "english": "Polished Lepidolite Slab",
+          "image": "block/polished_lepidolite",
+          "inventory": true,
+          "loot": [
+            "chromacore:polished_lepidolite_slab"
+          ],
+          "recipes": [
+            {
+              "id": "polished_lepidolite_slab",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:polished_lepidolite"
+              },
+              "pattern": [
+                "###"
+              ],
+              "result": {
+                "count": 6,
+                "id": "chromacore:polished_lepidolite_slab"
+              }
+            },
+            {
+              "id": "polished_lepidolite_slab_from_polished_lepidolite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:polished_lepidolite",
+              "result": {
+                "count": 2,
+                "id": "chromacore:polished_lepidolite_slab"
+              }
+            }
+          ]
+        },
+        {
+          "id": "polished_lepidolite_wall",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Cilalı lepidolit ailesinde birleşen alçak duvar.",
+          "source": "",
+          "name": "Polished Lepidolite Wall",
+          "english": "Polished Lepidolite Wall",
+          "image": "block/polished_lepidolite",
+          "inventory": true,
+          "loot": [
+            "chromacore:polished_lepidolite_wall"
+          ],
+          "recipes": [
+            {
+              "id": "polished_lepidolite_wall",
+              "type": "minecraft:crafting_shaped",
+              "key": {
+                "#": "chromacore:polished_lepidolite"
+              },
+              "pattern": [
+                "###",
+                "###"
+              ],
+              "result": {
+                "count": 6,
+                "id": "chromacore:polished_lepidolite_wall"
+              }
+            },
+            {
+              "id": "polished_lepidolite_wall_from_polished_lepidolite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:polished_lepidolite",
+              "result": {
+                "id": "chromacore:polished_lepidolite_wall"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lepidolite_brick_stairs",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Tuğla lepidolit ailesinde merdiven ve kademeli kenar.",
+          "source": "",
+          "name": "Lepidolite Brick Stairs",
+          "english": "Lepidolite Brick Stairs",
+          "image": "block/lepidolite_bricks",
+          "inventory": true,
+          "loot": [
+            "chromacore:lepidolite_brick_stairs"
+          ],
+          "recipes": [
+            {
+              "id": "lepidolite_brick_stairs",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:lepidolite_bricks"
+              },
+              "pattern": [
+                "#  ",
+                "## ",
+                "###"
+              ],
+              "result": {
+                "count": 4,
+                "id": "chromacore:lepidolite_brick_stairs"
+              }
+            },
+            {
+              "id": "lepidolite_brick_stairs_from_lepidolite_bricks_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:lepidolite_bricks",
+              "result": {
+                "id": "chromacore:lepidolite_brick_stairs"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lepidolite_brick_slab",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Tuğla lepidolit ailesinde yarım blok ve döşeme.",
+          "source": "",
+          "name": "Lepidolite Brick Slab",
+          "english": "Lepidolite Brick Slab",
+          "image": "block/lepidolite_bricks",
+          "inventory": true,
+          "loot": [
+            "chromacore:lepidolite_brick_slab"
+          ],
+          "recipes": [
+            {
+              "id": "lepidolite_brick_slab",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:lepidolite_bricks"
+              },
+              "pattern": [
+                "###"
+              ],
+              "result": {
+                "count": 6,
+                "id": "chromacore:lepidolite_brick_slab"
+              }
+            },
+            {
+              "id": "lepidolite_brick_slab_from_lepidolite_bricks_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:lepidolite_bricks",
+              "result": {
+                "count": 2,
+                "id": "chromacore:lepidolite_brick_slab"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lepidolite_brick_wall",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Tuğla lepidolit ailesinde birleşen alçak duvar.",
+          "source": "",
+          "name": "Lepidolite Brick Wall",
+          "english": "Lepidolite Brick Wall",
+          "image": "block/lepidolite_bricks",
+          "inventory": true,
+          "loot": [
+            "chromacore:lepidolite_brick_wall"
+          ],
+          "recipes": [
+            {
+              "id": "lepidolite_brick_wall",
+              "type": "minecraft:crafting_shaped",
+              "key": {
+                "#": "chromacore:lepidolite_bricks"
+              },
+              "pattern": [
+                "###",
+                "###"
+              ],
+              "result": {
+                "count": 6,
+                "id": "chromacore:lepidolite_brick_wall"
+              }
+            },
+            {
+              "id": "lepidolite_brick_wall_from_lepidolite_bricks_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:lepidolite_bricks",
+              "result": {
+                "id": "chromacore:lepidolite_brick_wall"
+              }
+            }
+          ]
+        },
+        {
+          "id": "shimmerbloom",
+          "type": "block",
+          "role": "Ekosistem",
+          "use": "Spor salımı çevredeki canlılara 5 sn Sakin Işıltı verir. Işık 5, salımda 7.",
+          "source": "İpeksi Dokunuş yoksa 1–3 Işıltı Tozu.",
+          "name": "Shimmerbloom",
+          "english": "Shimmerbloom",
+          "image": "block/shimmerbloom",
+          "inventory": true,
+          "loot": [
+            "chromacore:shimmerbloom",
+            "chromacore:shimmer_dust"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "shimmerbloom_fan",
+          "type": "block",
+          "role": "Ekosistem",
+          "use": "Çiçeğin zemine yatay yerleşen yelpaze biçimi. Aynı spor salımı ve 5 → 7 ışık.",
+          "source": "Uygun yüzeye göre zemin veya duvar biçimi yerleştiren ortak eşya.",
+          "name": "Shimmerbloom Fan",
+          "english": "Shimmerbloom Fan",
+          "image": "block/shimmerbloom_fan",
+          "inventory": true,
+          "loot": [
+            "chromacore:shimmerbloom_fan",
+            "chromacore:shimmer_dust"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "shimmerbloom_wall_fan",
+          "type": "block",
+          "role": "Ekosistem",
+          "use": "Yelpazenin duvara ve mantar gövdesine tutunan biçimi. Aynı spor salımı.",
+          "source": "İpeksi Dokunuş ile yelpaze eşyası, aksi hâlde Işıltı Tozu.",
+          "name": "Duvar Shimmerbloom Yelpazesi",
+          "image": "block/shimmerbloom_fan",
+          "inventory": false,
+          "loot": [
+            "chromacore:shimmerbloom_fan",
+            "chromacore:shimmer_dust"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "purple_mushroom",
+          "type": "block",
+          "role": "Ekosistem",
+          "use": "Işıltı tarifindeki mantar. Kemik tozuyla dev mantar oluşturabilir. Işık 1.",
+          "source": "Mağara zemini ve dev mantar şapkası.",
+          "name": "Purple Mushroom",
+          "english": "Purple Mushroom",
+          "image": "block/purple_mushroom",
+          "inventory": true,
+          "loot": [
+            "chromacore:purple_mushroom"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "purple_mushroom_block",
+          "type": "block",
+          "role": "Ekosistem",
+          "use": "Dev mantarın mor şapkası.",
+          "source": "İpeksi Dokunuş bloğu korur. Normal kırmada küçük mantar çıkabilir.",
+          "name": "Purple Mushroom Block",
+          "english": "Purple Mushroom Block",
+          "image": "block/purple_mushroom_block",
+          "inventory": true,
+          "loot": [
+            "chromacore:purple_mushroom_block",
+            "chromacore:purple_mushroom"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "purple_mushroom_stem",
+          "type": "block",
+          "role": "Ekosistem",
+          "use": "Dev mantar gövdesi.",
+          "source": "Blok İpeksi Dokunuş ile alınır.",
+          "name": "Purple Mushroom Stem",
+          "english": "Purple Mushroom Stem",
+          "image": "block/purple_mushroom_stem",
+          "inventory": true,
+          "loot": [
+            "chromacore:purple_mushroom_stem"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "gleaming_vines",
+          "type": "block",
+          "role": "Ekosistem",
+          "use": "Tavan sarmaşığının aşağı büyüyen ucu. Işık 3.",
+          "source": "Mağara tavanlarında doğal oluşur.",
+          "name": "Parıldayan Sarmaşık",
+          "english": "Gleaming Vines",
+          "image": "block/gleaming_vines",
+          "inventory": true,
+          "loot": [
+            "chromacore:gleaming_vines"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "gleaming_vines_plant",
+          "type": "block",
+          "role": "Ekosistem",
+          "use": "Sarmaşığın uzamış gövdesi. Işık 3.",
+          "source": "Uç ve gövde ortak sarmaşık eşyasına bağlanır.",
+          "name": "Parıldayan Sarmaşık Gövdesi",
+          "english": "Gleaming Vines",
+          "image": "block/gleaming_vines_plant",
+          "inventory": false,
+          "loot": [
+            "chromacore:gleaming_vines"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "shimmerlight",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Işık seviyesi 15 olan dekoratif blok.",
+          "source": "4 Işıltı Tozu.",
+          "name": "Shimmerlight",
+          "english": "Shimmerlight",
+          "image": "block/shimmerlight",
+          "inventory": true,
+          "loot": [
+            "chromacore:shimmerlight"
+          ],
+          "recipes": [
+            {
+              "id": "shimmerlight",
+              "type": "minecraft:crafting_shaped",
+              "key": {
+                "D": "chromacore:shimmer_dust"
+              },
+              "pattern": [
+                "DD",
+                "DD"
+              ],
+              "result": {
+                "id": "chromacore:shimmerlight"
+              }
+            }
+          ]
+        },
+        {
+          "id": "shimmer_dust",
+          "type": "item",
+          "role": "Malzeme",
+          "use": "İksir ve Shimmerlight bileşeni.",
+          "source": "Shimmerbloom ailesi.",
+          "name": "Işıltı Tozu",
+          "english": "Shimmer Dust",
+          "image": "item/shimmer_dust",
+          "inventory": true,
+          "recipes": []
+        },
+        {
+          "id": "shimmer",
+          "type": "item",
+          "role": "Tüketilebilir",
+          "use": "İçildiğinde 90 sn Işıltı verir. Şişe tek seferde tüketilir ve kırılır. Kapsül için üç doz ve üç parçalı envanter bilgi çubuğu taşır.",
+          "source": "Mor mantar + Işıltı Tozu + cam şişe.",
+          "name": "Işıltı",
+          "english": "Shimmer",
+          "image": "item/shimmer",
+          "inventory": true,
+          "recipes": [
+            {
+              "id": "shimmer",
+              "type": "minecraft:crafting_shapeless",
+              "ingredients": [
+                "minecraft:glass_bottle",
+                "chromacore:purple_mushroom",
+                "chromacore:shimmer_dust"
+              ],
+              "result": {
+                "id": "chromacore:shimmer"
+              }
+            }
+          ],
+          "variants": [
+            [
+              "item/shimmer_0",
+              "3 doz"
+            ],
+            [
+              "item/shimmer_1",
+              "2 doz"
+            ],
+            [
+              "item/shimmer_2",
+              "1 doz"
+            ]
+          ]
+        },
+        {
+          "id": "shimmer_capsule",
+          "type": "item",
+          "role": "Aksesuar",
+          "use": "Her dozla 45 sn Işıltı verir, son 1 sn’de yeniler. En az dozu kalmış şişeyi önce kullanır. Döngü saniyede üç piston sesi içerir. Son dozda yudum ve cam kırılması duyulur.",
+          "source": "NeoForge Curios capsule yuvası, sol kolda GeckoLib modeli. Fabric’te kayıtlı temel eşya. Tarif yok.",
+          "name": "Işıltı Kapsülü",
+          "english": "Shimmer Capsule",
+          "image": "item/shimmer_capsule",
+          "inventory": true,
+          "recipes": [],
+          "variants": [
+            [
+              "neo:geckolib/shimmer_capsule",
+              "3B model doku atlası"
+            ]
+          ]
+        },
+        {
+          "id": "shimmer",
+          "type": "effect",
+          "role": "Etki",
+          "use": "Beden ve etkileşim menzili büyür. Azami can, saldırı, yenilenme, hız ve sıçrama artar. Her 13 sn’nin 3 sn’sinde bulantı.",
+          "source": "Işıltı iksiri ve kapsül.",
+          "name": "Işıltı",
+          "english": "Shimmer",
+          "image": "mob_effect/shimmer"
+        },
+        {
+          "id": "calm_shimmer",
+          "type": "effect",
+          "role": "Etki",
+          "use": "Güç, yenilenme, daha hafif büyüme ve mavi-beyaz görsel efekt.",
+          "source": "Shimmerbloom spor salımı.",
+          "name": "Sakin Işıltı",
+          "english": "Calm Shimmer",
+          "image": "mob_effect/calm_shimmer"
+        }
+      ],
+      "features": [
+        "sand_blob",
+        "shimmerbloom",
+        "shimmerbloom_fan_north",
+        "shimmerbloom_fan_south",
+        "shimmerbloom_fan_east",
+        "shimmerbloom_fan_west",
+        "shimmerbloom_fan_up",
+        "purple_mushroom",
+        "purple_mushroom_tree",
+        "shimmerbloom_near_mushroom",
+        "shimmerbloom_fan_stem_north",
+        "shimmerbloom_fan_stem_south",
+        "shimmerbloom_fan_stem_east",
+        "shimmerbloom_fan_stem_west",
+        "gleaming_vines"
+      ]
+    },
+    {
+      "id": "celestine",
+      "biome": "celestine_caves",
+      "title": "Selestin Mağaraları",
+      "place": "Overworld / soğuk, kuru",
+      "palette": [
+        "#374876",
+        "#64ace6",
+        "#a9d8f7",
+        "#e1eef4"
+      ],
+      "preview": [
+        "block/celestine_block",
+        "block/celestine_spike_up_tip",
+        "item/celestine_hammer",
+        "entity/celestine_shield/handle"
+      ],
+      "identity": "Soğuk mavi Selestin ve kalsit. Çekiç uzaktan itiş, kalkan merkezden altın karşı vuruş, asa uzun süreli alan kontrolü sağlar.",
+      "terrain": "Kalsit damarları, büyük kristal gövdeleri ve sivri kümeler. Standart su, mavi sis #64ACE6.",
+      "loop": "Selestin sivrisi → Selestin Parçası → çekiç veya asa yakıtı. Kalkan bir saldırı engellenince altın küreyi serbest bırakır.",
+      "active": "Selestin Çekici · Selestin Asası",
+      "accessory": "Selestin Kalkanı · elde taşınan savunma",
+      "design": "Kalkanın patlaması kullanıcıyı ve dostları da savuruyor. Kaçış ve yükselme için kullanılabilir, dar alanlarda müttefikleri dağıtabilir. Kalkanın edinim yolu ve hayatta kalma dengesi denenmeli.",
+      "rows": [
+        {
+          "id": "celestine_block",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Büyük kristal oluşumlarının gövdesi ve sivrilerin büyüme tabanı. Parça veya sivriyle üretilir.",
+          "source": "",
+          "name": "Celestine Block",
+          "english": "Celestine Block",
+          "image": "block/celestine_block",
+          "inventory": true,
+          "loot": [
+            "chromacore:celestine_block"
+          ],
+          "recipes": [
+            {
+              "id": "celestine_block",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:celestine_spike"
+              },
+              "pattern": [
+                "##",
+                "##"
+              ],
+              "result": {
+                "id": "chromacore:celestine_block"
+              }
+            },
+            {
+              "id": "celestine_block_from_shards",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:celestine_shard"
+              },
+              "pattern": [
+                "##",
+                "##"
+              ],
+              "result": {
+                "id": "chromacore:celestine_block"
+              }
+            }
+          ]
+        },
+        {
+          "id": "celestine_spike",
+          "type": "block",
+          "role": "Ekosistem",
+          "use": "Yukarı veya aşağı takılan dikit/sarkıt. Yukarı bakan ucuna düşmek hasar verir. Uygun su kaynağıyla büyür. Işık 3.",
+          "source": "Selestin oluşumları. Yerleştirme eşyası yan yüzlerde duvar biçimini de kullanır.",
+          "name": "Selestin Sivrisi",
+          "english": "Celestine Spike",
+          "image": "block/celestine_spike_up_tip",
+          "inventory": true,
+          "loot": [
+            "chromacore:celestine_spike"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "wall_celestine_spike",
+          "type": "block",
+          "role": "Ekosistem",
+          "use": "Yan yüzlere bağlanan yatay mineral sivrisi. Işık 3.",
+          "source": "Kırıldığında Selestin Sivrisi eşyasına döner.",
+          "name": "Duvar Selestin Sivrisi",
+          "english": "Celestine Spike",
+          "image": "block/celestine_spike_up_tip",
+          "inventory": false,
+          "loot": [
+            "chromacore:celestine_spike"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "celestine_shard",
+          "type": "item",
+          "role": "Malzeme",
+          "use": "Selestin Çekicinin, Selestin Asasının ve Selestin Kalkanının yakıtı. Selestin Bloğu üretiminde kullanılır.",
+          "source": "Selestin Sivrisinden üretilir.",
+          "name": "Selestin Parçası",
+          "english": "Celestine Shard",
+          "image": "item/celestine_shard",
+          "inventory": true,
+          "recipes": [
+            {
+              "id": "celestine_shard",
+              "type": "minecraft:crafting_shapeless",
+              "ingredients": [
+                "chromacore:celestine_spike"
+              ],
+              "result": {
+                "id": "chromacore:celestine_shard"
+              }
+            }
+          ]
+        },
+        {
+          "id": "celestine_hammer",
+          "type": "item",
+          "role": "Aktif eşya",
+          "use": "1 sn şarjla büyük küre atar. Yakın dövüş vuruşu, parça ödenirse hedef etrafında küçük bir sarsıntı oluşturur.",
+          "source": "Küre ve sarsıntı başına 1 Selestin Parçası. Tarif yok.",
+          "name": "Selestin Çekici",
+          "english": "Celestine Hammer",
+          "image": "item/celestine_hammer",
+          "inventory": true,
+          "recipes": []
+        },
+        {
+          "id": "celestine_wand",
+          "type": "item",
+          "role": "Aktif eşya",
+          "use": "Atıldığı yerde büyüyen yerçekimsiz alan kurar. İçeri girenleri karşı uca fırlatır, sonunda alan dışa doğru patlar.",
+          "source": "Büyü başına 1 Selestin Parçası. Tarif yok.",
+          "name": "Selestin Asası",
+          "english": "Celestine Wand",
+          "image": "item/celestine_wand",
+          "inventory": true,
+          "recipes": []
+        },
+        {
+          "id": "celestine_shield",
+          "type": "item",
+          "role": "Aktif eşya",
+          "use": "Yaratıcıda veya envanterde Selestin Parçası bulunduğunda saldırıyı engeller. Karşılık tetiklenince mühür sarıya geçer ve kullanıcı merkezli altın küre dostlar dahil çevreyi savurur.",
+          "source": "Hayatta kalmada patlama başına 1 Selestin Parçası harcar. Yaratıcıda envanter boşken de çalışır. Hayatta kalmada parçasız kaldırılabilir, fakat hasarı engellemez.",
+          "name": "Selestin Kalkanı",
+          "english": "Celestine Shield",
+          "image": "entity/celestine_shield/handle",
+          "inventory": true,
+          "recipes": [],
+          "variants": [
+            [
+              "entity/celestine_spell/circle",
+              "Normal mühür"
+            ],
+            [
+              "entity/celestine_spell/yellow_circle",
+              "Tetiklenen mühür"
+            ]
+          ]
+        },
+        {
+          "id": "celestine_shield_burst",
+          "type": "entity",
+          "role": "Oyun varlığı",
+          "use": "Engelleme noktasından 9 blok yarıçapa genişleyen altın küre. Her hedefi bir kez, çekicin itişi ve dikey kaldırmasıyla savurur.",
+          "source": "Selestin Kalkanı. Patlama kendi başına can götürmez; düşüş hasarı oluşabilir.",
+          "name": "Selestin Kalkanı Patlaması",
+          "english": "Celestine Shield Burst",
+          "image": "entity/celestine_shield_burst/runes"
+        },
+        {
+          "id": "celestine_orb",
+          "type": "entity",
+          "role": "Oyun varlığı",
+          "use": "Selestin Çekicinin fırlattığı hareketli mavi küre. Sivri oluşumlar küreyi uçları üzerinden aktarabilir.",
+          "source": "",
+          "name": "Selestin Küresi",
+          "english": "Celestine Orb",
+          "image": "entity/celestine_orb/swirl"
+        },
+        {
+          "id": "celestine_blast",
+          "type": "entity",
+          "role": "Oyun varlığı",
+          "use": "Küre, alan veya çekiç sarsıntısından doğan itiş ve yukarı savurma.",
+          "source": "",
+          "name": "Selestin Patlaması",
+          "english": "Celestine Blast",
+          "image": "entity/celestine_orb/shockwave"
+        },
+        {
+          "id": "celestine_spell",
+          "type": "entity",
+          "role": "Oyun varlığı",
+          "use": "Selestin Asasının rün ve ses zaman çizelgesi.",
+          "source": "",
+          "name": "Selestin Büyüsü",
+          "english": "Celestine Spell",
+          "image": "entity/celestine_spell/runes"
+        },
+        {
+          "id": "celestine_field",
+          "type": "entity",
+          "role": "Oyun varlığı",
+          "use": "İçeride yerçekimini ve hava sürüklenmesini değiştiren küre.",
+          "source": "",
+          "name": "Selestin Alanı",
+          "english": "Celestine Field",
+          "image": "entity/celestine_orb/field_swirl"
+        }
+      ],
+      "features": [
+        "large_celestine",
+        "calcite_blob",
+        "celestine_cluster"
+      ]
+    },
+    {
+      "id": "scorching",
+      "biome": "scorching_caves",
+      "title": "Kavurucu Mağaralar",
+      "place": "Overworld / sıcak, kuru",
+      "palette": [
+        "#3e2927",
+        "#c2502a",
+        "#f26a1f",
+        "#ffba68"
+      ],
+      "preview": [
+        "block/scorchstone",
+        "block/scorching_poppy",
+        "block/phoenixtone_ore",
+        "item/phoenix_wand"
+      ],
+      "identity": "Kavurtaş kuşakları, kara taş, kül ve köz bitkileri. Madencilik ateş tehdidi yaratır, Anka Asası ölümden geri dönüşü ekibe dağıtır.",
+      "terrain": "Kavurtaş ve kara taş yüzeyleri, vanilla cevherler için taş/kayrak cepleri, üç kavurucu bitki. Standart su, turuncu sis #C2502A.",
+      "loop": "Kavurtaş → Ankataşı Cevheri → Ankataşı → Anka Asası ve Anka etkisi.",
+      "active": "Anka Asası",
+      "accessory": "Kayıtlı giyilebilir eşya yok",
+      "design": "Yakıt artık biyoma bağlı. Bir aksesuar düşünülürse köz ve ısı yönetimi, asanın ölümcül hasarı geri sarma rolünden ayrı bir kullanım alanı açar.",
+      "rows": [
+        {
+          "id": "scorchstone",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Ana katman, bitki zemini ve Ankataşı cevher matrisi. Kemik tozu kavurucu bitki üretebilir.",
+          "source": "Kara taş arasında kuşaklar.",
+          "name": "Kavurtaş",
+          "english": "Scorchstone",
+          "image": "block/scorchstone",
+          "inventory": true,
+          "loot": [
+            "chromacore:scorchstone"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "scorching_vines",
+          "type": "block",
+          "role": "Ekosistem",
+          "use": "Aşağı uzayan sarmaşığın büyüme ucu. Işık 3.",
+          "source": "Kavurucu Mağaralar tavanları.",
+          "name": "Kavurucu Sarmaşık",
+          "english": "Scorching Vines",
+          "image": "block/scorching_vines",
+          "inventory": true,
+          "loot": [
+            "chromacore:scorching_vines"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "scorching_vines_plant",
+          "type": "block",
+          "role": "Ekosistem",
+          "use": "Sarmaşık gövdesi, ışık 3.",
+          "source": "Ortak Kavurucu Sarmaşık eşyasına bağlanır.",
+          "name": "Kavurucu Sarmaşık Gövdesi",
+          "english": "Scorching Vines Plant",
+          "image": "block/scorching_vines_plant",
+          "inventory": false,
+          "loot": [
+            "chromacore:scorching_vines"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "scorching_poppy",
+          "type": "block",
+          "role": "Ekosistem",
+          "use": "Işık 5. Şüpheli yahniye ateş direnci verir.",
+          "source": "Kavurtaşta oluşur.",
+          "name": "Kavurucu Gelincik",
+          "english": "Scorching Poppy",
+          "image": "block/scorching_poppy",
+          "inventory": true,
+          "loot": [
+            "chromacore:scorching_poppy"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "scorching_shrub",
+          "type": "block",
+          "role": "Ekosistem",
+          "use": "Köz rengi küçük çalı. Işık 1.",
+          "source": "Makasla alınır.",
+          "name": "Kavurucu Çalı",
+          "english": "Scorching Shrub",
+          "image": "block/scorching_shrub",
+          "inventory": true,
+          "loot": [
+            "chromacore:scorching_shrub"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "phoenixtone_ore",
+          "type": "block",
+          "role": "Cevher",
+          "use": "Kaldırılınca yakıcı ve itici Anka patlaması bırakır. 15–30 XP, normal kırmada 2–4 Ankataşı; Servet miktarı etkileyebilir.",
+          "source": "Yalnızca Kavurtaşın yerini alır. İpeksi Dokunuş cevheri korur.",
+          "name": "Ankataşı Cevheri",
+          "english": "Phoenixtone Ore",
+          "image": "block/phoenixtone_ore",
+          "inventory": true,
+          "loot": [
+            "chromacore:phoenixtone_ore",
+            "chromacore:phoenixtone"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "phoenixtone",
+          "type": "item",
+          "role": "Malzeme",
+          "use": "Anka Asası yakıtı ve Ankataşı Bloğu bileşeni.",
+          "source": "Ankataşı Cevheri.",
+          "name": "Ankataşı",
+          "english": "Phoenixtone",
+          "image": "item/phoenixtone",
+          "inventory": true,
+          "recipes": [
+            {
+              "id": "phoenixtone_from_block",
+              "type": "minecraft:crafting_shapeless",
+              "ingredients": [
+                "chromacore:phoenixtone_block"
+              ],
+              "result": {
+                "count": 9,
+                "id": "chromacore:phoenixtone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "phoenixtone_block",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Dokuz malzemeyi bir blokta depolar. Ters tarif malzemeleri geri verir.",
+          "source": "",
+          "name": "Ankataşı Bloğu",
+          "english": "Block of Phoenixtone",
+          "image": "block/phoenixtone_block",
+          "inventory": true,
+          "loot": [
+            "chromacore:phoenixtone_block"
+          ],
+          "recipes": [
+            {
+              "id": "phoenixtone_block_from_gems",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:phoenixtone"
+              },
+              "pattern": [
+                "###",
+                "###",
+                "###"
+              ],
+              "result": {
+                "id": "chromacore:phoenixtone_block"
+              }
+            }
+          ]
+        },
+        {
+          "id": "phoenix_wand",
+          "type": "item",
+          "role": "Aktif eşya",
+          "use": "Taşıyıcıya Anka verir, yakındaki dostlara en yakından başlayarak dönen mühürler yollar. Önceki mühür yarı yolu geçince sıradaki fırlatılır.",
+          "source": "Büyü başına 1 Ankataşı ve dayanıklılık. Tarif yok.",
+          "name": "Anka Asası",
+          "english": "Phoenix Wand",
+          "image": "item/phoenix_wand",
+          "inventory": true,
+          "recipes": []
+        },
+        {
+          "id": "phoenix",
+          "type": "effect",
+          "role": "Etki",
+          "use": "Ölümcül hasarı bir kez önler. Etkinin uygulandığı konuma ve o andaki cana döndürür; yeniden doğuş patlamasını tetikler.",
+          "source": "Anka Asası ve taşıdığı mühürler.",
+          "name": "Anka",
+          "english": "Phoenix",
+          "image": "mob_effect/phoenix"
+        },
+        {
+          "id": "phoenix_ore_burst",
+          "type": "entity",
+          "role": "Oyun varlığı",
+          "use": "Cevher kırılınca çevredekileri 3 sn tutuşturan ve iten kısa patlama.",
+          "source": "",
+          "name": "Anka Patlaması",
+          "english": "Phoenix Burst",
+          "image": "entity/phoenix_spell/circle"
+        },
+        {
+          "id": "phoenix_spell",
+          "type": "entity",
+          "role": "Oyun varlığı",
+          "use": "Anka Asasının dost hedef sırası ve mühür dağıtımını yürüten büyü.",
+          "source": "",
+          "name": "Anka Büyüsü",
+          "english": "Phoenix Spell",
+          "image": "entity/phoenix_spell/cross"
+        },
+        {
+          "id": "phoenix_bolt",
+          "type": "entity",
+          "role": "Oyun varlığı",
+          "use": "Dost hedefin gövde merkezine doğru uçarken yatay kalan ve dönen mühür. Anka etkisi varışta uygulanır.",
+          "source": "",
+          "name": "Anka Mührü",
+          "english": "Phoenix Sigil",
+          "image": "entity/phoenix_spell/circle"
+        },
+        {
+          "id": "phoenix_aura",
+          "type": "entity",
+          "role": "Oyun varlığı",
+          "use": "Anka etkisi sırasında taşıyıcının etrafında dönen aura.",
+          "source": "",
+          "name": "Anka Aurası",
+          "english": "Phoenix Aura",
+          "image": "mob_effect/phoenix"
+        },
+        {
+          "id": "phoenix_rebirth",
+          "type": "entity",
+          "role": "Oyun varlığı",
+          "use": "Ölümcül vuruşta oluşan yeniden doğuş haçı ve patlama.",
+          "source": "",
+          "name": "Anka Doğuşu",
+          "english": "Phoenix Rebirth",
+          "image": "entity/phoenix_spell/cross"
+        }
+      ],
+      "features": [
+        "scorching_stone_blob",
+        "phoenixtone_ore",
+        "scorching_deepslate_blob",
+        "scorching_vines",
+        "scorching_poppy",
+        "scorching_shrub"
+      ]
+    },
+    {
+      "id": "yashar",
+      "biome": "yashar_caves",
+      "title": "Yaşar Mağaraları",
+      "place": "Overworld / ılık, nemli",
+      "palette": [
+        "#2c4941",
+        "#4d876b",
+        "#7cd474",
+        "#c4fba5"
+      ],
+      "preview": [
+        "block/yasharite",
+        "block/yasharium_lichen",
+        "block/yasharium_ore",
+        "item/yashar_visor"
+      ],
+      "identity": "Yaşarit duvarlarında parlak likenle işaretlenmiş cevher. Cevher dalgası ve Yaşar Vizörü, keşfi biyomun ortak mekaniği yapıyor.",
+      "terrain": "Yaşarit kuşakları, yalnızca Yaşarite yerleşen cevher ve damardan sonra açık yüzlere yazılan liken. Standart su.",
+      "loop": "Yaşarit → Yaşaryum Cevheri → 16³ kısa tarama ve Yaşaryum → depolama bloğu.",
+      "active": "Cevher kırılınca kısa tarama dalgası",
+      "accessory": "Yaşar Vizörü · NeoForge / head",
+      "design": "Vizör hareket hâlinde kişisel tarama sağlıyor. Cevher dalgası bulunduğu noktadan yayılıyor ve çevresindeki cevherlerle mobları yakındaki oyunculara kısa süre gösteriyor. Yaşarit, cilalı taş ve tuğla seçenekleriyle mağaranın renk paletini yapılara taşıyor.",
+      "rows": [
+        {
+          "id": "yasharite",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Yaşar Mağaraları’nın ana yapı taşı ve Yaşaryum Cevherinin oluşum zemini. Cilalı Yaşaritin hammaddesi.",
+          "source": "",
+          "name": "Yaşarit",
+          "english": "Yasharite",
+          "image": "block/yasharite",
+          "inventory": true,
+          "loot": [
+            "chromacore:yasharite"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "yasharium_ore",
+          "type": "block",
+          "role": "Cevher",
+          "use": "Kırılınca merkezden 16×16×16 alana dalga gönderir. Cevherleri yeşil çerçeveyle ve mobları Yashar Glowing ile en fazla 1,5 sn gösterir. Yaşaryum ve 20–40 XP verir.",
+          "source": "Yalnızca Yaşarit. Ayrı kayrak cevher kaydı yok.",
+          "name": "Yaşaryum Cevheri",
+          "english": "Yasharium Ore",
+          "image": "block/yasharium_ore",
+          "inventory": true,
+          "loot": [
+            "chromacore:yasharium_ore",
+            "chromacore:yasharium"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "yasharium_lichen",
+          "type": "block",
+          "role": "Ekosistem",
+          "use": "Glow Lichen tabanlı çok yüzlü blok, ışık 9 ve tam aydınlatmalı model. Damar yazıldıktan sonra açık cevher yüzlerine tutunur.",
+          "source": "Uygun boşlukta ya da mevcut likene yüz ekleyerek oluşur. Elle düşmez, makasla alınır.",
+          "name": "Yasharium Likeni",
+          "english": "Yasharium Lichen",
+          "image": "block/yasharium_lichen",
+          "inventory": true,
+          "loot": [
+            "chromacore:yasharium_lichen"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "yasharium",
+          "type": "item",
+          "role": "Malzeme",
+          "use": "Dokuz Yaşaryum sıkıştırılarak Yaşaryum Bloğu yapılabilir.",
+          "source": "Yaşaryum Cevheri.",
+          "name": "Yaşaryum",
+          "english": "Yasharium",
+          "image": "item/yasharium",
+          "inventory": true,
+          "recipes": [
+            {
+              "id": "yasharium_from_block",
+              "type": "minecraft:crafting_shapeless",
+              "ingredients": [
+                "chromacore:yasharium_block"
+              ],
+              "result": {
+                "count": 9,
+                "id": "chromacore:yasharium"
+              }
+            }
+          ]
+        },
+        {
+          "id": "yasharium_block",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Dokuz malzemeyi bir blokta depolar. Ters tarif malzemeleri geri verir.",
+          "source": "",
+          "name": "Yaşaryum Bloğu",
+          "english": "Block of Yasharium",
+          "image": "block/yasharium_block",
+          "inventory": true,
+          "loot": [
+            "chromacore:yasharium_block"
+          ],
+          "recipes": [
+            {
+              "id": "yasharium_block_from_gems",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:yasharium"
+              },
+              "pattern": [
+                "###",
+                "###",
+                "###"
+              ],
+              "result": {
+                "id": "chromacore:yasharium_block"
+              }
+            }
+          ]
+        },
+        {
+          "id": "yashar_visor",
+          "type": "item",
+          "role": "Aksesuar",
+          "use": "16 blok yarıçapında değerli blokları yeşil çerçeveyle, canlıları ise modellerini izleyen yeşil Yashar Glowing konturuyla gösterir.",
+          "source": "NeoForge Curios head yuvası, kasktan bağımsız 3B model. Fabric’te kayıtlı temel eşya. Tarif yok.",
+          "name": "Yaşar Vizörü",
+          "english": "Yashar Visor",
+          "image": "item/yashar_visor",
+          "inventory": true,
+          "recipes": [],
+          "variants": [
+            [
+              "neo:geckolib/yashar_visor",
+              "3B model doku atlası"
+            ],
+            [
+              "neo:geckolib/yashar_visor_glowmask",
+              "Işıma maskesi"
+            ]
+          ]
+        },
+        {
+          "id": "yasharium_spell",
+          "type": "entity",
+          "role": "Oyun varlığı",
+          "use": "Cevherden yayılan Yashar Glowing taramasını ve Gravityum kaynaklı Ghost Glowing işaretlerini taşır.",
+          "source": "",
+          "name": "Yaşaryum Büyüsü",
+          "english": "Yasharium Spell",
+          "image": "entity/yasharium_spell/circle"
+        },
+        {
+          "id": "polished_yasharite",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Düz yüzeyli yapı bloğu. Yaşarit Tuğlalarının hammaddesi.",
+          "source": "Yaşarit ile üretim veya taş kesme.",
+          "name": "Cilalı Yaşarit",
+          "image": "block/polished_yasharite",
+          "english": "Polished Yasharite",
+          "inventory": true,
+          "loot": [
+            "chromacore:polished_yasharite"
+          ],
+          "recipes": [
+            {
+              "id": "polished_yasharite",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "S": "chromacore:yasharite"
+              },
+              "pattern": [
+                "SS",
+                "SS"
+              ],
+              "result": {
+                "count": 4,
+                "id": "chromacore:polished_yasharite"
+              }
+            },
+            {
+              "id": "polished_yasharite_from_yasharite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:yasharite",
+              "result": {
+                "id": "chromacore:polished_yasharite"
+              }
+            }
+          ]
+        },
+        {
+          "id": "yasharite_bricks",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Yaşarit ailesinin tuğla dokulu yapı bloğu.",
+          "source": "Cilalı Yaşarit ile üretim veya taş kesme.",
+          "name": "Yaşarit Tuğlaları",
+          "image": "block/yasharite_bricks",
+          "english": "Yasharite Bricks",
+          "inventory": true,
+          "loot": [
+            "chromacore:yasharite_bricks"
+          ],
+          "recipes": [
+            {
+              "id": "yasharite_bricks",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:polished_yasharite"
+              },
+              "pattern": [
+                "##",
+                "##"
+              ],
+              "result": {
+                "count": 4,
+                "id": "chromacore:yasharite_bricks"
+              }
+            },
+            {
+              "id": "yasharite_bricks_from_polished_yasharite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:polished_yasharite",
+              "result": {
+                "id": "chromacore:yasharite_bricks"
+              }
+            }
+          ]
+        }
+      ],
+      "features": [
+        "yasharium_ore"
+      ]
+    },
+    {
+      "id": "gravitium",
+      "biome": "gravitium_valley",
+      "title": "Gravityum Vadisi",
+      "place": "End / dış ada tepeleri ve yamaçları",
+      "palette": [
+        "#3a2a4d",
+        "#79549c",
+        "#aa83c4",
+        "#d8c99e"
+      ],
+      "preview": [
+        "block/gravitium_block",
+        "block/gravitium_cluster",
+        "item/ghost_bow",
+        "item/shadowstep_dagger"
+      ],
+      "identity": "End taşından çıkan ve ada altına sarkan dikey Gravityum kristalleri. Ortak mekanik konum değiştirme ve blokların içinden geçme.",
+      "terrain": "Normal ve çok büyük Gravityum oluşumları iki yönde. Mor toz #79549C, ters portal parçacıkları ve dönüş geçidi. Nyxite ayrı bir mineral olarak kayıtlı değil.",
+      "loop": "Gravityum kümesi → alan içi sıçramalı ışınlanma → Gravityum → Hayalet Yay veya Gölge Adım Hançeri.",
+      "active": "Hayalet Yay · Gölge Adım Hançeri",
+      "accessory": "Kayıtlı giyilebilir eşya yok",
+      "design": "Önceki açık End sarısı hedefini değerlendirirken doku, TERRACOTTA_PURPLE harita rengi ve mor ışınlanma efektlerini birlikte ele al. Biyom imzası için dikey oluşumlar ile faz/ışınlanma davranışı zaten bağlı.",
+      "rows": [
+        {
+          "id": "gravitium_block",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "use": "Eksenli kristal gövdesi, kümeye enerji veren yüzey ve Gravityum depolama bloğu.",
+          "source": "",
+          "name": "Gravityum Bloğu",
+          "english": "Block of Gravitium",
+          "image": "block/gravitium_block",
+          "inventory": true,
+          "loot": [
+            "chromacore:gravitium_block"
+          ],
+          "recipes": [
+            {
+              "id": "gravitium_block_from_gems",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:gravitium"
+              },
+              "pattern": [
+                "###",
+                "###",
+                "###"
+              ],
+              "result": {
+                "id": "chromacore:gravitium_block"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gravitium_cluster",
+          "type": "block",
+          "role": "Ekosistem",
+          "use": "Kendi bloğuna bağlı küme kaldırılınca 8×8×8 alandaki canlıları üç kez yakın boşluğa ışınlar. Ghost Glowing dalgası ise 16×16×16 alanı yaklaşık 3 sn işaretler. Işık 3.",
+          "source": "Kristal uçları. İpeksi Dokunuş dışında 2–4 Gravityum.",
+          "name": "Gravityum Kümesi",
+          "english": "Gravitium Cluster",
+          "image": "block/gravitium_cluster",
+          "inventory": true,
+          "loot": [
+            "chromacore:gravitium_cluster",
+            "chromacore:gravitium"
+          ],
+          "recipes": []
+        },
+        {
+          "id": "gravitium",
+          "type": "item",
+          "role": "Malzeme",
+          "use": "Hayalet Yay mühimmatı, hançer kombo yakıtı ve depolanabilir mücevher.",
+          "source": "Gravityum Kümeleri.",
+          "name": "Gravityum",
+          "english": "Gravitium",
+          "image": "item/gravitium",
+          "inventory": true,
+          "recipes": [
+            {
+              "id": "gravitium_from_block",
+              "type": "minecraft:crafting_shapeless",
+              "ingredients": [
+                "chromacore:gravitium_block"
+              ],
+              "result": {
+                "count": 9,
+                "id": "chromacore:gravitium"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ghost_bow",
+          "type": "item",
+          "role": "Aktif eşya",
+          "use": "Bloklardan geçebilen ok atar. Hasar alan mobu ve 16×16×16 alandaki diğer mobları yaklaşık 3 sn lacivert-mor Ghost Glowing ile işaretler.",
+          "source": "Atış başına 1 Gravityum ve dayanıklılık. Tarif yok.",
+          "name": "Hayalet Yay",
+          "english": "Ghost Bow",
+          "image": "item/ghost_bow",
+          "inventory": true,
+          "recipes": []
+        },
+        {
+          "id": "shadowstep_dagger",
+          "type": "item",
+          "role": "Aktif eşya",
+          "use": "Vurduğu rakibe 3 sn Ghost Glowing verir. Kombo oyuncuyu hedef çevresinde ışınlar ve saldırı gücünü artırır.",
+          "source": "Tamamlanan 6 vuruşluk kombo 1 Gravityum harcar. Tarif yok.",
+          "name": "Gölge Adım Hançeri",
+          "english": "Shadowstep Dagger",
+          "image": "item/shadowstep_dagger",
+          "inventory": true,
+          "recipes": []
+        },
+        {
+          "id": "ghost_arrow",
+          "type": "entity",
+          "role": "Oyun varlığı",
+          "use": "Hayalet Yayın bloklardan geçen mermisi. Bir moba hasar verince Ghost Glowing dalgası tetikler.",
+          "source": "",
+          "name": "Hayalet Ok",
+          "image": "entity/projectiles/ghost_arrow"
+        },
+        {
+          "id": "gravitium_burst",
+          "type": "entity",
+          "role": "Oyun varlığı",
+          "use": "Yüklü küme sökülünce başlayan efekt ve gecikmeli ışınlanmalar.",
+          "source": "",
+          "name": "Gravityum Patlaması",
+          "english": "Gravitium Burst",
+          "image": "entity/gravitium_spell/burst"
+        }
+      ],
+      "features": [
+        "extra_large_gravitium",
+        "extra_large_gravitium_hanging",
+        "large_gravitium",
+        "large_gravitium_hanging"
+      ]
+    }
+  ],
+  "textures": {
+    "block/lepidolite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAEqWlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iWE1QIENvcmUgNS41LjAiPgogPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iCiAgICB4bWxuczpleGlmPSJodHRwOi8vbnMuYWRvYmUuY29tL2V4aWYvMS4wLyIKICAgIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIKICAgIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIKICAgIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIgogICAgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIKICAgdGlmZjpJbWFnZUxlbmd0aD0iMTYiCiAgIHRpZmY6SW1hZ2VXaWR0aD0iMTYiCiAgIHRpZmY6UmVzb2x1dGlvblVuaXQ9IjIiCiAgIHRpZmY6WFJlc29sdXRpb249IjcyLzEiCiAgIHRpZmY6WVJlc29sdXRpb249IjcyLzEiCiAgIGV4aWY6UGl4ZWxYRGltZW5zaW9uPSIxNiIKICAgZXhpZjpQaXhlbFlEaW1lbnNpb249IjE2IgogICBleGlmOkNvbG9yU3BhY2U9IjEiCiAgIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiCiAgIHBob3Rvc2hvcDpJQ0NQcm9maWxlPSJzUkdCIElFQzYxOTY2LTIuMSIKICAgeG1wOk1vZGlmeURhdGU9IjIwMjYtMDctMTJUMTk6NTk6MTQrMDM6MDAiCiAgIHhtcDpNZXRhZGF0YURhdGU9IjIwMjYtMDctMTJUMTk6NTk6MTQrMDM6MDAiPgogICA8eG1wTU06SGlzdG9yeT4KICAgIDxyZGY6U2VxPgogICAgIDxyZGY6bGkKICAgICAgc3RFdnQ6YWN0aW9uPSJwcm9kdWNlZCIKICAgICAgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWZmaW5pdHkgMy4yLjIiCiAgICAgIHN0RXZ0OndoZW49IjIwMjYtMDctMTJUMTk6NTk6MTQrMDM6MDAiLz4KICAgIDwvcmRmOlNlcT4KICAgPC94bXBNTTpIaXN0b3J5PgogIDwvcmRmOkRlc2NyaXB0aW9uPgogPC9yZGY6UkRGPgo8L3g6eG1wbWV0YT4KPD94cGFja2V0IGVuZD0iciI/Pk7cVwIAAAGBaUNDUHNSR0IgSUVDNjE5NjYtMi4xAAAokXWRv0tCURTHP2phlKFQQ0ODhDVpWEHU0qCUBdWgBlkt+vJH4I/He0pIa9AqFEQt/RrqL6g1aA6CogiiORqLWkpe52VgRJ7Luedzv/eew73ngjWaVXJ6kx9y+aIWDgXc87EFt/0ZOw5cjGKPK7o6E5mI0tDeb7GY8dpn1mp87l9rW07qClhahMcUVSsKTwpPrxZVk7eEO5VMfFn4RNiryQWFb0w9UeMnk9M1/jRZi4aDYHUJu9O/OPGLlYyWE5aX48llS8rPfcyXOJL5uYjEHvFudMKECOBminGCDDMgfRmW4WOQflnRIN//nT9LQXIVmVXKaKyQJkMRr6glqZ6UmBI9KSNL2ez/377qqaHBWnVHAJofDeO1F+ybUK0YxseBYVQPwfYA5/l6fmEfRt5Er9Q1zx441+H0oq4ltuFsA7ru1bgW/5Zs4tZUCl6OoT0GHVfQuljr2c8+R3cQXZOvuoSdXeiT886lL3bsZ+2D/CXVAAAACXBIWXMAAAsTAAALEwEAmpwYAAAB2klEQVQokU2SS4/TMBSFj1s/4qbpI61o1Y4KaDRigcSKFT+GH8EvZckSIQ1iFnGbpk7iR2oWt5Txyrr32j7nO2Zfv3wDIKEAnJMFkDF+9BaA8x2AxzePACpbAQDAJVQpCgAmNDQN4GGxA1AEQUUAq3xl2xoAf/EGr1af4ipfAQhtb9DThl7uggPAAbx487DYVbbKGO9TrGxFPS0UgJM9badrAIy5NoFTlSRKKDCQAbrS+e4w3Xs4FyyACQO/i5mxHMBWrLdibUJDxkQhAYSrN1BNMIkrTnPnZEkowu082S1FYUJDrXeTtwB4KYrvxx9KauLYyf/qAZy9JWGLfPHT/3nKDuP97mMms3gdnO+U1BtZTsfaIZAHqi+VZtcBI25iffOghdrI8rUfMclsW/cpaqEQXZuA4JYy54TyHjOFUNkqa12fIjmEyI+XZwCQ+fiw+STGnHgnxs59EwbfBdcPwfaX2jfv8/1UFWLEa99cfDv+sPscr8OKz+dyZofO+U6PGBcqXocZF1k2PQ2XIcZSFFu9llxxLdSM5US9FIWRjZhkAEz9m/yw6CByonxOlnfBdXC/Ls9Lpcv5TojsFjxXt2mgCaZNN9acEC1l3qdItx5dB4CSuTPU/37KXykVD8EqKIxpAAAAAElFTkSuQmCC",
+    "block/purple_mushroom_block": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAUNJREFUOI11UjtuAjEUHFZv0VsXC1qhpMkNUoSSa+Q0nCE34ghpaThDisgiWxgra4kUeMzDkKn243njeTOz3fpwhsEUA7rlCjVOx2+06iDqAAApBgBAM+UHktvqANEtV4UMAKIOUwxoSBj6Ac9PLzfk0/H7bpBFqw4Nya/vX3j7OGHoh5tDVpVDrYiUg5sF0ucPgO7hLkho1ZUhrbrLgPE3Yr/tAHTwo4fdS4qhvNOizwIAIJInpnxVq2xVaVM2C+y3A3wWaOySRN0dGVat2Lxixh6IOvRzBS3BZE9wwX70EHVIMaCRXI5+riWJfq5I2QpTEHXwoy9kfpMUw/VDlUSJyhDqSGe79eHMH7TgR1+8t7lxrDEj5K7EdttXinUqdie8eUlhekC2qTBOixTDpcq8Vh1fjcmUiu8NJ9Prf7Clsvv5Axe+ynDwKBahAAAAAElFTkSuQmCC",
+    "block/shimmerbloom": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAdZJREFUOI3tkb9rE2Ecxj8Xj6QQ7yBcSgkZUpFbFEL8QZBMHUIlaDYhOAgu1sFFYhDcbhME3eXGDC4dClVKINDgUEqQDoGK8g6hQwhN7gj0ekNJvNchyZkq5C/wmd73+33e5/l+nxf+YymyxbZ8/Pq7XMaJ/P1g8fzi5R20Quaf+lK3rR1fAnz8/Eu647F0x+OwVrMHsmYP5KJIOEGnmVe0Qoa3D6Js7fhS9F0uTv8Y1OyBNFMGZ6tx9vduUbMHEkCdu29W1jHVFbYbYN2NYn0DbzQBVPShT7WUILYWQGOFi9OAnnAIBTYr6wCUcwGxNdhuRNCHPu+J4x0IAGJPE+E0H/ZGHB+dTwWyxbbsCQetkAkJj+4HvPkSRx/66GaSnnBwfkzQEiqi71ItzcXaUpmvcPP2VQCsJ9cAsA89zJSB6LucrcbxDk7QChleXZ/G1jqJ8vzhFUXNFtuy08wrneZUyKILQNpMUs4F7GLQ+voTAH3o01KnovMMlMWERd8N16iWEnijCfahR084pM0kZsqgnAvwRhOsepfjo3Mi2WJbzhvP7mkA9IQz+4HLKOeCS/dOM6+onWZeEZWB3MVgIwNmyphmUe+GxPQsSG9mYNW7fHp3QwH4DYKQ09RMXulRAAAAAElFTkSuQmCC",
+    "item/shimmer_capsule": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAStJREFUOI1jYBgFjOgCXY6a/x9//gHny/JyMDAwMDDAxCafuY+hBwP8/Rr//+VG0f8w/suNov9/XfP6j00tCy5DthftZtinz/efgYGBgW/vTwYG1WKs6piwuuDhawYbvv8MlvY/GR59+cRw/CA7A7O8KFYDsLrg/e3TDEc+MTIwbP3JYMP3n+HIp08Mb/ZsI94ABgYGhis/rkNpCD9K1ZSBgQHTEIwQzTVR/C/Ly8Hw+PMPlBiAscv2X0fRg9UF5pK8DOaSvAzW9j4M/7VMIDZdO8PQt2I5cV44+fwzg7kkL8Prx1cYRBkYGF4/vsKw+OhlXL7FDnJNFP8fjDL7/7wm7H+XoybWNIDTBTCw5tZrBtnnn/FahNMAWV4OBnNJXgY1JQUGBkjgYVUHAKxCY2uN2CjZAAAAAElFTkSuQmCC",
+    "block/celestine_block": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAAXNSR0IArs4c6QAAAjJJREFUKJFdUsFKG1EUPc5zYjKpzYAktIUZCENIZAgUg6VINlG66bpNcSMt2K0i9Afstv2HULMT2i5dpkKwxWCptINjo0VmhpgylpiJmaQ8fHZxJRSX791zzz3n3DuWfPxZ1uOqoZ0fuwC405f1+Nr69PykAPD6C5p7oV+zCdN6956pC6uqoWUKSjhUevunVPj04XjrSPkh5O2Vam//IJpPq4YGYNiRJO70ATQ2D/2aDYCaAdATgKybs+Xs+bFLElg8s8zFQDW08OSMO1Zv/8DvRYml7QWAOvdqpmhKthsbdgKWiEik4cXSLVmPEx+h6Z+GVzYu/Jod1ncBjJOG+UlRMbSRaQCz5WzRlCrIkRjuWMQ19uY3HwVCfKM21dAoH5oJIFnKMeviKQWy8/aru3PKEpHZcrbtBRQ0S0RUQ+NiILo8Wcr5NVviTp/sEwEpITR3+lTlTj9ZylF6TF1YBdCy/kzNGJmC0tg8tN2YX7P/fv8muj5tgItB/tHdoin9DG6PEzdZL5pS85rbknWTbGQKShNaY/OwaWh+zR7/f1kAqDwyTSyA0sT17bBoaun+E71oSs+Nq/TE1baHqXty2wu40w9PztpecJma2l6pDjvSw5f5theweGa57QW2G/vY4Or0RHVxo2Vdii7njhXNp8keoMp6/Fk5ZbsxiWKmcXVLkHQASvHB2vr0jfvNFBTGhgWWSIku52IQDhUuBgBYIkKIrSOFi0FY3937NXFnLlVd3PgHO/A+Ctp9pS8AAAAASUVORK5CYII=",
+    "block/celestine_spike_up_tip": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAARhJREFUOI3tkT9Lw2AQh58Gs6QUXTIomEXEYsBBsYhkaUeXbn4CB8HV2cE1/QBuIm6Cm3NcQpWqHcRApTgYoVI6WIcGwgt5HcRgyB9xcPOW4+5399wdB//292YPhSzSlSKx6YQSYNl+y4XkAr6aAd5fR4n4R0DTCaVlKhxsQKMSMT2rc3vxnAmZygK0W1369SrHwOKaxuiyh2qUf3fC+OklEQt/ws3ZY6qulAfQt66kapQJ3A6aVQNgcLSSqk9sYA+F/P62wO3E09e3l1J6CuB6UQza3F8FQDVM9HoVy1RoVKLiE5pOKPt3Aad7GofXn7l2q4vwPTSrhvAnCN9j/LBTygQAzO3ey5mFeQYn56iGifC92AOJZoAPPolyF1vrPW0AAAAASUVORK5CYII=",
+    "item/celestine_hammer": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAUJJREFUOI2lkL9LAmEYxz+n4uLSIvcM0ZrgTQ0WTSInpJOB/0AkBM7NDg5Bf4FLi0v/QoNytQmB1vAeJE46Hbg4FejwtnTXid0d2Hd6fzyf7/N8H/inDIB8faT9h83CZaVahm3bOlw4HA6Nvwwy/uH89gSA2bgAffRgcB0UVavVyAlS4UvnDJbPHwD0ej2m02lihJQ/9mz8yUVzwmbhctdeUywWE+Egwkq1DPpoIIBN08RxHMrlcrKBiOhOew0QdHYch263i2VZkQskvINKpRLArusGsFIKEdGJBgCmaQJswaeP89gIBoBt21optfXheZ7hd26Ussy9L55el5FRYlU4yun7m2MtIjouTqxEROfrox2DVDSyq/TkkkYpS62UD0wy8civPM8zAF7ec/qqdsjbIr1fFH7iHFgPWkT0XlsN7+EbPDdzh+mNfb4AAAAASUVORK5CYII=",
+    "entity/celestine_shield/handle": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAC/0lEQVR4AexXPWgUURCeO00IQS7EC+qlSZFK1MJGCy00pFIUhYOEIBGLiIUxdoqNYOFPJ9ppZxfsgnYBKyuVFJaCpDGpDr0od3IGzv2ezPJuds/kZZfs3u4Evn0z35t97803cy93RfL+KvdW2nHh1u07bQlvC7LXh78VpqZm2za2it/pfBEH2+nLYe+9HpwmCbmH9MPWKQ0NkY2wmDg40wFxLNSra6gAvVq5uM6d2g7YqNfJRlwJy3USF2By8ry57eeuz7cB3Pzg+KC1Ws2YmAN4HiNgJiM8EhegXC7T4uIrevniuQFscPwfADa4bvMRcjevJi4AEjUnsR42Z9scEsbxnOsYSYD1h8cLrhumLT6SAHEkg4tOrmNzts1xYRzPuY6JC4BLzrvMyLvgDGCDQ5IAbHDd5l0TlvGRBNjOV1q5ofSXl98WvEuu4F1yBrCZs+1u83I9Vz+SAK6bpTFeBUiqKvj4ALu9v9xPO+Bu5SMBN78v0NkPVbqyeo0ufJ42I/v2iNir7SUCwJ9+f5FOvDtHPIKTPmLxnSEMsiK77Xd0wL6BvWb/X783qf6zaWz5WF9bo8roqKH/tFpm7OWHEQBJIYnh8Qla/fbvxwd8G32HTpGdcKPZsKep1do0vh0DAr6MBZ8WGAH4MF9X3viJMMed8OXTUmAOMZw4bIB9HsGlGb4AP+ob1NffTwdHSoHz4qMxXBrsmGs2GqGCyJchBGIlnxbfF2DP2GUaOVKlgfFLgREcsP/oTMe5Dxyr0tjJWYPDZ27QxMwDA9jMI6bjpZQ5xYX5ucLjR/cNnj19UvgfOA7v8FdTjscceAA28xyXsrz94/gd4DM5M1SAnBU8kK52QECSnBHaATkreCDdzHdAIGNBqABCkNy52gG5K7lIWDtACJI7VzsgdyUXCWsHCEFy52oH5K7kImHtACFI7lztgKyV3DUf7QBXxbIWrx2QtYq65qMd4KpY1uK1A7JWUdd8tANcFctavHZA1irqmo92gKtiWYvXDuj1ikY9/18AAAD//za8Xi0AAAAGSURBVAMAC2SQkK/zls0AAAAASUVORK5CYII=",
+    "block/scorchstone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAZNJREFUOI1lk7Fu4zAQRB+XPEFyIzhAICOVK8NAivuO+/QrrzgguCpVYFWGGptwqOUVzFISwoYSljOc3Rm6X89PGaCXDMCkjl4yrSgAY/LcRQA4yifHxnNNypgckzrEwAaww2PyjMnTS6bTUotaavtQdqAQGHhSh/2bIltG8v6YuSalFeUuQuglE1W44EHgwExUYQiZgcyYHKdmkVzuLGQHZmRSVxX8DKl+lzYK6HUXObeuqurF1XbEeutUmTQzJl/BAKdG+XjsuKZCPITMpJkLvgzRWIdg0ueNCoBrUv6ksCHutMxAFrl+s7einFvHpJl/D9kM2eR3qoRz64q8VA7cRRiT0c4ba404qtBLaUMAXneRISy2GSCqEFU4MNOpMoT5m7Xy+wZ/b20d2IHtoTXxWv4Fv7iw9Jirv0OYObduQzImzxByBdchmjQLVEmiq6ST5lXEXU0lsNho3lpQAN5iqb3rD9YXsYp2WKSV4lE+Acc+CGMqweq+ohu/XD819lJzibKRGOs+CC/N7dsLtWVhAvgPDn3uKRHY6hQAAAAASUVORK5CYII=",
+    "block/scorching_poppy": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAJ1JREFUOI1jYBgFtAPzFVj+f8qS/0+W5jN2HP8/Zcn/n6/A8h/GxqWWCZvg5Ud/GBgYGBh05VgYFl77xXDryksGXIYw4vNCsJc0ihjftIc41WMFMTEx/62trf+fseMgLywqKioIasQaBqQA6hvg7e3939vb+z8DAwPDkydP4GLW1takhYO1tTVcEz7NeL0gICDAYG1t/f/o0aM4ow8AnOk5GRnCs4MAAAAASUVORK5CYII=",
+    "block/phoenixtone_ore": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAoBJREFUOI1Nk7FqFFEUhr97ZzI7k12zSSBOSCFLijVgNE+Qxi4EkSAaNTb6AuIDWAUrrcTKQgshxhgQIUTBXhsJSraIK4JaiJeAYSA7O7uZOdfiZkerW5x7fs7/f+eohYlxC1DXFoBEFHVtCbUAYHKPrtYANPQRjcDjIBdMrkhEoQfNg4bBZ5N7mNyjri2RuFomrjbmuxdwAvtZysOlUdY2Fnlw+pBQC3Vt6fRS1jYWeXH5RCnyvV9wkAuhFrpao+vaIihqy/NI8ybN2ZhMNAe9Lls3YqR5k9ryPHVtSUSRiSYRZ3eSArUwMW5jv+Br2ufNyknaLcODLxEHvS73zkFzNmb9neFXf5i9zDXGvsXkCsAJDNT7/Q5HVjEVRS6HrEugwFfw/FpMbXmeO9e3SMTyXYaIRJwFp1owEQ4zXa2UgcZhxEw1JLeUFlcv1gGI5DiDQZom9zBZlyfrF3i4NEqohZlQkYilK7Bzd5N09RbtlilpRCL4M6FyXA+7vF4ZhAbm5TZQOFRRjdufO3ifDEPKMhE69L/x3ARnhjMCBe2WIV29xc7dzZJ7JppJCkaCiOlqBYDHl0ZY21gkEnEhNgPnea+T0bfQRzESRNS1LRNPRBH7BT/SHvfnYPdnzkZnxAkANAMhEVv6C7XQCDw+JGmJs90yPPsW8vGwB8BQWHUWYr8oR/6Nd7yJjnNuLc1Zh7A5G2NyN91QWHV7cDUes/tZyquVSWrL85y/8pY5Pz8mo9jPUm6MFZw95fPoa+V4E1V5Nz7AkVW0W4bd7XUaugooxnyNyS1BUOXpnxT+wFTk7A0yM7n9l0GnlwIwXa3QCDymgpT3h5XynCOR8uT/X+e/Pycxc9uJRr4AAAAASUVORK5CYII=",
+    "item/phoenix_wand": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAARpJREFUOI2lkrFKw0Acxn856hDbqTaYgCRmqR0crEM2IWvwAbq4ZC30aXyAPEbWujqooIO6VEKgSqvFoi3FknNKqFiaRG/7393v+z6+O/jnUspc7jWEPK6JbPaflsX5XkPIadeSycWZnHYtGexXJIDIR8FzNBl9CR7vXkiaPrXOSXZWKQJbusrwYcJttITOKc3DXa4+EijSQcusSt/bIwhjDt4XAJhbCefjRCmUAGAwnOMe7WAbKgD96zcYjzYn8BxNZgLPM2x9m9X5PvrMT2DpKrahMghnAISXo1+GaxOkxfVvXrO91DFXwHM06bbrBGG8EVwrsOqcB/4QSAsrCwOI1NVt10vDpF/ZNlSCMC4NAygts5q9918EvgF7YnCcDVWaBgAAAABJRU5ErkJggg==",
+    "block/yasharite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAZZJREFUOI1tkzFvo0AQhT+864XItgixpbjASXGFi9NVkfwL7or88/SpUlzjS2FLFyEUVtgbEFewsweWt4LZN2/eewPR7dOuM8YA4JwDQGUpytY454gf7gHoDgXXjr7WDNDObjACSuc0niRaZ/17WdF8ntACjv0FQFNWYWLzeQrTnHOwP9JkfU3ZGu2cAz9dznl/RJQNSYwxOOdoizLc62FRfA8tGa9Q2ZrpdsM8X1K+vNF6BRNhFiuSwbCubE20zmjKivP7B3qRBLxuZzcAxOuM7lAEEmXrcbjexnl/HG9B2GbfHzmnc6Ky6n37yXLaohw1inUtjLIaedbpHPv6OwCHloYk0fLnr07YjTFMtxtiHxQXKgCm201YNdB/B/HD/f+9lxWn979BtjIGyUnZmq+3P32gPhOtF8lo792hoB1Ilma9SOi8GsGoLGUiGTjnRl6HzUm+uopRtmYik2c/vnH3vCNaZwGobE2Sr4jzJWL1kii6fdp1KktJ8lX4QcT/MHVRI/VgTYpf3p/yDepifcrW/R96Eeo/Fkb5zIdX21YAAAAASUVORK5CYII=",
+    "block/yasharium_lichen": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAVdJREFUOI2NkjFLw1AUhb8XBLcEStaABFxdu9q5i4tIBh1Kh/wE6xI6+RPsEFxLEEfndCr4I1IKGVtsmy1Lr0tffCSv4J3CeSfn3nvOBaCfTyRMY/GTSGiVxnqjoQC0eQ5AsVizX5btfwHYTufKTyK5frwhTGNZjWfKDbxG8KI3GsqxrPh5/1J5ncnz7ZVsih2r8UxpETfwKBZrjmUFQFUe+Hx74j5w/yYO01j6+UTMsc+to/kAjp9E4ieRrMYztSl2ABzLyiriBl6D6wlVm6RN3RQ79ssSJ3DZTufKxM31rKXHA8jrrJOQn0RicuAUk3bWJGvM1qThncvfFLVV85bXmfWI2uK2Y3MABpcPyg08OBllEtzAa7CqPHQScvRHVR7o5xP5Hrwqs5OON0xj+Xi5a0St1XbW3F/fS8cTc5y8zqym/cefTsfeaGjtePbkbdlrEduqGv8FxZHh/yf2v+gAAAAASUVORK5CYII=",
+    "block/yasharium_ore": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAnpJREFUOI1tk0trE1EUx3/zyJ2ZTpoHMbYlTWhJXwgtAaFg6UpawWUXLlyIK8GP4NKlH0Fd61Jw10VRCkIXruqii2JDaxqlNZVpmoRMbuZmXEwypeJdHs7/nPN/XC1zdzUUQgAgpQTAyKYxOl2klFilCQDCM4//PfNfsLtcxq9foFwHMWpKJwmAhGNB0ka3Bb3TBkHLxwRQrkNyeQbdjiDmuB1vDFo+AIl8GrGaJF/O0qh6BFcu4ZmHLqVEeU0Kj4tMbU1grgh0Yd44s99o4k8p8uUsr9Yq5MtZdBlcUxidX1nIsA9QzlJ7Dd2jnwggMHRSxTSVhQwv9vZpVD0GwyU6gGEYNKoeH97u82qtEm1dskkulgDQZJ98OcvO9jHV3RPk1za9+h+U66DlNjZDAG2gGMw4zD9ZobKQYWf7GPn5gvZhDWeugOZY+Ee/GHT9G/R0c9zGHLdJrd3BPFNUd0/Y2T7mcu80bio9X+L9my2sQi6ujdwze7Xz2CrNSsCXc9q2hwm0z2sxvUe7H7ENIwaOhmi5jc1Qec24kFgsYk3n8OsXkY2HdZRSADhzBfRbKdRVl6DZvhbRKk3EkzVhwExA8eks9noGMTsJqSShSFB4No+5ItCEQdDyCVp+pMGIhlIqDsvI79guYdKoemw+nEWsJhG5ZBT7hJt5OQKHYUh/coz7D2Z4t38SJa7mk0i5ALQ/HXHYknQPGlgDQfj7Eu32vfVQSom7XGbg+/TGolDpxRT29z6hSGBN5+gc/ACIrx1pZkopMbJpAAa9AOqtSLxvDeRQl/7hKcp1bgCV66Bg+Jm8Jv1ON7LzuiuOuBACo9ONfugQDGB0uvwFt00G5olppHEAAAAASUVORK5CYII=",
+    "item/yashar_visor": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAMpJREFUOI3tkDFqA0EMRd+GVAYNUREY2CKFIaAuR8mBUuZAOcdU7gYMLhcWXCiw4HZSmBlmk/UJ4l9JfOn/L8EdQ9+YWQEQEVJKmxxAzrlxD7WIMRYRYRxHlmX541Q5EVmJNQFVJYSAiKwcKlJKg4gA4O6sBMysuDvTNG269wghoKotxVDjbw2raqt718rlnIfH2rg7u893AJ7318W31ycOx2/OJ+dlr5xPV5HLx1cTarf+TtG7byWY53n9pxhj6b97C2ZWbp38X/EDmttFToCh0VgAAAAASUVORK5CYII=",
+    "block/gravitium_block": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABr0lEQVQ4T21TO0hDQRDc1xoEC38oRIP4iViIQgrRQgUbLRS1MYiQMgHFRhGCIWJlk8akCopIKgutRXiFYJFCLMSgIlFB8VcIEtsnszDHveA0d7dvbnZ39p6zMZf3itcXEukbksnZMVlZX5aJyLQ8vT3K7fOVdAf7dUUMOC2eaOz961XPzsJw0sMhnUrK3U1ZsgcZQ3j5fJCZ0UW9ZItyD44RiM5H5b5UNmRUBYGB8Ihcls4lv7svueyeXkK1rMYncOa6SkZWZqtUfpS8Ft/UtXBUUAF+dwaDUx4+oGwAAkBrQ4euIB+7hyoKj1LpbWmqbzFcFairadTA9++HZkTZbc3t2gbI/5nI6pzxnpjHi4FArZJAiCdiOhHAFkU12PsE6DYzJJZWpas3pALMhpUCAKejJrJEe0yd4ZCOFHsQ0SbaockAWnTwkNgXUC2GaiBEn+y3gZgKUI0ETIDmQQDvwzYU4FvRFug4LgMcIcyFwE5uy5iIzHaLKgAyHpM9Rp5BpnGcEkQBI4Cy6HK1HwBFGYMofzyfiXaJNBFxVIP+7QTcGwFbFXuAcfhj/0AURYt/YiZtZ/QztwgAAAAASUVORK5CYII=",
+    "block/gravitium_cluster": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABgElEQVQ4T7WSQSiDcRjG3++krJXIUrRixchhUYqmlV0Ut3FgRS0nTlJK4UI5yclNK2ocUA4OUjssi1rRDrKhGctqTaRmyumv5633v0/biTynt/f/PL/3fb8+g/4oQ1e/1P8Dgkth1drRTO6xlorDKjbNWhjZUkO+Aa4rQcoaoujeg0LA6wwo/6ifNrc36DJzXObXDQlIfXeTpsCK1+i2D6uaahu9f+Y1wOzVANyKgNT3iTStHUxpABROBg0zHD0NwK0ISH0aO+KJOCH7kqLGegcDzHB4NUAmwYS6WCxQ8jWiARaLlfDe09lHsetz9v0AOOs8SkwQQgLA/QBC2CT5fEHZj0QJMO5eVFeJM+pq76fbTJwhEpqfXqbQfoiBGADl3lLUUOvgExkgKxe+8vwwMzlLuHPnZJ0mBufoKfdIkfghh/EOgMflo93oagmAJmStsvEmEELOpl7eBu94kyGQ3gASCEy4EyuLWfqQnCH/hAZA8i0QFMlUqQFos7t4ffS+AfEn4xGMHbI2AAAAAElFTkSuQmCC",
+    "item/ghost_bow": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAARtJREFUOI3F0TFrwkAYxvH/lUC2LEUI6OZSwdlBh2KHYqFLFjcRCn4Ex34C134BZ7+Am4WSDAFDh9AsDgmEktLi4OZ0DiXhYkJ7nfpOB3e/h+fl4L9HANzfOlqPd9u9PPdGfgq8t1pkmXaBmo02vW6fJIv5+HonSl1p/IQOx6xAfugRpS5R6qrvRCXAMm3pDCckWUwQvZSQZdrCGU4AZJLF4vl1hVGHH58eCDYx49mKTmsget0+AMv1AkAu1wuRm0oDP/QINjeMZ3cAQm0wHc1LuBJwOGbwSYHVuzoMcKHW77QG3yGauBQAkO+qiysBfuj9CRcBu+1eNhttotRlOpoLXVxqoH6VLi4FJFmsXVsdAXB1eV2scP4Dv80JwKSGc/jDooEAAAAASUVORK5CYII=",
+    "item/shadowstep_dagger": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAAHXGlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNi4wLWMwMDIgNzkuMTY0NDg4LCAyMDIwLzA3LzEwLTIyOjA2OjUzICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjIuMCAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDI1LTA3LTEwVDEyOjM3OjIyKzAzOjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyNS0xMC0wNlQyMjo1MDoxNCswMzowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyNS0xMC0wNlQyMjo1MDoxNCswMzowMCIgZGM6Zm9ybWF0PSJpbWFnZS9wbmciIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiIHBob3Rvc2hvcDpJQ0NQcm9maWxlPSJzUkdCIElFQzYxOTY2LTIuMSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDoyMGMzMDg2YS1iNjMyLTFkNDQtOGU2YS0zN2ZlMWIxN2NkNTYiIHhtcE1NOkRvY3VtZW50SUQ9ImFkb2JlOmRvY2lkOnBob3Rvc2hvcDo0OTU4YTA3OC02MzIzLTI4NDctYjk0ZS05MGM1NTQxYzEzYmUiIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDowMjUyMmQxZS0zZTM5LWZiNDYtYTUyOS04YTVjYWJmNmRiMmYiPiA8cGhvdG9zaG9wOkRvY3VtZW50QW5jZXN0b3JzPiA8cmRmOkJhZz4gPHJkZjpsaT5hZG9iZTpkb2NpZDpwaG90b3Nob3A6NDk1OGEwNzgtNjMyMy0yODQ3LWI5NGUtOTBjNTU0MWMxM2JlPC9yZGY6bGk+IDwvcmRmOkJhZz4gPC9waG90b3Nob3A6RG9jdW1lbnRBbmNlc3RvcnM+IDx4bXBNTTpIaXN0b3J5PiA8cmRmOlNlcT4gPHJkZjpsaSBzdEV2dDphY3Rpb249ImNyZWF0ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6MDI1MjJkMWUtM2UzOS1mYjQ2LWE1MjktOGE1Y2FiZjZkYjJmIiBzdEV2dDp3aGVuPSIyMDI1LTA3LTEwVDEyOjM3OjIyKzAzOjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjIuMCAoV2luZG93cykiLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249InNhdmVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjlhM2RmMTUxLTMyNWItNTg0MS1iY2E1LTJiNzUzOGY0YzdkMiIgc3RFdnQ6d2hlbj0iMjAyNS0wOC0wNVQxMjowNjo0NyswMzowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIyLjAgKFdpbmRvd3MpIiBzdEV2dDpjaGFuZ2VkPSIvIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDoyMGMzMDg2YS1iNjMyLTFkNDQtOGU2YS0zN2ZlMWIxN2NkNTYiIHN0RXZ0OndoZW49IjIwMjUtMTAtMDZUMjI6NTA6MTQrMDM6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMi4wIChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz7CE7K4AAABhklEQVQ4jaWTyytEYRiHn88g1zKMGZcJCcMwE4lsNBaKNQtloSwUi5my8Q/Yy2VBWbFUykKNpBjTKMXCaObMUhI5jCYWR0qfBR2mc9yad/Vd3t/z/t736xNSSjKJrIzUQDZAk6PnT8lWp0UCHJ9GRBrALHaD+2n7kYl+eXwaob62wegAwNXYlnbhD/j1taopcn5hgfHRSUOhX2egaop0uzyED464T6r/A6iaIu02By1uN+HwAbFElNZmr/iaYwDc3KZkWX6FLMuvkK+PlfT29rEd3DIVg8kQ2+qamR6aodZTRMdwNxtr8PByidNZIwBiiejvLRye79Mx3I3PO0jy8YLS3HZdnP1s+xkQiu4QPNvF5x2ks7FLP7+6uqSq2GsoltaCqilyyj/G8tI6ygfs4ekagOpyo1gHWJ0WqWoKbpeHldVFWhoGhL3AqjuY25zFWlL6XuTu2tyB3eYgFNljciIgvjoAPly0f+8AELFEVAIo8TgiL4WW+nyxgpxCTs5DpgCR6Xd+AzFah17WqLbQAAAAAElFTkSuQmCC",
+    "block/polished_lepidolite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAadJREFUOI1tk12SmzAQhD/YMQiMWeyk1lW7N8mZcowcM3n0blGp9Q/GSIBi5wEzxk7mRSpNz6inWwq+f/txycSQhoYiyXmMva1ozo7X+Yvux6i9QzIx1E8dNR2bqgTAXryCkkAG8MH907z0OyQNDbvuwLZvhgKJFJDHC/rOAtAHLcunZ829+08ApEhyfnYbLUwC0WZw5FW+kIaG5uz45T5uzCTCugZ5pPrI5N1/kjOn9DusG3Jvi6+Kk2kxwFqWALxEBc3ZUXtHxYlEIpIsUuxqlrJxDbK3lYqWMwcgE6PFANZ3entiUmVYtwdkakvFaVj96W6stSwpDbcmE6HDNDR3qlvfYX13Z2cftCQSscoK1rJUpupC0g/+l6fBGusaLA2rrGB2icnE8BaaO020wahBEgir2TCfvVIcbxo9n8aYU/ntxZMzJxPD8vpM+6Bl2zf/FXBkoSJa32HpKP0AGAUc7Rs1qtqj4rP4eWCQxwvyeKKB7ybcUFHhqGeJRPxuP5DaO/o/rT6O6UdSN64jcDMMYGBQcWJ73ANQtwdNjPtpTM+yePhYfwEYNepxl8DPEAAAAABJRU5ErkJggg==",
+    "block/chiseled_lepidolite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAdZJREFUOI1tkz9z2kAQxX+CA/1BRhgnZoDSKalceVz68+Rj5HO59HhSuEuXpAOPPINAWOjE6UApzjpE8FY3e/v23r5953y//1GFwiNoeQz8Pv/HWm7IDwWT3rU915HpAhEKj6ytyFDMNzEAstK2yHeEKU4LQuGR6WODWK8QQctjpVKSMjcA0QXgW3cKYF9c7VOyj76ls7NNxMDv81vN8UUX3xFctiOClsfj69PJKHejWwD+FK82J4sc0aQ67YzOgHU8xy+EbsRscMNqf2QsmuDPRAzdCIBhOCDJ1gQtz97NixyxlhtkpckPBY9/nz4FAiTZGoCfyS+mF1+QlSbbpYhapIVenoBrYBNcx2U7Qn7Uiyal2WRGqaQtmvSuWWzfmAyu7Ppqz5xswS/N/uOt6XrjjXmOX05efRjfkx8KMl2w4MjWauA7gmEnOBPxazQG4E2t2bC1+T49AFp1QlaaTuVaH9Ra+KKLLHJC4SG1QmoFYJtZEaVWSBSxxjLxvcAKuNqnjHpXlEoiK43UitCNjA/67gV996hBUubcjW4Nk8DYeaGXyN27oe6ARJk1Zrqg3BtvDzuB/UgLvTxbn+8FSMwIvugaBhu2JO+mMNuldvb63IxmrjbaP4SM8xknum1yAAAAAElFTkSuQmCC",
+    "block/lepidolite_bricks": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAclJREFUOI1tks2O2jAUhb/ABZwfAoVqpKHLSl1UlbqfZZ+nj9GH66pPUKTZAIIKSNIQm8RDZhFiSDtn42v7+t5zfY73/elHHYki6Cmmfsy/SHRGcTEswgcXt1iaDRKJIu+X5JSssi0AurYuyfcEgDw1/xUHkKCnOJape9g+WMicoKcAKC6G40vKu/6EoKcoLoa13aNNgRQX0+moa4u2JUu74aN6JOgpV2hpNjdmMmwYtN1y21Dc2qNLWNu9G+NQFWhTAPBh/J5D1cRyfGno4zXLbBAwqEeuU+Wd3bmWoRtxNghYmQJpK3VROIrU19FsyY1zg/ycIn/SDdFo0jl8C22OpujkybfHp4629/i5/cWX+WcAHoZTAOeVRGf8LlfIzsvI7F9iQrb2iC/DG10g48RC5uzKBIBdmZBxIiYkJkSqUhMTEoni0+Qr69OONXtHOyZ0arSIR2MXi64tGkv1cobTNYGwmVeVRKJ4TlYA+CpoVk/fCixkDtA4y+4bma6SalOwlj2zaOqU8GXojOd7guT9Zt64P6Yqm8ptQvvTbefZIOjc69oinC/OLPeWPuSJi7Up8FXAW56R53zV0T4aTTr7Ns7PqfPC/f0rpL3zJHTXYx0AAAAASUVORK5CYII=",
+    "block/shimmerbloom_fan": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAXdJREFUOI3tkb9LAnEYxj8nRwV2gvQLabgiXAwkMiScJZFoE6IhaKmlJewI2twCqT8gbmxwaQiqIXCIhgghCIcobogGEc87guSGOLtvQ3hZQnNDz/TyvO/7PO8P+McfRzxdESs79+K3msDPhu54cyuBklJ7+F/dNk4cAXB49i5s1xW26/qcpptC003RLeJPUC0nJSWlsrfYx8aJI4y6zVvjy0DTTRGNDPE6EqRaTkrfBOLpitB0UyTkAY4vAhTm+ngdCdJ6afPWgFDTIZ8Nk8t4JOQBNN30J5ABFpYnAFia8egfg+OLAKGmwwFBWtcGAP1r4Z6Vq+WkJMfTFVEzLJSU6idzGY/d8yChpkMoOkzNsLAe2ihhGaNuk892xCpC6qhNzw4CUFidBEC/aRGNDGHU7c91rp9RUirbU59nKxw9USrGJIkf6Px9PDpMPhvm9C7A5dUjHa5mWACUijHJv0E3SsWYpOmmqBkWrXmF27bnN++vj/YYfgBuv578ckSMZgAAAABJRU5ErkJggg==",
+    "block/purple_mushroom": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAS9JREFUOI3tkbFLQlEYxX83MiIIHj2XbFAIajIiSBBaDYoGqb8gLKpJanNqCIKcmsSlvQaXqKmhJRIS+g+C9xB9Db4wRNNHcRvSV6+uj6C1M93v3HPPd7/zwT/+DPGdOBzJA5BOJCXAdemBuBlDDwR+aAEGVOTWc0ruro+6dTF8x37wWP7aIHPp0Lg1ATjPzRI3Y31HGFSRInXElBgjCzSmF8kQRsgn1oa2ASg4ebXByuSmnHmJkp5PQnf+x5NTKgULNDhbOJB7NzmwP7PzBDOnJWRIjzBRH3e5imYBuFzprch9/cp95/lBs9URVQyJ/lFXbQNsCOkRKppF1TZotjqepsrV9LAa3ZEAy0tlsZG9UGqUIfYQHA53T+W+GuUav6LWNn3vfQ1qbROn9epr8A6NM1mw7uOocgAAAABJRU5ErkJggg==",
+    "block/purple_mushroom_stem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAAXNSR0IArs4c6QAAAR5JREFUKJF9kbFOxTAMRS+NE7VJq0oIUYmFgYWFkV/iW/hJBhakSID04KUtTUoZ/OpGRWBlsOMb2zk+e7h/xGqv43OlSqc7/G1FiB5AiP4fNWvYKZzuQvTDPO5yuXGVEL3Tnbq9vAOgC0pL4tOnw7J8GVWH6ON3MKqWQh/xjbjGMI9TnwAYSxwCPndWHyRSts234ykUBwBA7F2d33Dfw+dR+nBq6pOx1DY1N6G2qYWM0x2arTu/rFQp/wY87Thy6DRC9FWD31ni73PJvBjjZpT5QgqRsloI5st6eX/i0OmOpj5NOMqs6/Q+Z53zpY2m3VaxY80CrksCcbeK3eXpTZ+KtqlleuadLyE3Y8lYomEeL8prp/OUl/GYh4AK0f8AIyvQ9KSGy8wAAAAASUVORK5CYII=",
+    "block/gleaming_vines": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAXdJREFUOI3Vkr9LQlEUxz83bIh4JYlFGDSIvNwiEIQIx5ZAorHAzd2m/gS3dqcagohsbnARkoYaHIIQFSys/JVUIgUapyGvvKcSrn2Xe++559zz/X7vUfSwuxoTgJPsoUp6M3JhnKPPANFAXG4frzCcLgDSuWMFoLAgu1cWAF/LQez5CICVB5P92rZKBUty9n0KQOLmwFYHQDtckVSwJKlgSbJ7ZWmHKwKQ9GZE5yS9GQmZEYkG4v2YQ28u74oAPLRqLNfnabg9AMy6PfB7xazbg/ntZ7O5QaJXZ6MSDcQl93FP6+0V/6KP6ckFG+VoIC7tTrXvC4PFetU0rfTb4YpNmsZEP6FTta0AO8V1pc29rn7RKHTJG12sjzh0V02z/NkknTtWaQuzRqHLe/2p70/RwmBYS28mtE49H/cveQAMpwtzxj/6K61eDMbWFrYkZEZEPzjkwV9I3Bwow+liaWqOk+yhCpmRoSZjQRcOshgLg9JGSf2n+AHombfci0NpEwAAAABJRU5ErkJggg==",
+    "block/gleaming_vines_plant": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAh1JREFUOI1dk7FrE1Ecxz/XJkMJ15TU5qQpXiCWa6FDKHbS4hKoQ6cYSiEBnTq4BZHmT8jUbg6ZFOxmLW46qhQLQQwimKOJcJAql8ZgOY4OF3kO6Xvc9cFx77j3+77v9/v7/jRCq5yvCoCD1r5WzldFIm7gBy4HrX0NYGetLgC2JrcpnGQ1gIlwcSJuKDBZVPRKCnhjuA7AxfmZOqcAil4JgETc4DB3LAD8wOV96hPXl+P12UsfiQhAci4DwJJj8UZ/HQGV74fdu9qSY2HqaQUWk5vCSVaTqFJKci4D/xiz6I7PfZn/SDtu4Osu9K950DZt2qattBZOspofuAC0Kj3RqvREw9yNyJkIf/iBy8ZwXUmQZm5NbjPojAA41Ufszz9W/1V7Gs2aVs5XxbOVpwAsejESb29qO2t1IRk5Xh9TT5Ocy6g2amEGrUpPyJtu3I6x6MWo/nqBH7j8+H0KgD4zywf7paqLSBh0Rlycn/Ht51e6nx3efe/SaNY0WQiwMJWKeBBhAHDfeiS8v38AuHPrXsSf3uVQAcigRRjspY+ENb2sqMrb/cCl6JWwppfpXQ4JJzYmTVxyLNqmjR+46DOzLEyl2FmrC9nGBys5croJwHP7VbSNjWZNa5u2ohbWWfRKNMxdTvURg874eWJV1GCpJHIVY0JJ5Cq+h4xnQ7YRMkoehMZUTt1h7liU81Uhh0qau2psilVjU8jzAP8BH3vpra80n+wAAAAASUVORK5CYII=",
+    "block/shimmerlight": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAkJJREFUOI1tkzFr21AUhb8Y1RYYGxtJGCGCCUGkdCgJWYoHo6EQQskW6BRo/0LapVumjv0DGbO2U4aSTZhSsnjpkNaopRhjVFd+WMgIZEU4HWQ9e6hAoHfhfO/ec4+23l7+fRBBBIBm1PnfdxKmxP6IqrkNgNooy5oigohnT3coHtvUuP32W0IABBFqYxfNqBMZVQ4VFc8XiEYZpRCe7C8lxO2lCHJwP0vQVvVCfLK/5HpVLRW3AFRa+XtxtoP4/gu3N+BQUbFNDdvUqAcxAPNZxsn+EtvU1h3MZxmVlsJikp+r5jZOdw+nnQJQaypco+H5AtBgCJ4vckA/S2Co4pDKbgqx/ngNBRh7UznOfRChjL0pFtA3wL0aYtk6kVHlzW5KranI0RaT/MbYHzEGLGAcpihqo5xTvSmWrfPuVZOPNyXY6GYxgQ+fZ9imBt0DIqMKKz9KAJatA3B+3GQxAaed4g7LzGeZFJ8fNzk9yo0DEEGEurnGAlJpASg45BD3aoDaKFNpNWVH9SBGrAJWSsJUmrK5TshntmydJEyZ/sikDwCPnpgAbL1+//NBM+rS3YuzdSrdYRnPF0RGlfnXIbVOG4BDRaWfJdzf+esRap02fz594eJqPU4Rbbc3IPZHWIGObWqcHi3hRuUWUJIwBSOnet0DuWunu0c/S/KMAC9ePpeR38xFqXDU8wUiiBBBRK3TxmmnMrqWreP2BlI0n2V4viAJU5TYHxH7kITba+ydz2Ww+p2DCIz6BmQPyLMT+yP+AW8lF0GY2G+kAAAAAElFTkSuQmCC",
+    "item/shimmer_dust": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAATJJREFUOI3dkbFqwlAYhT9DUEEiSHXoZEFKHQUXR6e6dhD6BMkL2Dfo0Km7bZYuHQSHQLvoZDcXoeDSIAWdBG0QDEFqWm+H4qUX0sylZ7pc7nf+858L/1uWEwjLCUTcGy0OruppWiWNOJNIA8sJRKuk0WzsAMguA06qt7FJFNgdb4QXhsIdb8TN46fwwlBc2AsRZZKImrxXvqzz9vKBPfRZFzJklwEPbQd3ZElO+wlX9TT5sg7AYJbk6m5FvqxzfHhAdhlg1gxSuYqyjtJBvbil2/u+ajZ2mDWDbk9jMvcAuH7dcXp+FF3i0+U99tCnXtzK6INZksncw6wZssx+Z6oY6PuDO7IStBFwhokh4XUhgz30Aeh3pryvnpUOlBIBuV8qV5Fx96Ac9NsvRBkpCf+kvgATcYxQ96KOOgAAAABJRU5ErkJggg==",
+    "item/shimmer": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAQ5JREFUOI1jYBhowIhP8kq0538GBgaGq6fuMITfvo1VLU4Drtz6/v/H6T1w/mc+SwZHXxEM9Sy4DHh98yvDq4YiBgYGBoZ3H4UYNOZuxedY7GD/5jf/GRgYGOpjD/3HpYaJdGOJBFdufUexFZcrsLrgyq3v/1+FPmf4nnf9//7Nb/5/z7v+3/6SDFZDcAbioy+fGBhdZRgeFjxh+M/DxyDH9BGrOpxhYMOHsOzRl08M62OxxzhWA17f/Mpw5BMjw8OCJwxXflxHMYwoLxxYdY3h64+ncP76WEaGl73XGbidpIkzgIGBgeEZ310GBgYGBsNUH4bzs7cwMPAxMKgyYBqAMyljC/HGxXZ48w5ZAAB9Tl/pQcg6GAAAAABJRU5ErkJggg==",
+    "item/shimmer_0": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAQ5JREFUOI1jYBhowIhP8kq0538GBgaGq6fuMITfvo1VLU4Drtz6/v/H6T1w/mc+SwZHXxEM9Sy4DHh98yvDq4YiBgYGBoZ3H4UYNOZuxedY7GD/5jf/GRgYGOpjD/3HpYaJdGOJBFdufUexFZcrsLrgyq3v/1+FPmf4nnf9//7Nb/5/z7v+3/6SDFZDcAbioy+fGBhdZRgeFjxh+M/DxyDH9BGrOpxhYMOHsOzRl08M62OxxzhWA17f/Mpw5BMjw8OCJwxXflxHMYwoLxxYdY3h64+ncP76WEaGl73XGbidpIkzgIGBgeEZ310GBgYGBsNUH4bzs7cwMPAxMKgyYBqAMyljC/HGxXZ48w5ZAAB9Tl/pQcg6GAAAAABJRU5ErkJggg==",
+    "item/shimmer_1": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAPZJREFUOI1jYBhowIhP8kq0538GBgaGq6fuMITfvo1VLU4Drtz6/v/H6T1w/mc+SwZHXxEM9Sy4DHh98yvDq4YiBgYGBoZ3H4UYNOZuxedY7GD/5jf/GRgYGOpjD/3HpYaJdGOJBFdufUexFZ8r8GqGeQOXIXi9sH/zm//YQh4Z4IyFO4bn/z9mYGBYoHzh/5Uf1xnEizUZvpz/hKEOqwte3/zKcOQTI8PDgicMV35cZ8gQ08DpAqwGHFh1jeHKj+tw/vpYRoaXvdexKcXthWd8dxmeMdxlMMz2YTg/ewsDAx8DgyqDNIY6nAGELcQbF9vhDVCyAAD971pfCCt6UAAAAABJRU5ErkJggg==",
+    "item/shimmer_2": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAOJJREFUOI1jYBhowIhP8kq0538GBgaGq6fuMITfvo1VLU4Drtz6/v/H6T1w/mc+SwZHXxEM9Sy4DHh98yvDq4YiBgYGBoZ3H4UYNOZuxedY7GD/5jf/GRgYGOpjD/3HpYaJdGOJBFdufUexFZ8r8GqGeQOXIXi9sH/zm//YQp5oA5BBd98FrF7AasDrm18ZGBgYsMY7OsCaDg6susZQIr38vw6HJsOVH9cZxIs1GV72XmfgdpImzgAGBgaGZ3x3GZ4x3GUwzPZhOD97CwMDHwODKgOmATidiC3EGxfbEfQSyQAAlpdM+uYkd04AAAAASUVORK5CYII=",
+    "neo:geckolib/shimmer_capsule": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAGc2lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNi4wLWMwMDIgNzkuMTY0NDg4LCAyMDIwLzA3LzEwLTIyOjA2OjUzICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjIuMCAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDI1LTExLTE0VDEzOjQ5OjM0KzAzOjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyNS0xMS0xNFQxNDoyNzo1OSswMzowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyNS0xMS0xNFQxNDoyNzo1OSswMzowMCIgZGM6Zm9ybWF0PSJpbWFnZS9wbmciIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiIHBob3Rvc2hvcDpJQ0NQcm9maWxlPSJzUkdCIElFQzYxOTY2LTIuMSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDphZGNiNzFhOS1jYzU4LWE3NDktOGY1OS05MDA2ZDYwNWY4OTQiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6YWYzYjcwYjMtZmU3MS0wYjRjLWI1OTYtMGEyMTU0ZjFkNTMyIiB4bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ9InhtcC5kaWQ6YWYzYjcwYjMtZmU3MS0wYjRjLWI1OTYtMGEyMTU0ZjFkNTMyIj4gPHBob3Rvc2hvcDpEb2N1bWVudEFuY2VzdG9ycz4gPHJkZjpCYWc+IDxyZGY6bGk+eG1wLmRpZDpjZDBkODFlZi03MjIyLWM2NDUtYTk1ZC00YWM3OTcwNDM4MWE8L3JkZjpsaT4gPC9yZGY6QmFnPiA8L3Bob3Rvc2hvcDpEb2N1bWVudEFuY2VzdG9ycz4gPHhtcE1NOkhpc3Rvcnk+IDxyZGY6U2VxPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY3JlYXRlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDphZjNiNzBiMy1mZTcxLTBiNGMtYjU5Ni0wYTIxNTRmMWQ1MzIiIHN0RXZ0OndoZW49IjIwMjUtMTEtMTRUMTM6NDk6MzQrMDM6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMi4wIChXaW5kb3dzKSIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6YWRjYjcxYTktY2M1OC1hNzQ5LThmNTktOTAwNmQ2MDVmODk0IiBzdEV2dDp3aGVuPSIyMDI1LTExLTE0VDE0OjI3OjU5KzAzOjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjIuMCAoV2luZG93cykiIHN0RXZ0OmNoYW5nZWQ9Ii8iLz4gPC9yZGY6U2VxPiA8L3htcE1NOkhpc3Rvcnk+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+QR8KEgAAAkhJREFUWIXtlTFoWlEUhr9nrIS6RNCpgUwKDSJCtAE3oUPJGGihXTIUMhY6Zgpd2rEQh9RCIFkyWBpowCE4uBRp8VlEHg66vgyFBwrlLY/W20HuxafvPTFNp/iD6PnP9dz/3HPuuRo+ON/dFpN2PBoBwLId4tEIlu241r+4+K55xRFCeNEKYT9HPBphfS1K8tkrALSuTuWqSjwaobh/gNbVEZs5+pUjzKEduEkQQkHOVLqA1tVdomTmYjOn1vwLfE/Ash16RmO8yZRPipL+6XLcigBZ81S6QM9o0L4eKL5yVSX7IKZ8cu2tCrBsB8t2MIc1V4byd/t6MOO7kQDZ7ZNZTAedvgFeON/dFj4xPG+HEiC7PZUuqMb69P4NXnz94zss2+Hp68Nx5K5Oz2hgDm0s26G4fzDDzz0By3ZYX4vSMxqkcDeWFw/Qrxyp+k9m68cHCgBUBuaw5nJO8zKgObQxv9ZmSuLHB8G3PstJCMtJeEcmoSYn2OTVkUGDeGlP9oUX//zzt8BJqHC52hS/HglxudoUb+9/cN0dp7sj/th74ia2ECLwo0pQzOSod3TORicwcm8+6DeJkefnl4SIJfMsYjPnLQjJzOudcWefZo/ZC71Ensag3ySWzI+P+PEOi9rzoE1uXszkKBll0qMtteDJj0MG/SaACryIfe9hNfgE6h0dI9TCCLUoGWUAjFBLfa9sJFyBF7XnIXw2OuE0c0zJKNP63QZgK5x19cLKRoIYefWnRe0gaPMei/+NwLdgKWApYCngTgj4C3d/55JZbc2JAAAAAElFTkSuQmCC",
+    "mob_effect/shimmer": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAAAXNSR0IArs4c6QAAAdpJREFUOI3Vkz9oE3EUxz+nv6HLhSM5qFahhV6gEMGCUBLpYhUddegY8B+idNNBcNBRqkO3tGDrZAcXoRWLCKcOirFmySIU08IFcrlamqJkUOSSn0O4X3J31Xbt297v997n933v9x7s0+ysI/93f2g/SXv5/wSZllDBdtaRpiVC9+c+D2l7gsr5mkw3BUGyaQkCvxcezdN2g1R0n7nXT2JKXcPj1ca8Vs7X5Pa6H1ImopB2IcHcyWkAZsanAHhf2iBXHePyyBQ3Uw9kuinAAhtHBjBV2va6T0X31esPN+9z+6qu/OLgF079zOAaHu1CIlZurEerk1u4hse9lT80P1UBeDk7Sq46FoppFxK798jOOvLu2g0ABlJDHPtxlCNaEoBv186jnx5Eu/6IUquokh+PzKs+CXq/eK0DufXrCmfGh1V/Np8+x33hgQEfTjzjzsfZEDCkqJyvyUvLF0geHlCKen8LUGelVpGdVp2li28YXTzeVRQ0G2CnVYcGkOqc1xsONDpKXcOj3nA6MRELjezXibdk3p3twgIwxPyFzArpZjc9NJB21pG5/j4qus/wdJLVya3Qq7n+PgCK339jWkKVFQMRGf9gPXrnK2hBdN9ioCjUtATRdTgY9hehANfgMYZiZwAAAABJRU5ErkJggg==",
+    "mob_effect/calm_shimmer": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAAAXNSR0IArs4c6QAAAZRJREFUOI3Vk79Lw1AQxz/WaAsxmRKXCh1KseCmS+kgbg4uDv4LddFBaBf/gi7Gyckurm4uIvgHiJNbQQyBOhSxiRRaI6gldZD3fEnqj9Wb3vHuPu/ue+/gj9Zo9cY/3Wf+kvSb/y1oYOsyuNHqjQe2Hrs/qM1P/QraPgvH9WIGkTywdYSvwn8ECYjjRZh+GEuoF79CVaiwqSTEKmvsn78BYPqhDOy6AUa1gOmH1CqGfEy0KZ8x/RDHi+TZ9EO6bkDXDbg87WBUCwyv7gGwylqq3Vhrph/SPOnLCto3z6ytLlLZXeL6qI1RLQDQPOljlbXJGqmTEJCdvRW21iOaG7MS1nUDAILbUbo1UV5yzO7DE6+Pyfl8mpBBmKZWUy9mcNDJK9MZ9keAhumHLC3PkS9ZDGw9Vk1KI8eLpIhGtcD1URvHizi86HN52pFwdZoTQcebuqxseHUf00VUo35W1aZVp9HqjVcWsjhehJ2bIfvyTi47AiBfsqhVDADad8+pNUntjPpjxXqowia1+RaUhE4S9n/YB5RY1NRRFQQEAAAAAElFTkSuQmCC",
+    "item/celestine_shard": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAATJJREFUOI3Vkr9qwnAUhT+joRIIZijZmqVIh2TyTynFyQfo2LmDkM2pdCzt7gsUAn2HvoAI4lBJJwNC6qJbMpgiDYKYX4cWiRrs7LcduPdwz+HC0ZNLC81yhGyYAKymHgDRqJXLXv2lkBayYfLwWgOg71UA6LURh0yktFhNPfpeQlNNeLwC342RDRPNcoRmOSLLIJ8WRf3mKVwU+Sydsi5JfBcKLE9KLOcSyVfIMnh7/jeCdn6G78aAQsOUAIVytcKgA2pgi0XwshVnL0LYHRNNZvhuTFNNaJgSvhtzfV+hWLtD1e2tKJnlaJYjlMYl9duLv2sg7I5ZTT3WwZD0FVKWQTRq5eL+O4POB+WqQjSZZY3td5BmHQwB6LU9ZMPc/MUuB58EQNVtkdfrG0OA3SKPnB8t1HBTlRK/nQAAAABJRU5ErkJggg==",
+    "item/celestine_wand": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAARVJREFUOI2lkr1Kw1AYhp9TFEy7SCSQKKRkEAo6GMSgW0Yz193F6/AKvAShi9dgRjs5WKwOFgoOhVBFEhSXZinlOMgJCZQm0W87P8/7vt93DvyzRJ3Lm/vXct3ey9bJ7YlYqwNvn3fZPWwCcH81BKBRBQ48Qy7iAcndmMtjeH1MmUejagKBZ8i2qQEwj0acng0L56UtTD5SfFdnZ+OGtxgW8YD36IjvlwtBlSF27Jb0D7YAcKzfJP2nL8KHZLVA4Bkyn8Ixm4VU42gmSltomxqOpTEJU4DMNV9LE6jB9Z8/sz3lWCoQeIb0XZ1eOF0JLhXIO5eBBQE1sLowQEO5+q5eG0b9RMfS6IXT2jCA6Nit7L3/IvADo2Br2JdhzwMAAAAASUVORK5CYII=",
+    "entity/celestine_spell/circle": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAwtJREFUWIW9Vz9IG1EY/50WLIFAMtwNAUdpCJm0llq6xKnccoOLmx2EOGXqgVMHJyGhQ7dCBqVLFwcpOJ508QSNg9ggZKuQIRkiFIJHkdfBfOe7l/fevbPQb7rjvfd9v/f9+b3vs5BRbDdk/P/d+V78Pess4/Zq08qiz2hzodqOjd4PzrD67TN6nbF07/D4+vH7aCVVv3aD7YbszYfFhLGFpRw+vgZ2ToEfja+4H5wBk9vfD84w7+9iYSmHYL2BWWcZALReUS4Uqm2We/sK3z+9wM4pEKw34rXfgy/Sc+Sp0sZaAvBJ68LIGwlFeafOKs0R84KIFaptxochTfJOneWdOrPdkHXGEfOCiIm5Y2ScFBkjl+jygohVmiNWaY7SQYjGdXsrzREDAC+IUgHyQJQgshjHJEH525mA0HqCFOadulG8yajMOOWODATZSCzknTrzgihOGFNDKiEdoi5KStsNYy88o8VeZ4x3rWv8+fUzYbzrFy0viNjh6pxxGalI6u58Dzuni7Br5QRhQRf7TCU0AW27oTIvKBdI50ya8sPVOWt4tGKJCm03ZKWty6ka7/pFa3i0YnX9op5la+UH4iK0WYhG3E+3Mj3Pe3wGE7o0FdsNWX//IMHvt1ebVn//YOqlhAlf6LJfdkhHPKWtS6kOERh5oFBts7g2xRCQITGhRCNp4GQeoJB5QcSUFaDygO2G0nwpVNvG1UKX7ow5AP8zCRMeoB9TCiZRlWGaEOvScx0ry+qFpwpPxwAwwy+WNtYg5gKBM3l2MUk23WP0QMePzWwM4Ka5LUdcK6PrFy0Zv8vi3uuM0fWL1knrQloV8/6u/K0QWzDxRqo460pPBEg2tP2AjJRkQooIoGxdVvvaZOcV/mtTwgt1WzLjUy+W7YbMrpUBACLnP0UK1TbjZwcjfZT5fGecpUR5pktr85RoeE+Q9PcPAM2kw99WnJBUZ7TuyDt1Jo5cvc4YN83teBSj8QvcRET7qO3STUVG8aUZkWZCVc8ncolqhMsMgBfezQDw/OX7xHqmGRDAX3Tr0yuKy+yIAAAAAElFTkSuQmCC",
+    "entity/celestine_spell/yellow_circle": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAxxJREFUWIWlVzFr20AUfpJrQ8nS0IpMJZOHeDCUJnuHBoI7eIuhpAjyIzo2yur8B4FJMDSbKBEB5x9UkCKoPXTSqCqhkzA4nF+H+F1P59PplL5J9t1777t3733vngU1JQ0cFH9fje/5d3enAbveg1XHntHmyGtyp/GMget/ApZkyr1/fn3n31v9rNK+dkMaOPjqfa/grLHtgP38MyznQ7g9G0M8YwCr08czBkcnB9DYdmB0fA7dnQYAgDYqpQt06rdffsByPoTR8TlfO/66VOqRTvdwvwD47iY0ikbBkD+wcTHtIctdjLwmitdQJf7ARn9gYxo4iMufyHIX5dwxck6GjJErbLHcxcW0h4tprxqE7Fy3dzHtIQAAy91KgCKQUhB1nMMqQcXTmYDQRoIM+gPb6L7Jqco55Y4KBPkoLPgDG1nu8oQxdVQmZEO2RUmZBg6Pgs2Vkgx+f3sHt2fjgvNWJ7RY7mKrExqXURlJXY3vYTkfwmZ7r7igu/taJbQCnQZOaV5QLvAIVBlvbIysrX5myQbTwEG6U9FGqxNaW/3MqorYZnvvkbgIbR2ikffTqUz1xYjbsKJLU0kDB+PLSYHfd70HK76crHVKMOELXfarlHTEI0eRbMjAKAKR10Rem7IyOZITSndVKnCqCNCVsdxFO54xYEnG2yo3lmTAchflhHr95oUSROQ18e4mXANFuo2NUSEpqa0/oz8ee/dyTVEWqogIJkh5EHlN7B7ul+qohCUZwPbwXzhMKZikrAyrhFiX2jU3VrcUnyoiHYNIxbB6ychsSOBM2i6skk3XjIiO6THLAVycXisNbrb3oNUJLRW/q8iHJRm0OqF1dxMqq+Lo5EDdK+QnmHyisnvWlZ4MkHxo3wMqUlIJGSKAqnVV7WuTXTT4v48SUei1pXK+Vrdp4CD1a5nznyKR10RxdjCyR5kvvozrlCjxA12nTr8UjRgJkvhyAqCZdMTTyhNSmY42HP7ARnnkYkkGF6fXfBSj8QuEiYj20Zyom4qM7pdmRJoJy958MpeUjXC1AYgihhkA4MPHl4X1WjMgAPwF/R8fSur8k+AAAAAASUVORK5CYII=",
+    "entity/celestine_shield_burst/runes": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAp0lEQVR4nO2VOw6AIBBEiXfwUl7CM3oOexsrS2NhZTOJ0axhrdTIsoGE7GtI+M0AAzhnGIYQDM1B5b61Vymlkg5cx/4S36flNpMUeNEncaqL3ZlfQm+weLQJCM9ZKx+OJ5m7+ggRp/7quUCOoBUBpHmAwlXiOUIydMPisYHKugNGGcw+hH/zQP2SfUb4qCPjan8B/Pv+1h5iWg14U2wwyzVGipUaRvGc2kbG0eiKJ3UAAAAASUVORK5CYII=",
+    "entity/celestine_orb/swirl": "data:image/png;base64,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",
+    "entity/celestine_orb/shockwave": "data:image/png;base64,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",
+    "entity/celestine_spell/runes": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAK9JREFUWIXtlb0NxSAMhK3swBKMQsNg7ERKqvSRMsIr6CJROZVTgQKGl0jIX8mP74CzABAEgYl2EQEArE/YU2fhbvytO1if8NjO28yrkGhOXLuIvTdTJVSCxLtNcN95VD6AiigTqgtpF1GZgMNz8UnQpoCdhxGtRDVaMnRD4r2B+vQGhDmgENbmwfrUtP6Rp1+vNKZMGGOCTlTq5ZwI5wdthkyRwdz839v4lZMKwvRcoSatGZdU8OQAAAAASUVORK5CYII=",
+    "entity/celestine_orb/field_swirl": "data:image/png;base64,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",
+    "block/scorching_vines": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAVRJREFUOI3dk7FLw0AYxX8JoSb7oYPSZHKodbODQ+MudBKsQsE9kNFZ/Rukcyjo4B/hUFfjZO3gZHUQwSlTLSWf0x3XtP4Dvum74733vbv7DixkkSdZ5Imu89g3a4A89iVVrpTDnlCFFlT3p/22ZJEnl1u+dFQgeezLtN82PFcXp+f7xsg2Hd09slv3eJo6RPwwGM+YvbxTJOHqFLqLNtKx89iXctiTIgklVe6yGCBVrqTKXTDRdZGEMv+8/9skVa4USWgIWghgm9iJjLijAiO2u3RUIDanowJJlbvwMktnt7tUibqzve/p4qIhXI0dovEHAGeNGgDl4ETcgxsnj33Zbm4AsPcwcRae8ehwk2a3xe3xOm+scf1dOs1uC4DZaALA8/uc19EXtZ06S4NUJKGJbg9JNa4eNptjMO23F242i7yVxKqpQTnsSR77Sya2wP4r/wi/BYHyYDfZ8EYAAAAASUVORK5CYII=",
+    "block/scorching_vines_plant": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAeRJREFUOI1lkz+LGlEUxX8zvOgIkmrIFnF1SGFhtAm7pW4fYhWiKYQlrTCfQbfYTyCmlYWkSJMmdQpNO2yzYmGlmyIIbiNCxkHmpljfyzh7q8t9555z/7wLQNBwxHdt8V1b+gVHOFjQcGTkKQkaj7GRp0THkzjSJE03Zx7DYV1GnpJwWDck/YJjSC0NjMcdiaZLPvQCADx2DNaxpYEAZ5PQ6hcceQgjBuvYAlBaXSf3KkK5esJ8uoJZJAB393tT6btXABkGk5CjCppuTnRyvl1n++0X8+mKm1nEm7zNcq8oqT21ojICZ5PQMgRBwxENrhUVd/d7vm+f8WP919IDewgjrlunPP+8NHnG0RO+3cYsyOKx47KSMWpXMwuPHYDp/4mNPCVNNye+a0tyZb5rS9BwJB53ZNMtie/aZrB2kuB2G+OxY0GWWlEx8pRczSxTSVz+RL5d57p1SpIEAN+1ZdMtGZWmmzO71v6mW5JkRSa56eZM8v7PzyOSJCbd3pPe0yppoFZOxpV2ehV5nPTsNwCXlQwA8c1HsS++WEHDkXL15PAj/6/RBnj/9iXV9jlfWy9YkGWwjq1q+xyAaLqEw2+cT1dkXheJx53jFjbdkildHw2Ja0y2msYYC4f1o8kmLzBpadJ/49MpZr/3pWAAAAAASUVORK5CYII=",
+    "block/scorching_shrub": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAThJREFUOI3tUjFqw0AQnFvOsoKdTqQ8VAvcGNf+QcgTRB7gN5iQJ+gBwh9I4x+4Nm4MIqVQrVIijhC7KZI95MSBFC6zzd3e3c7Mzh7wH9eP/TKU/TKU3/LvQZcOj1UPAMhjK8P8z7GKSHTV/VDJcG8vtQAAKDopMca2fjOriORY9Tg07BXOnP3ZQh5bUbnzKXnANAlwaBhpEmC/DOXQMBa7k/EKlHWxO5k8trIpOpQYI8Y7jhVh5qwHfCoMtjUbJTXKPHMWKjNNAgDAECir2Tzc3YrjFmkSeAUEAI9lb7RYmYbOZzWbVUTiuPX3OiEvRV1XxvmU8NKMsE4+PX1+HcFx68GyrzZIPchjK1nNZp0ISozPHAcAxy0qmmBY7AH00X10I5uiA9H5dDdFh4omYO6R1Wzy2Pp/8AFsD7GpVuCunwAAAABJRU5ErkJggg==",
+    "item/phoenixtone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAAHXGlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNi4wLWMwMDIgNzkuMTY0NDg4LCAyMDIwLzA3LzEwLTIyOjA2OjUzICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjIuMCAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDI1LTA3LTEwVDEyOjM3OjIyKzAzOjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyNS0xMC0zMVQxNzozNTozNSswMzowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyNS0xMC0zMVQxNzozNTozNSswMzowMCIgZGM6Zm9ybWF0PSJpbWFnZS9wbmciIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiIHBob3Rvc2hvcDpJQ0NQcm9maWxlPSJzUkdCIElFQzYxOTY2LTIuMSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDo4NjdhZjg4Ni01ZDMyLThlNGEtYTFmOC1hODVjOGRmNTZmMDkiIHhtcE1NOkRvY3VtZW50SUQ9ImFkb2JlOmRvY2lkOnBob3Rvc2hvcDo2NzQ0NjkyMC1iNWJlLTg0NDUtYmY1Ni0xZTNiOGNjMmFmNzAiIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDowMjUyMmQxZS0zZTM5LWZiNDYtYTUyOS04YTVjYWJmNmRiMmYiPiA8cGhvdG9zaG9wOkRvY3VtZW50QW5jZXN0b3JzPiA8cmRmOkJhZz4gPHJkZjpsaT5hZG9iZTpkb2NpZDpwaG90b3Nob3A6NDk1OGEwNzgtNjMyMy0yODQ3LWI5NGUtOTBjNTU0MWMxM2JlPC9yZGY6bGk+IDwvcmRmOkJhZz4gPC9waG90b3Nob3A6RG9jdW1lbnRBbmNlc3RvcnM+IDx4bXBNTTpIaXN0b3J5PiA8cmRmOlNlcT4gPHJkZjpsaSBzdEV2dDphY3Rpb249ImNyZWF0ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6MDI1MjJkMWUtM2UzOS1mYjQ2LWE1MjktOGE1Y2FiZjZkYjJmIiBzdEV2dDp3aGVuPSIyMDI1LTA3LTEwVDEyOjM3OjIyKzAzOjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjIuMCAoV2luZG93cykiLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249InNhdmVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjlhM2RmMTUxLTMyNWItNTg0MS1iY2E1LTJiNzUzOGY0YzdkMiIgc3RFdnQ6d2hlbj0iMjAyNS0wOC0wNVQxMjowNjo0NyswMzowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIyLjAgKFdpbmRvd3MpIiBzdEV2dDpjaGFuZ2VkPSIvIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDo4NjdhZjg4Ni01ZDMyLThlNGEtYTFmOC1hODVjOGRmNTZmMDkiIHN0RXZ0OndoZW49IjIwMjUtMTAtMzFUMTc6MzU6MzUrMDM6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMi4wIChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz6V13sFAAABCklEQVQ4jcWTsU7DMBCGP5uEAWWAARgieeyA8OLHyFQp7LwBb8DEexQxdkDqxAt0RVlaMXS0xBAWGCIhkchmSK2iJIKiInGLTyf///2/zye89+wScif0XxBE3cLV8V5IPYCt2x4qdsLWktlb/T1BAJtkLa5ymEQye5UeEN2LQxa8SSR5lqJVhEkkWkWMjzaqfiIgz1IOrieYmwu0ihidn6LVsNjB6mpZYla3VNM5C9sA5frcgsDWkoVtGE3n3D88U1QObENROV6avuBBC0FueIM8S7k829/ewlfZReXQy5K7p4/Bfj0CFTvRjqwFB0uP75KTqD9G0d2F8WEc0u7IBND7SD2C38b/L9Mnu/tgbWlyhY0AAAAASUVORK5CYII=",
+    "block/phoenixtone_block": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAGvmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNi4wLWMwMDIgNzkuMTY0NDg4LCAyMDIwLzA3LzEwLTIyOjA2OjUzICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjIuMCAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDI1LTA3LTEwVDEyOjM3OjIwKzAzOjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyNS0xMC0zMVQxNzozODozNyswMzowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyNS0xMC0zMVQxNzozODozNyswMzowMCIgZGM6Zm9ybWF0PSJpbWFnZS9wbmciIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiIHBob3Rvc2hvcDpJQ0NQcm9maWxlPSJzUkdCIElFQzYxOTY2LTIuMSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDplZTMyMjQ5Mi00MDU3LTdjNGQtYTA4Yi1mZDgwYTRiMzA4MzUiIHhtcE1NOkRvY3VtZW50SUQ9ImFkb2JlOmRvY2lkOnBob3Rvc2hvcDo3ZTc1OTU3NS1hMWU3LWY2NDctOTE3OC0wMDUwYmZlNDhkYTEiIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDoyNDdkNjNjYy1mMzFiLWIzNGQtYmEyYi1lODJhMmZjYzFlMTUiPiA8eG1wTU06SGlzdG9yeT4gPHJkZjpTZXE+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJjcmVhdGVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjI0N2Q2M2NjLWYzMWItYjM0ZC1iYTJiLWU4MmEyZmNjMWUxNSIgc3RFdnQ6d2hlbj0iMjAyNS0wNy0xMFQxMjozNzoyMCswMzowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIyLjAgKFdpbmRvd3MpIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDpmYWU3NjM2My02YTdkLTM1NDktOGY0ZC1mODk0NWFiMWYzMDkiIHN0RXZ0OndoZW49IjIwMjUtMTAtMDlUMjA6MTk6MjIrMDM6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMi4wIChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6ZWUzMjI0OTItNDA1Ny03YzRkLWEwOGItZmQ4MGE0YjMwODM1IiBzdEV2dDp3aGVuPSIyMDI1LTEwLTMxVDE3OjM4OjM3KzAzOjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjIuMCAoV2luZG93cykiIHN0RXZ0OmNoYW5nZWQ9Ii8iLz4gPC9yZGY6U2VxPiA8L3htcE1NOkhpc3Rvcnk+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+twoqSAAAAWNJREFUKJFtkrFLw0AUxr9c36IEXKQpFI5Oh0MOJKsUoYvQxSGFuhTR3T+hU/+Phi5iwcHFwbUOLhqQdMoYcGiXLgGXI3V49XpE3/Qu/Hjf9708L+kQfistKwCRL9wnF3982sBLOjR6e2m0egC2ixGASt0wJPIEQDp+BHA6fwYQn1wQgEar93F+AECFweF4armsMFZTTW4Px1MAez8uXc5fXSdxv20FRVpW28VIhYE/7Fo6X66ywgDQkpjOlysesVPwh11uanQ0GVh7s/h+bYSIfGFTshMVBlpSjbYb22ewvlldhYGrxnnevyHSshJ58pd2fTOtJTUJAk79S2tJdlEAhP01TESTgT/surMBXM+uAGSFWRsQd8COtil5dlYYputrrdG7nRQm7rdtdC2puTEEIC2r2NmJPQctiQezoAoDfH55d8ci8kVaVnwFLm1RLYlP4az/4F0eEYC1QZPADZf7dPsfFX/d66z47ioAAAAASUVORK5CYII=",
+    "mob_effect/phoenix": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAa9JREFUOI2Nk7+L03AYxj9NQyy5GgXBLUS4oYhL6eCBEeyWxSUQ0EkhQg//CsHFvyEKHQ4XIdq5nbJkFA70BJGiR+hgOZcgZwm5vA4locmd9p7t5fs+z/u8P75wCQSWLv96U7Ylb4vPYTnqSZkUWLpsxluxHPVkNfNlOepJM94U3UoOLF0CS5e9HU32djRZzXwJLF3uDu7RdKSUZMOzUe48AcB1TMYnOYMODDrwwH2L65g8+3UohmfjOmbdSdlrtoiqyg+vXZH4/nVZjnry/MbaSWDpki2ic21RWg4sXW5f1SvyauZLtoguFCkFFID949NWcyafk4w0jCmODvj25WftrTg6YDJN2D8+bSmlDdcxARhqOfOizfgkZzJN+PjyA68+/SHKVAadtUAaxpVYVXk18yUNYybThMPfOVGmsqucATAv2gy1nH5XxXXMqjqAWgqkYYzh2bjEuID/7gfzog1QCZXkTVSnfPP11xaA4dm8eP+d8aNb7CpnDLUcUxX6XZVyhRcKlLNIw5h+V2UyTTDV9Zb6XZWnbx4D1OzXZkDjTF3HxPDs2sCa5P/ish/pL6Jd/JpaARrhAAAAAElFTkSuQmCC",
+    "entity/phoenix_spell/circle": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC+0lEQVR4nLVXMWsVQRCeWw6xCKkCFqKmShG0ediqva2gFsIjrfB+gVj6A0SwPQIWUUybzsLYSholRaokEkLAKqSQcNzJt77vnDfO3tsT3sB7t3e7M9/szOzMbCEDaLIS2px1b342Ra7Mcgjwq8c35OD7Wff923Edn3dulrJ2+1ocx/n9y3a0FGTjsJ6rSJGaqFbLCLp30UTgTviUNvcvu51CwfH6lfidioC2d066cUqZIgX+6OH1OF56ck8u3n+J4ABNmVm7hwqDt1N4vJVlEfl6/2rbfH7W1qef4vP8+a0WwnP9T2XwA6+WBdm9jNVq2TGQaQiwp4jdEF3rgp9PNebOk4tFBPN4Yu28TfXJDRwg2OjvvZcfZwLII8QEBGI9lUkRZEGmjYsZos/o8150ZQEPnDv25LtumEx95YH3AaWI4CkltBuCXmDNjoXLb48KCMJTC4KAVIzALSliLoHLZ7SCBTzTe8eHgeXx8HvKYtbaJbViWrUUHrwrtDXsTpABR8d1yyTTrdk9SlpB85eSSRocYJVIly1FzkQO62gZmja3IAUOwDikipFwrJD/AY6ixDScyhfA0Ck94A/mt+DeUbK1gmcaT7yzEKESUgbm4HO6kkrQ5aFvZ2DSAQVgBA52qonFylZMuA1zd3d/xZMkfVE5caLZMunox5jK6fe5BcdgFqzlMMm8OKCSbDYIBt6sUmt6B8RCdAF8Z83qEZTDj2D66A6tmoyXYD8MISiiI/q/abISZpoPPUc/95Vd3bBQjrfeK3iBk4hWr1TCMoxmSzwddA3lYD3Kb5/SPKr/WMF2QdxRKro9EK+CsoDZclxajZq1DXm9LTIab/0xkUogFoRn3tYJjJmEqp2TKIeJy1oy6BdMhoMqjv/meZ8AAvekFMQ853TWzG5KG8cdC21KSWTQTeQi2/LCEwAtx5tPxbrnxYcfWRcTZDrmFfod3ZaXLYvULrSpdAAx8FJXMxDAeZNicA+6momjjHdH1JdTDU5L5fQXgxqQRVzPfwO9DvDjwptF7wAAAABJRU5ErkJggg==",
+    "entity/phoenix_spell/cross": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABE0lEQVR4nGNkwAJyRZj+g2gjHiYU8cQHfxgZSASoJtAAsGAThLk82EsaTN+68hJM5375B/bZ5Df/GAeNDxixCc5XYAG7VFcOqwcZLj/6Q3ScDEwcJEJdNp+B4T9yXCAAJE4YHvxB8fG5L/9QVIHiamB8gAvwhNuCaTWGw2B6/qOnKHEVrCMOpqtXPYbrGRgfzIeGKSzsYS6HARg/GOoTdAAvAd78o5MP5qOlAlzpHwa+rDyMksPVoGEP49M/J89HC3OYS2A5FuYjdJeiy8OAyaEfjPT1QS60/EdPBbAcfcaO4/+gLYsYiVE0H610hfkAlurw1Q+DoyxKhIY1rEZDr6vxgcHhAwYogIV1LrSeIAbQ3AcAGwNtYfH5dYkAAAAASUVORK5CYII=",
+    "item/yasharium": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAATZJREFUOI3dks9qwkAQxn8bvAghSdGCFAIBwXNA7Ln0Kbz0PUpfp1DyBh682IsHewmlp5bFlRwaNEUNIR6KSQ+a1L8P0M5ldmZ3vm/mm4U/b2I3aD5UAZiHt7lmG2RBTBYm5X3NHYlUCT6f0jKnHSIWxc0bB8020Bo6lc4VWkPny7/OD99XThUbtonbsphJkxgw7I0HWIWdHJ7FSYCC2W1ZdOsO3TsHL1J06w73Qx85UEca7I2QBTFyoOj3xgB4kcJ/X+BFipmckwUx67fp+REo2g2WeNEvkA/EwfKI/QggCxMumxdlXJzdlgU4yIHa28rJDj4eX9Fsg35vXLLOpMliGJCFCXmUngeouSNRrCreapKFCYutX8spensilqMzAKkSVK0XsQo7+S7bt9wIp7cnex/vn9gPc9yPb1UK6AMAAAAASUVORK5CYII=",
+    "block/yasharium_block": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAAXNSR0IArs4c6QAAAXJJREFUKJFtkjFLA0EQhV82p2mO3buQkySwknAoFiJptEghNimClUggjY2Fv8FesPGPWIjYWWhhlTqFIApRYZuQGPWWKxS8i8XoZk2canb2u3nz9iaT39/Gb6T9GAAruvaRgorJ7cAB0DrabBcqAA47XQC1ZY+g7sM7gN7NM4DdgxqA050zB0C7UGkdXwDgUjSaVcOlShvNq8unRrMKwDGiNj3svdmTeHVpBLO5Urm7OJck4yD0+6MPorWKUqUBMMnF6gIAraJ8xXu5fmTUKQh9SqbocKsShD5V7k86aRQzVnSNS5qES8EkJ3rKzB8PZm6tIvrMViM/SW+QzZXKXyvBLG3ysf4EkHHnmeRjFTNYMUuTE/NQAJj5NUQYl3ajpb01AKnSaRQzygw9cak0XVHRtJiY/vdNvLo01pnkTLgOLZl9YdaBSU6NSY1LMSIFVnRfz+9oC2zaoExyLkUQ+sMozoiNdQBpFDPhUvLzGtbRzr8BInzwnAlSwKMAAAAASUVORK5CYII=",
+    "neo:geckolib/yashar_visor": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABUklEQVR4AeyVsUrEQBCGN9sLWgip78QqhY1YC/EdtLKx8BVEW/EVLASxs7Q3YC02FqnEO7ALWCgItvG+gZGQY3O5Dck1e9zH7M7OzO78ub1YM/vsPZ2VTaRpWjYxK+H9tWz8OfmSAtid7XUDOJhjf853zfRwS2A8vjswwBj/6Oa0JM4H+7x/FW2ONyQX+/r2bQAHc+zH0a0Z3b8La5cvZnL8KDD+vXgw05PriDgfbBzHJRsABavgAwrneY6ZI0kSQ425hZYOWxSFnJ5C9Rz1YaG+rnOtofNlrCiwKIHuwRXXWYGm7lhT9ABZlkVVOinA9dLCba1Pjqu2pRPXosvvk+OqZX268clxHoBuQAMYt0Hju1r5K6YIv3JgPCTyCKrXCHlhqEP8KzDUhvV95BZwjxV9/vXAvuarV6CvztrWDQoEBYICQYGgQFAgKNC7Aotey38AAAD//8wTjDMAAAAGSURBVAMA9/fEQbMVQ2kAAAAASUVORK5CYII=",
+    "neo:geckolib/yashar_visor_glowmask": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAZElEQVR4nGNkYGBgMN9f+Z8BDzjp2M7IQCPACLL89d33DKLKggwg2tVTESxx4dYHBpg4CIDYIADiG6gJoKgBgXspM8hyJONAh8AoGAWjYBSMglEwCkbBKBgFo2AUjIJRwDDQAADkwiEExj4TSgAAAABJRU5ErkJggg==",
+    "entity/yasharium_spell/circle": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAA9hJREFUWIWVVz1o21oU/q5sCgITgw3GMQ+CRj9SMBF06VBKqIqwFxsyZQl0zlBIhkKhiyFDDBkyG7JkMtSLhSEQQqbCAwWDDW80XWxjkGlDQIvT28E+ytW1ZMnf4h+de/50zvnOZdgQmmVy8bfTmnrfk7tZzE5u2Cb6YglnGoZndD5wcHG2g87IDZTtTV6+D8vdSP1rBTTL5F/3VJ+xSkFFWX0Ny+3j9PoJ84EDLKOfDxzsH+dQKaj4/OUnkrtZAFibldAHmYbBzw9TnrHPX356zx6v7MBzlKl37xM+h+sPbmg2QhWJ0ZxeP0VGImLrSOcAkD3I4cfbN7DcfqgTK3+Ixm8vp2sjjgJlkV5hbxJRF5mGwbeOdF61TU5RhKFqL7qhOa6tlSO9zXGNV22Ty13ERCEx8qio5QJt6+srPtMwONWGmAmFBNLFBC7OdnB7OfWqdx1KeeDT9ncWZLxqm1zOzOzkht3fPaNSUH2zA1gWTXNc45Nf31YOUqrpMw5Ih6xLs0w++fWNa9bLq0jSw87IRX3yH37//+wz3ta7rDmucYo2DsKGlNOawtrro5R/GViKLCC2GhmvPwQrDELVNnlvsviUnX68shm1NCGpWSZfeScCSAllI8oBkhlGyJXywO+GwZlmmbyUB+7vniMHzTrZTMPg6eKiyqM4YOtI59RtCpbjMg7IeLqY8BEUtbBYP4SoeaF83VuQy/lhauWgfKitd1m6mIDTmmI+cJBpGFyzTD4fOEjuZpEuJnzRV22TVwoqNGu1HrAkMOX0+sljNhGVgopP29+ZZplcbMFhuctoTswHDpzWFH/GrvdMdrgzWnCAGAydPz9MQZkPHHRGrkerhM7IRXNc48Nyl8nFNzu5YcndrGf41Yd/QuuHzsoZIFr35oA8/dp6l7WDNApOpD7+y/+MXcyuNtuCKEAU+lDEdIqFFRfKdrwCJmwd6fz8MIXbyynqDy6U2ckN602A/ePcprahbKuxeENE9iCHsvoa2YMchuUu803Cd+8TkGmYijCojR6vbCa/e6LdIPlMw+BOawrL7XuE5DlAy4eMUv6lmmUEEVRn5KKtd1n9wQ3s/f3jnI8rFEjtc3G246uFSkH15rsM4gr5v6pt8mF51WnqtN4kYMvSLDOUkoNA2w2lPOi5qCfTMLxNK7TYRYVxOiLurkCrXpDxlf4lwgHiEVQUiCcQcnMKVC46QcW5ybUr6E4Rdj5UoegE4f5uwXZhjojRyjeksDORvC1fuToj11tciQUJtPWSHHXOuv0gVkppBaeUhu188iyJc6HZuMDENGM5WkXEuRGL+Atgp4tlyrPt7gAAAABJRU5ErkJggg==",
+    "block/polished_yasharite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAbNJREFUOI11k82Ko0AUhb+OloixIEESaILZZNGQ7Qz9EMPAvHjWgTRkMxIaFIl0GSmqKHoW0Yp2MxeEKj3355xzfVr/+f0plhIhI6J1xtcwZY1Vhvnu2Z+HsFdFKJYSXVTYTtNxhvXCA1yrifMVQkbczu/oovJ3qwyu1YRCRtg0RvQfAKwy6KLyXUACEHQaeyqwoyZhtM7oDmcseKA9FZDEk1EBXBITdBrKBpfEuOaD0KPKBt3qO6DvBuCAII1xrUbuN0TrjObwRgC45oPZUJkeONGgfz9oYZXBlDViKR8UTFkT9BroovJFXDudZKBhT83DoltLaJVBLCXz3bNXd+zCmOI4XBLDFWZCRthTMfFYyIhkmxF02tMYkoZniNmwPN3hjC4qv1Dd39rrMU6S+w1yvyHOV/cCpqwRL7kHWGVoDm+TsYM0vmsDqOMFq4zXJPzquy6qh4XJI1EspddkjAkH3uOkia1Ass2wynzHmPS+BwDJzx2LX6/E+Yqguy+UazXJNvM/mXjJfbOg072NV+XFup3f8feevzpe4Hjx00yoGcPT4sfr53gxAJinj/P/Yp4C8A/c+vvn9xxYPAAAAABJRU5ErkJggg==",
+    "block/yasharite_bricks": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAeVJREFUOI1lkr9r21AQxz9Cz0JYErYwMhjXgWIowUO7pNCxQ8dCx9Ktf0D/rc7tVDoG2ql4ymCagDvEVQMKiuTIEuKJhzroh6Xkpnt37773vbuvNv/4obSWM0p3xGDs8NCKOEGL9oinT1q/sfjbL4S1nCGDEIKQ/XUIgDrkAOi2ycCtQbc3FWCUALRxUbojsvVVi9oUO6s5xnRC6Y7Qoj3x+orx2TNK9xQt2hOeX6CkRGjRnoHrtMh6VgEkGx8HMAAZhAxPJgRff2IYRtVpaFYMAKzljHRbzxzEqDqZbHzY+Oi2CUF8LJ6O0YMYBWjTd2/Lh4tr5+7M3Iyn22b7ln8DBEH8ePMdFo3pWY4OqG4wPSBkdAeW3QsCEPVBVfNHyt4/4X1637tt14LP37Fevah2dnZajVdrpYgT7r78QBSXf0g2PubCo7jcoYZmewmAfHfL5PVz0vXvXsxceJgLD5Fdh5gLD2s5Q7x52SJXdG3MhUd4ftFj5qzmrS+oN51uwQI0wFx4Fc0sx1rO2q4Ns6xWLIAYnkxINj4D1yHd3vTOJqV81F0NTehIXRSJxFnNe6iNnEkPKOgLqJNXhxyR724panG0hYCK73tMDMOg0YzeYSRUfI/y/x0jln3UAsd7y5SjXjr5/6ud7qWi+TLfAAAAAElFTkSuQmCC",
+    "item/gravitium": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAOpJREFUOI3dkbFqwlAUhj+ri4KDSkrhKgpZfAUn8RF8gD5L7UO0OHXpJohT1zo4uGWNS8BiLsgNWNqIt0HwdlALYkwz+4+Hc77/5/xw3WpW2qZZaZukndylQwBh2QCEkTIAcu1mUgEAup17AD6Wc6DFzJ/G7mXj3IVl0x88UMyXUItPxG2N6Ae+NkFPb78fExOEkUIG4IznvA3fGY1fEZaNDLz0PwB4fnrBcSd/wDBS6QHCsqnfNQBw3MkhAWgd/g+QazeDz0l1MvBQ2mO18c9aOBsAlAtVA5C/KQKgd3vnOECiyoWqOcKuWL9SW1lYD8pBOAAAAABJRU5ErkJggg==",
+    "entity/projectiles/ghost_arrow": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAGvmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNi4wLWMwMDIgNzkuMTY0NDg4LCAyMDIwLzA3LzEwLTIyOjA2OjUzICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjIuMCAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDI1LTEwLTEyVDE3OjQ5OjA5KzAzOjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyNS0xMC0zMVQxNzo1ODoxNyswMzowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyNS0xMC0zMVQxNzo1ODoxNyswMzowMCIgZGM6Zm9ybWF0PSJpbWFnZS9wbmciIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiIHBob3Rvc2hvcDpJQ0NQcm9maWxlPSJzUkdCIElFQzYxOTY2LTIuMSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDpkNzcwYzc2OS02YzU0LWU2NDktOTE4Mi03NzhlOTQ5OGUxYmQiIHhtcE1NOkRvY3VtZW50SUQ9ImFkb2JlOmRvY2lkOnBob3Rvc2hvcDoyZDkyMjVhZS03MGRiLTkwNDEtYjgxZS05ODdhNWZlZmVlMWUiIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo4NjY3ZDFjNy02ZTNjLTM4NDAtYjc0ZS0wOGQ2NjMwOWEyNzYiPiA8eG1wTU06SGlzdG9yeT4gPHJkZjpTZXE+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJjcmVhdGVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjg2NjdkMWM3LTZlM2MtMzg0MC1iNzRlLTA4ZDY2MzA5YTI3NiIgc3RFdnQ6d2hlbj0iMjAyNS0xMC0xMlQxNzo0OTowOSswMzowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIyLjAgKFdpbmRvd3MpIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDo3MzI2NjNkMS1iMmFhLTViNDItYjZhNy1jZTczZTYzNWIyOTIiIHN0RXZ0OndoZW49IjIwMjUtMTAtMjhUMjI6NDk6MzcrMDM6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMi4wIChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6ZDc3MGM3NjktNmM1NC1lNjQ5LTkxODItNzc4ZTk0OThlMWJkIiBzdEV2dDp3aGVuPSIyMDI1LTEwLTMxVDE3OjU4OjE3KzAzOjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjIuMCAoV2luZG93cykiIHN0RXZ0OmNoYW5nZWQ9Ii8iLz4gPC9yZGY6U2VxPiA8L3htcE1NOkhpc3Rvcnk+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+EWTn0QAAAOxJREFUWIXtkjEOAUEUhr+3cQQJ0XAGN7DtlusESlxAoXIFVLI32HLbLRVqB6AREnd4CkZYhE0MzfubmfnnvZlv3jwZdRcaxSFZmgs/VBSHmqU5ASBZmhPFoZZJvo0vrj+9HJDKar1UgO1+Q3/Q0yzN3fwuyfmH4w6A8bQHnC9td1pMhgmr9VJr1QbNeosoDu/y57Pk6s9niTtHZdRdAJT6BvdaF19cl6mA/LsHXAUAFChCPPO+quCG6GHzmecD4NrBl1FfeN4AxP3/ZZQXnhf9vQdE1Vt1P1LwPsQADMAADMAADMAADMAADMCvTupAe30uJ4i8AAAAAElFTkSuQmCC",
+    "entity/gravitium_spell/burst": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC2klEQVR4nL1XPWgUQRSeWa4yCELQRgiizRWpDKQIgZAEbLRQtLFIkZAyaCmCcBwIwdKQMsTCwiaihTZCDEJIEYiVxTUJQQhI5CAgudIN3yTf8nbyZnaW/Hxw7N7u2/fmffP+xpqamGzO5PL/3t/t4r6v76rZ+v3F1tHXSBEaGniQS4NLi+/M14/fT56MlGSvXblRyK52lisXY6u8bbdeCWPG3H88Ye6O3zI/13bN8xfPzOHhv8J73D8an3Iys3PT7hkQY8XGvH77ZqEwBoVEp/vDxpi6N/ywtOBW+3USGyVFzf6x/OWTpXz9w06O/3IbqoBv8QODvT//nQ4/dgjrP4AhUvlp7X3U4yqQRW7h5q+NOBNDwnNcY8ohgyu8S1kI5PCNz0QW8rzKa3gDpfCOiwkBQYiABYYHR06lsgMeQiE8T9lvGtWMM3ZCTJxit9k/5l4wYFINhUAdvi4GJa5kocGXoLLV3jAHvf2S8fmVWQtFo09vJweirBsSKGJIaWwDtrBALPBiKaSBgRZiDNsgg7GBG1nPfdBzslG1AMqsdpajcmDhoLefu32B8jqF5qyQjGcslxeFynqxHon+lCJTZVyLITLgWGdu+ltA47GASl2E1CcD0T0LZcB5MBACnQbzRR1wvbtbjub5FXNhOK4VEybj0IA+cBmZAKbRIdFvMCdkaBSoSmhCl4Gb1++4IQdXtOaiG3KS8WOBQZgaD2y7oWbEcszil/Elhw+tYiEetPquZQfkIA96tUWAabVXNL0RzPco1A80I6EOShvReaCnFCUNVMQFau+13I/OG5NC4VmHEm3U04xbbRHYd+Db5ufaJx3NuDw7+Poy/wOkBocFZkXqmCaNcjuR8yHjgHo0OxmdHRNefXCLCLFCb/FjpeMJKfSNjXkCz/0jFxQjZfmclVSeiChHJmNngUZsAW407x7HBc+E8CoE1pI6B5raASaDCkBJlah1BjTGHAH8KnVoHTpAUAAAAABJRU5ErkJggg=="
+  },
+  "branch": "dev/accessories-and-spells",
+  "sha": "92bdc4b",
+  "counts": {
+    "block": 40,
+    "item": 50,
+    "effect": 3,
+    "entity": 13,
+    "biome": 5
+  },
+  "recipeCount": 39,
+  "rest": {
+    "Yapılandırılmış oluşum": [
+      "calcite_blob",
+      "celestine_cluster",
+      "extra_large_gravitium",
+      "extra_large_gravitium_hanging",
+      "gleaming_vines",
+      "large_celestine",
+      "large_gravitium",
+      "large_gravitium_hanging",
+      "phoenixtone_ore",
+      "purple_mushroom",
+      "purple_mushroom_tree",
+      "purple_mushroom_tree_planted",
+      "sand_blob",
+      "scorching_deepslate_blob",
+      "scorching_poppy",
+      "scorching_shrub",
+      "scorching_stone_blob",
+      "scorching_vines",
+      "shimmerbloom",
+      "shimmerbloom_fan_east",
+      "shimmerbloom_fan_north",
+      "shimmerbloom_fan_south",
+      "shimmerbloom_fan_up",
+      "shimmerbloom_fan_west",
+      "yasharium_ore"
+    ],
+    "Yerleştirilen oluşum": [
+      "calcite_blob",
+      "celestine_cluster",
+      "extra_large_gravitium",
+      "extra_large_gravitium_hanging",
+      "gleaming_vines",
+      "large_celestine",
+      "large_gravitium",
+      "large_gravitium_hanging",
+      "phoenixtone_ore",
+      "purple_mushroom",
+      "purple_mushroom_tree",
+      "sand_blob",
+      "scorching_deepslate_blob",
+      "scorching_poppy",
+      "scorching_shrub",
+      "scorching_stone_blob",
+      "scorching_vines",
+      "shimmerbloom",
+      "shimmerbloom_fan_east",
+      "shimmerbloom_fan_north",
+      "shimmerbloom_fan_south",
+      "shimmerbloom_fan_stem_east",
+      "shimmerbloom_fan_stem_north",
+      "shimmerbloom_fan_stem_south",
+      "shimmerbloom_fan_stem_west",
+      "shimmerbloom_fan_up",
+      "shimmerbloom_fan_west",
+      "shimmerbloom_near_mushroom",
+      "yasharium_ore"
+    ],
+    "Ses olayları": [
+      "block.gravitium_cluster.burst",
+      "block.shimmerbloom.sneeze",
+      "effect.phoenix.ambient",
+      "effect.phoenix.revive",
+      "entity.celestine_orb.explode",
+      "entity.celestine_orb.fly",
+      "item.celestine_hammer.charge",
+      "item.celestine_hammer.fire",
+      "item.celestine_shield.burst",
+      "item.celestine_wand.channel",
+      "item.phoenix_wand.channel",
+      "item.shimmer.gulp",
+      "spell.celestine.awaken",
+      "spell.celestine.music",
+      "spell.celestine.release",
+      "spell.celestine.serenity",
+      "spell.celestine.surge",
+      "spell.phoenix.blaze",
+      "spell.phoenix.embers",
+      "spell.phoenix.ignite",
+      "spell.phoenix.music",
+      "spell.phoenix.rebirth",
+      "spell.yasharium.burst"
+    ],
+    "Blok etiketleri": [
+      "yashar_visor_highlighted",
+      "yasharium_scan_ores"
+    ],
+    "Yüzey kuralları": [
+      "overworld",
+      "scorching_caves",
+      "shimmer_caves",
+      "yashar_caves"
+    ],
+    "Oluşum türleri": [
+      "large_celestine",
+      "gleaming_vines",
+      "scorching_vines",
+      "large_gravitium",
+      "purple_mushroom_tree",
+      "yasharium_ore"
+    ]
+  }
+};
+const $ = id=>document.getElementById(id);
+function node(tag,text='',className=''){
+  const el=document.createElement(tag); el.textContent=text; if(className) el.className=className; return el;
+}
+function image(key, cls=''){
+  const el=node('img','',cls); el.src=data.textures[key]; el.alt=''; return el;
+}
+function menu(title, cls=''){
+  const el=node('details','',cls); el.append(node('summary',title)); return el;
+}
+function chips(items){
+  const el=node('div','','chips');
+  for(const item of items) el.append(node('code',item));
+  return el;
+}
+const all=data.groups.flatMap(g=>g.rows);
+const names=new Map(all.filter(r=>r.inventory).map(r=>['chromacore:'+r.id,r.name]));
+names.set('minecraft:glass_bottle','Cam şişe');
+const label=id=>names.get(id)||id;
+function describeRecipe(recipe){
+  const ingredients=recipe.pattern
+    ? [...recipe.pattern.join('').replaceAll(' ','')].map(c=>recipe.key[c])
+    : recipe.ingredients||[recipe.ingredient];
+  const amount=new Map();
+  for(const item of ingredients){
+    const ids=Array.isArray(item)?item:[item];
+    const key=ids.map(value=>label(typeof value==='object'?value.item||value.tag||value.id:value)).join(' / ');
+    amount.set(key,(amount.get(key)||0)+1);
+  }
+  const recipeType=recipe.type.endsWith('stonecutting')?'Taş kesme':'Üretim';
+  return recipeType+' · '+[...amount].map(([key,n])=>n+' × '+key).join(' + ')+' → '+(recipe.result.count||1)+' adet';
+}
+function card(row){
+  const el=node('article','','card');
+  el.id=row.type+'-'+row.id;
+  const head=node('div','','card-head');
+  const labels=node('div');
+  labels.append(node('h3',row.name),node('code',row.type==='asset'?row.image+'.png':'chromacore:'+row.id));
+  head.append(image(row.image,'icon'),labels);
+  el.append(head,node('p',row.use,'use'));
+  if(row.source) el.append(node('p',row.source));
+  el.append(node('span',row.role+(row.type==='block'&&!row.inventory?' · blok biçimi':''),'badge'));
+  if(row.variants?.length){
+    const detail=menu('Doku varyantları');
+    const variants=node('div','','variants');
+    for(const [key,name] of row.variants){
+      const figure=node('figure');figure.append(image(key,'icon'),node('figcaption',name));variants.append(figure);
+    }
+    detail.append(variants);el.append(detail);
+  }
+  if(row.recipes?.length || row.loot?.length){
+    const parts=[];
+    if(row.recipes?.length) parts.push(row.recipes.length+' tarif');
+    if(row.loot?.length) parts.push('Ganimet');
+    const detail=menu(parts.join(' / '));
+    if(row.recipes?.length){
+      const ul=node('ul');
+      for(const recipe of row.recipes){
+        const li=node('li',describeRecipe(recipe));
+        li.append(node('br'),node('code','chromacore:'+recipe.id));
+        if(recipe.pattern) li.append(node('pre',recipe.pattern.join('\n'),'craft-pattern'));
+        ul.append(li);
+      }
+      detail.append(ul);
+    }
+    if(row.loot?.length) detail.append(node('p','Ganimet çıktıları · '+row.loot.map(label).join(', ')));
+    el.append(detail);
+  }
+  return el;
+}
+function normalize(value){
+  return String(value).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('ı','i');
+}
+function renderGroup(group){
+  const section=node('section','','group');section.id=group.id;
+  const tone=group.palette[2];
+  section.style.setProperty('--tone',tone);
+  const head=node('div','','group-head');
+  const text=node('div');
+  text.append(node('div',group.place,'location'),node('h2',group.title));
+  if(group.biome)text.append(node('code','chromacore:'+group.biome));
+  text.append(node('p',group.identity,'identity'));
+  const visuals=node('div','','group-assets');
+  const sprites=node('div','','sprites');
+  for(const key of group.preview)sprites.append(image(key));
+  const palette=node('div','','swatches');
+  palette.setAttribute('role','img');
+  palette.setAttribute('aria-label','Rehber paleti '+group.palette.join(', '));
+  for(const color of group.palette){
+    const swatch=node('span');swatch.title=color;swatch.style.setProperty('--chip',color);palette.append(swatch);
+  }
+  visuals.append(sprites,palette);head.append(text,visuals);
+  const notes=menu('Biyom, eşya rolleri ve tasarım kararı','notes');notes.open=true;
+  const facts=node('dl');
+  for(const [key,value] of [['Oluşum ve ortam',group.terrain],['Kaynak döngüsü',group.loop],['Aktif kullanım',group.active],['Aksesuar / savunma',group.accessory],['Tasarım kararı',group.design]]){
+    facts.append(node('dt',key),node('dd',value));
+  }
+  notes.append(facts);
+  if(group.features?.length){
+    const technical=menu(group.features.length+' özel yerleştirme girdisi');
+    technical.append(chips(group.features.map(id=>'chromacore:'+id)));notes.append(technical);
+  }
+  const cards=node('div','','grid');
+  const rendered=group.rows.map(row=>{
+    const el=card(row);cards.append(el);
+    const search=normalize([group.title,group.biome,row.id,row.id.replaceAll('_',' '),'chromacore:'+row.id,row.name,row.english,row.use,row.source,row.role].join(' '));
+    return {row,el,search};
+  });
+  section.append(head,notes,cards);$('groups').append(section);
+  return {group,section,rendered};
+}
+$('brand').src=data.textures['item/celestine_hammer'];
+$('revision').textContent=data.branch+' · '+data.sha;
+for(const [count,label] of [[data.counts.biome,'biyom'],[data.counts.block,'blok'],[data.counts.item,'envanter eşyası'],[data.recipeCount,'tarif'],[data.counts.effect,'etki'],[data.counts.entity,'oyun varlığı']]){
+  const stat=node('span');stat.append(node('b',count),document.createTextNode(label));$('stats').append(stat);
+}
+const views=data.groups.map(renderGroup);
+for(const group of data.groups){
+  const option=node('option',group.title);option.value=group.id;$('theme').append(option);
+  if(!group.biome)continue;
+  const a=node('a');a.href='#'+group.id;a.style.setProperty('--tone',group.palette[2]);
+  a.append(image(group.preview[1]),node('span',group.title));$('samples').append(a);
+}
+for(const [title,entries] of Object.entries(data.rest)){
+  if(!entries.length)continue;
+  const details=menu(title+' · '+entries.length,'technical');
+  details.append(chips(entries.map(id=>'chromacore:'+id)));$('registries').append(details);
+}
+function filter(){
+  const words=normalize($('query').value).trim().split(/\s+/).filter(Boolean);
+  const id=$('theme').value;const type=$('type').value;
+  let total=0;
+  for(const {group,section,rendered} of views){
+    let visible=0;
+    for(const {row,el,search} of rendered){
+      const matches=(!id||group.id===id)&&(!type||(type==='inventory'?row.inventory:row.type===type||row.role===type))&&words.every(word=>search.includes(word));
+      el.hidden=!matches;if(matches)visible++;
+    }
+    section.hidden=!visible;total+=visible;
+  }
+  $('result').textContent=total?total+' katalog kaydı':'Aramaya uygun kayıt bulunamadı.';
+  $('clear').disabled=!(words.length||id||type);
+}
+$('filters').addEventListener('input',filter);
+$('filters').addEventListener('reset',()=>queueMicrotask(filter));
+$('filters').addEventListener('submit',event=>event.preventDefault());
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  if(data.groups.some(g=>a.hash==='#'+g.id))a.addEventListener('click',()=>{$('filters').reset();filter()});
+});
+filter();
+</script>
+</body>
+</html>

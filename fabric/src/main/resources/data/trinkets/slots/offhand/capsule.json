@@ -1,0 +1,5 @@
+{
+  "icon": "chromacore:container/slots/capsule",
+  "order": 10,
+  "validator_predicates": ["trinkets:default"]
+}

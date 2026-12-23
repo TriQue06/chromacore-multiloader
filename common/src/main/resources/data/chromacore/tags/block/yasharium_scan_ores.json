@@ -1,0 +1,7 @@
+{
+  "values": [
+    { "id": "#c:ores", "required": false },
+    "chromacore:yasharium_ore",
+    "chromacore:phoenixtone_ore"
+  ]
+}

@@ -3,40 +3,46 @@ package net.trique.chromacore.item;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.component.BlocksAttacks;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.phys.Vec3;
-import net.trique.chromacore.entity.CelestineOrbEntity;
+import net.trique.chromacore.entity.CelestineShieldBurstEntity;
 
 import java.util.Collections;
 import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Celestine Shield: blocks like a shield, and every blocked attack is answered with a Celestine
- * Hammer orb sent back the way the attack came from. The orb's blast does not throw its owner.
+ * Blocks incoming attacks and releases a golden Celestine blast from the defender's position.
  */
 public class CelestineShieldItem extends ShieldItem {
 
-    /** At most one orb per this many ticks, so a burst of arrows does not become a wall of blasts. */
+    /** Limit bursts in survival when several hits arrive at once. */
     private static final int RETALIATE_COOLDOWN = 10;
-    private static final Map<LivingEntity, Long> LAST_ORB = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final String BURST_TICK = "celestine_shield_burst_tick";
+    private static final Map<LivingEntity, Long> LAST_BURST = Collections.synchronizedMap(new WeakHashMap<>());
 
     public CelestineShieldItem(Properties properties) {
         super(properties);
     }
 
+    /** Creative players can block without a shard. */
+    public static boolean canBlock(LivingEntity defender) {
+        return defender instanceof Player player
+                && (player.isCreative() || !CelestineShardItem.findShard(player).isEmpty());
+    }
+
     /**
-     * Called at the start of every hurt: if the defender is holding up a Celestine Shield and the
-     * attack is one the shield blocks (from the front, not shield-bypassing, not a piercing arrow),
-     * an orb is sent back.
+     * Preview the block in creative, where invulnerability can skip the normal blocking path.
      */
-    public static void onAttacked(ServerLevel level, LivingEntity defender, DamageSource source) {
+    public static void onCreativeHit(ServerLevel level, Player defender, DamageSource source, float damage) {
         ItemStack shield = defender.getItemBlockingWith();
-        if (shield == null || !(shield.getItem() instanceof CelestineShieldItem)) {
+        if (shield == null || !(shield.getItem() instanceof CelestineShieldItem) || !canBlock(defender)) {
             return;
         }
         BlocksAttacks blocks = shield.get(DataComponents.BLOCKS_ATTACKS);
@@ -46,39 +52,42 @@ public class CelestineShieldItem extends ShieldItem {
         if (source.getDirectEntity() instanceof AbstractArrow arrow && arrow.getPierceLevel() > 0) {
             return;
         }
+        double angle = 0.0;
         Vec3 from = source.getSourcePosition();
         if (from != null) {
-            // the shield covers the front half, like vanilla's 90 degree blocking angle
-            Vec3 view = Vec3.directionFromRotation(0.0F, defender.getYHeadRot());
+            Vec3 view = Vec3.directionFromRotation(0.0F, defender.getYRot());
             Vec3 to = from.subtract(defender.position());
-            if (new Vec3(to.x, 0.0, to.z).normalize().dot(view) < 0.0) {
-                return;
-            }
+            angle = Math.acos(Math.clamp(new Vec3(to.x, 0.0, to.z).normalize().dot(view), -1.0, 1.0));
         }
-        retaliate(level, defender, source);
+        if (damage > 0.0F && blocks.resolveBlockedDamage(source, damage, angle) > 0.0F) {
+            releaseBurst(level, defender, shield);
+        }
     }
 
-    public static void retaliate(ServerLevel level, LivingEntity defender, DamageSource source) {
+    public static void onBlockedHit(ServerLevel level, LivingEntity defender, ItemStack shield, float blockedDamage) {
+        if (blockedDamage > 0.0F && shield.getItem() instanceof CelestineShieldItem
+                && defender instanceof Player player && !player.isCreative()) {
+            releaseBurst(level, player, shield);
+        }
+    }
+
+    private static void releaseBurst(ServerLevel level, Player defender, ItemStack shield) {
         long now = level.getGameTime();
-        Long last = LAST_ORB.get(defender);
-        if (last != null && now - last < RETALIATE_COOLDOWN) {
-            return;
+        if (!defender.isCreative()) {
+            Long last = LAST_BURST.get(defender);
+            if (last != null && now - last < RETALIATE_COOLDOWN) {
+                return;
+            }
+            if (!CelestineShardItem.consumeShard(defender)) {
+                return;
+            }
+            LAST_BURST.put(defender, now);
         }
-        Vec3 eye = defender.getEyePosition();
-        Vec3 dir;
-        if (source.getEntity() != null) {
-            // straight at whoever attacked (the shooter for arrows), aiming at their body
-            Vec3 target = source.getEntity().position().add(0.0, source.getEntity().getBbHeight() * 0.5, 0.0);
-            dir = target.subtract(eye);
-        } else if (source.getSourcePosition() != null) {
-            dir = source.getSourcePosition().subtract(eye);
-        } else {
-            dir = defender.getLookAngle();
-        }
-        if (dir.lengthSqr() < 1.0E-6) {
-            dir = defender.getLookAngle();
-        }
-        LAST_ORB.put(defender, now);
-        CelestineOrbEntity.launch(level, defender, dir.normalize(), true);
+        CustomData.update(DataComponents.CUSTOM_DATA, shield, tag -> tag.putLong(BURST_TICK, now));
+        CelestineShieldBurstEntity.cast(level, defender);
+    }
+
+    public static long burstTick(ItemStack shield) {
+        return shield.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getLongOr(BURST_TICK, -1L);
     }
 }

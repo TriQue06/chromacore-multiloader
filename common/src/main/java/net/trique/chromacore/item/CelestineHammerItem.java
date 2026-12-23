@@ -35,8 +35,8 @@ import net.trique.chromacore.registry.ModSounds;
  *   fires itself, launching a big celestine orb straight where the wielder is looking. Letting go before that
  *   cancels the shot. One shard per orb; without a shard it does not start.</li>
  *   <li>Left click: a {@link #ATTACK_DAMAGE}-damage melee hit. Every enemy hit takes one shard and, if one was
- *   paid, quakes around itself like a small orb blast centred on it (a quarter of the orb's, the same as a
- *   Celestine Shard's orb). The wielder is never thrown by their own quake.</li>
+ *   paid, quakes around itself like a small orb blast centred on it, at a quarter of the orb's scale.
+ *   The wielder is never thrown by their own quake.</li>
  * </ul>
  * Held like a sword; only while charging is it held like a drawn bow (see the item model).
  */
@@ -118,7 +118,9 @@ public class CelestineHammerItem extends Item {
             level.playSound(null, user.getX(), user.getY(), user.getZ(),
                     ModSounds.CELESTINE_HAMMER_FIRE.get(), SoundSource.PLAYERS, 1.2F, 0.95F + user.getRandom().nextFloat() * 0.1F);
             if (user instanceof Player player) {
-                player.getCooldowns().addCooldown(stack, COOLDOWN_TICKS);
+                if (!player.isCreative()) {
+                    player.getCooldowns().addCooldown(stack, COOLDOWN_TICKS);
+                }
                 player.awardStat(Stats.ITEM_USED.get(this));
             }
             user.swing(user.getUsedItemHand(), SwingAnimation.DEFAULT, true);
