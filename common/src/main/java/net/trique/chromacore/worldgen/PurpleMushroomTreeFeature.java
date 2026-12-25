@@ -1,10 +1,11 @@
 package net.trique.chromacore.worldgen;
 
 import com.mojang.serialization.MapCodec;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.BaseCoralPlantTypeBlock;
 import net.minecraft.world.level.block.BaseCoralWallFanBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -12,10 +13,8 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.HugeFungusFeature;
+import net.minecraft.world.level.WorldGenLevel;
 import net.trique.chromacore.registry.ModBlocks;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * A large purple mushroom grown together with its shimmerblooms (the two live in mutualism): the

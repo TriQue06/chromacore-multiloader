@@ -1,25 +1,26 @@
 package net.trique.chromacore.worldgen;
 
 import com.mojang.serialization.MapCodec;
-import net.trique.chromacore.registry.ModBlocks;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.FloatProvider;
-import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.Column;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Column.Range;
-import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.Column;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.LargeDripstoneFeature;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.phys.Vec3;
+import net.trique.chromacore.registry.ModBlocks;
 import org.jspecify.annotations.Nullable;
-
-import java.util.Optional;
 
 public record LargeCelestineFeature(LargeDripstoneFeature config) implements Feature {
 
@@ -84,11 +85,11 @@ public record LargeCelestineFeature(LargeDripstoneFeature config) implements Fea
         return new LargeCrystal(root, pointingUp, radius, bluntness.sample(random), heightScale.sample(random), baseBlock);
     }
 
-    private static boolean isBase(net.minecraft.world.level.block.state.BlockState state, Block baseBlock, LargeDripstoneFeature config) {
+    private static boolean isBase(BlockState state, Block baseBlock, LargeDripstoneFeature config) {
         return state.is(baseBlock) || state.is(config.replaceableBlocks());
     }
 
-    private static boolean isEmptyOrWater(net.minecraft.world.level.block.state.BlockState state) {
+    private static boolean isEmptyOrWater(BlockState state) {
         return state.isAir() || state.is(Blocks.WATER);
     }
 
@@ -96,7 +97,7 @@ public record LargeCelestineFeature(LargeDripstoneFeature config) implements Fea
         return level.isStateAtPosition(pos, LargeCelestineFeature::isEmptyOrWater);
     }
 
-    private static boolean isEmptyOrWaterOrLava(net.minecraft.world.level.block.state.BlockState state) {
+    private static boolean isEmptyOrWaterOrLava(BlockState state) {
         return state.isAir() || state.is(Blocks.WATER) || state.is(Blocks.LAVA);
     }
 
@@ -214,7 +215,7 @@ public record LargeCelestineFeature(LargeDripstoneFeature config) implements Fea
                         if (isEmptyOrWaterOrLava(level, windAdjustedPos)) {
                             hasBeenOutOfStone = true;
                             level.setBlock(windAdjustedPos, this.baseBlock.defaultBlockState(), 2);
-                        } else if (hasBeenOutOfStone && level.getBlockState(windAdjustedPos).is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)) {
+                        } else if (hasBeenOutOfStone && level.getBlockState(windAdjustedPos).is(BlockTags.BASE_STONE_OVERWORLD)) {
                             break;
                         }
 

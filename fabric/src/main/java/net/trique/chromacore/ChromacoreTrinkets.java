@@ -1,8 +1,8 @@
 package net.trique.chromacore;
 
-import eu.pb4.trinkets.api.TrinketSlotAccess;
-import eu.pb4.trinkets.api.TrinketsApi;
 import eu.pb4.trinkets.api.callback.TrinketCallback;
+import eu.pb4.trinkets.api.TrinketsApi;
+import eu.pb4.trinkets.api.TrinketSlotAccess;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.trique.chromacore.item.ShimmerCapsuleItem;

@@ -5,11 +5,11 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.GlowLichenBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.BlockReplacement;
 import net.minecraft.world.level.levelgen.feature.OreFeature;
+import net.minecraft.world.level.WorldGenLevel;
 import net.trique.chromacore.registry.ModBlocks;
 
 /** Decorates exposed ore faces only after the complete vanilla vein has been placed. */

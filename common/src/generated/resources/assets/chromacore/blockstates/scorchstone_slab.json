@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chromacore:block/scorchstone_slab"
+    },
+    "type=double": {
+      "model": "chromacore:block/scorchstone"
+    },
+    "type=top": {
+      "model": "chromacore:block/scorchstone_slab_top"
+    }
+  }
+}

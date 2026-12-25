@@ -1,14 +1,12 @@
 package net.trique.chromacore.platform;
 
+import java.util.ServiceLoader;
 import net.trique.chromacore.Constants;
-import net.trique.chromacore.platform.services.IPlatformHelper;
 import net.trique.chromacore.platform.services.IRegistryHelper;
 
-import java.util.ServiceLoader;
-
+/** Finds the code that each loader has to do in its own way. */
 public class Services {
 
-    public static final IPlatformHelper PLATFORM = load(IPlatformHelper.class);
     public static final IRegistryHelper REGISTRY = load(IRegistryHelper.class);
 
     public static <T> T load(Class<T> clazz) {

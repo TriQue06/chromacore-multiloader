@@ -49,7 +49,7 @@
     <div id="groups"></div>
   </section>
   <section class="section" id="technical"><h2>Teknik dizin</h2>
-    <p class="tech-intro">Minecraft 26.3 · Chromacore 0.1.0 · Fabric ve NeoForge. Overworld mağaraları TerraBlender iklim ceplerinden, vadi End Highlands ve Midlands havuzlarından yerleşiyor. Aksesuar yuvaları ve giyilebilir modeller NeoForge’da Curios + GeckoLib kullanıyor.</p>
+    <p class="tech-intro">Minecraft 26.3 · Chromacore 0.1.0 · Fabric ve NeoForge. Overworld mağaraları TerraBlender iklim ceplerinden, vadi End Highlands ve Midlands havuzlarından yerleşiyor. Aksesuar yuvaları NeoForge’da Curios, Fabric’te Trinkets kullanıyor. İki platformda da giyilebilir modeller GeckoLib ile çiziliyor.</p>
     <div id="registries"></div>
   </section>
   <footer>
@@ -89,7 +89,7 @@ const data = {
       "terrain": "Lepidolit yüzey kuralı, kum cepleri, büyük mantarlar, gövde yelpazeleri ve aşağı sarkan Parıldayan Sarmaşık. Mor sis #B878E0, özel su rengi #9374DB.",
       "loop": "Shimmerbloom → Işıltı Tozu + mor mantar → Işıltı → Işıltı Kapsülü. Canlı çiçekten doğrudan Sakin Işıltı.",
       "active": "Işıltı iksiri",
-      "accessory": "Işıltı Kapsülü · NeoForge / capsule",
+      "accessory": "Işıltı Kapsülü · Curios capsule / Trinkets offhand/capsule",
       "design": "Kapsül bir süreklilik tercihi. Şişe başına nominal 135 sn etkisi, elle içilen 90 sn’den daha uzun. 1 sn erken yenileme nedeniyle kesintisiz kullanım süresi biraz daha kısa. Yeni eşyalar bu temanın güç ve bedel dengesini koruyabilir.",
       "rows": [
         {
@@ -795,12 +795,30 @@ const data = {
           "type": "item",
           "role": "Aksesuar",
           "use": "Her dozla 45 sn Işıltı verir, son 1 sn’de yeniler. En az dozu kalmış şişeyi önce kullanır. Döngü saniyede üç piston sesi içerir. Son dozda yudum ve cam kırılması duyulur.",
-          "source": "NeoForge Curios capsule yuvası, sol kolda GeckoLib modeli. Fabric’te kayıtlı temel eşya. Tarif yok.",
+          "source": "Sol kolda GeckoLib modeli. Curios capsule ve Trinkets offhand/capsule yuvalarında takılır.",
           "name": "Işıltı Kapsülü",
           "english": "Shimmer Capsule",
           "image": "item/shimmer_capsule",
           "inventory": true,
-          "recipes": [],
+          "recipes": [
+            {
+              "id": "shimmer_capsule",
+              "type": "minecraft:crafting_shaped",
+              "key": {
+                "C": "minecraft:copper_ingot",
+                "G": "minecraft:gold_nugget",
+                "B": "minecraft:glass_bottle"
+              },
+              "pattern": [
+                "CCC",
+                "GBG",
+                " C "
+              ],
+              "result": {
+                "id": "chromacore:shimmer_capsule"
+              }
+            }
+          ],
           "variants": [
             [
               "neo:geckolib/shimmer_capsule",
@@ -975,24 +993,57 @@ const data = {
           "type": "item",
           "role": "Aktif eşya",
           "use": "1 sn şarjla büyük küre atar. Yakın dövüş vuruşu, parça ödenirse hedef etrafında küçük bir sarsıntı oluşturur.",
-          "source": "Küre ve sarsıntı başına 1 Selestin Parçası. Tarif yok.",
+          "source": "Küre ve sarsıntı başına 1 Selestin Parçası.",
           "name": "Selestin Çekici",
           "english": "Celestine Hammer",
           "image": "item/celestine_hammer",
           "inventory": true,
-          "recipes": []
+          "recipes": [
+            {
+              "id": "celestine_hammer",
+              "type": "minecraft:crafting_shaped",
+              "key": {
+                "I": "minecraft:iron_ingot",
+                "C": "chromacore:celestine_shard",
+                "W": "chromacore:celestine_wand"
+              },
+              "pattern": [
+                "IC",
+                "WI"
+              ],
+              "result": {
+                "id": "chromacore:celestine_hammer"
+              }
+            }
+          ]
         },
         {
           "id": "celestine_wand",
           "type": "item",
           "role": "Aktif eşya",
           "use": "Atıldığı yerde büyüyen yerçekimsiz alan kurar. İçeri girenleri karşı uca fırlatır, sonunda alan dışa doğru patlar.",
-          "source": "Büyü başına 1 Selestin Parçası. Tarif yok.",
+          "source": "Büyü başına 1 Selestin Parçası.",
           "name": "Selestin Asası",
           "english": "Celestine Wand",
           "image": "item/celestine_wand",
           "inventory": true,
-          "recipes": []
+          "recipes": [
+            {
+              "id": "celestine_wand",
+              "type": "minecraft:crafting_shaped",
+              "key": {
+                "C": "chromacore:celestine_shard",
+                "S": "minecraft:stick"
+              },
+              "pattern": [
+                " C",
+                "S "
+              ],
+              "result": {
+                "id": "chromacore:celestine_wand"
+              }
+            }
+          ]
         },
         {
           "id": "celestine_shield",
@@ -1004,7 +1055,24 @@ const data = {
           "english": "Celestine Shield",
           "image": "entity/celestine_shield/handle",
           "inventory": true,
-          "recipes": [],
+          "recipes": [
+            {
+              "id": "celestine_shield",
+              "type": "minecraft:crafting_shaped",
+              "key": {
+                "C": "chromacore:celestine_shard",
+                "I": "minecraft:iron_ingot"
+              },
+              "pattern": [
+                " C ",
+                "CIC",
+                " C "
+              ],
+              "result": {
+                "id": "chromacore:celestine_shield"
+              }
+            }
+          ],
           "variants": [
             [
               "entity/celestine_spell/circle",
@@ -1111,6 +1179,126 @@ const data = {
             "chromacore:scorchstone"
           ],
           "recipes": []
+        },
+        {
+          "id": "scorchstone_stairs",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "name": "Kavurtaş Merdiveni",
+          "english": "Scorchstone Stairs",
+          "use": "Yapı merdiveni ve kademeli kenar.",
+          "source": "Kavurtaş yapı ailesi. Üretim masası ve taş kesici tarifleri var.",
+          "image": "block/scorchstone",
+          "inventory": true,
+          "loot": [
+            "chromacore:scorchstone_stairs"
+          ],
+          "recipes": [
+            {
+              "id": "scorchstone_stairs",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:scorchstone"
+              },
+              "pattern": [
+                "#  ",
+                "## ",
+                "###"
+              ],
+              "result": {
+                "count": 4,
+                "id": "chromacore:scorchstone_stairs"
+              }
+            },
+            {
+              "id": "scorchstone_stairs_from_scorchstone_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:scorchstone",
+              "result": {
+                "id": "chromacore:scorchstone_stairs"
+              }
+            }
+          ]
+        },
+        {
+          "id": "scorchstone_slab",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "name": "Kavurtaş Yarım Bloğu",
+          "english": "Scorchstone Slab",
+          "use": "Yarım blok ve döşeme.",
+          "source": "Kavurtaş yapı ailesi. Üretim masası ve taş kesici tarifleri var.",
+          "image": "block/scorchstone",
+          "inventory": true,
+          "loot": [
+            "chromacore:scorchstone_slab"
+          ],
+          "recipes": [
+            {
+              "id": "scorchstone_slab",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:scorchstone"
+              },
+              "pattern": [
+                "###"
+              ],
+              "result": {
+                "count": 6,
+                "id": "chromacore:scorchstone_slab"
+              }
+            },
+            {
+              "id": "scorchstone_slab_from_scorchstone_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:scorchstone",
+              "result": {
+                "count": 2,
+                "id": "chromacore:scorchstone_slab"
+              }
+            }
+          ]
+        },
+        {
+          "id": "scorchstone_wall",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "name": "Kavurtaş Duvarı",
+          "english": "Scorchstone Wall",
+          "use": "Birleşen alçak yapı duvarı.",
+          "source": "Kavurtaş yapı ailesi. Üretim masası ve taş kesici tarifleri var.",
+          "image": "block/scorchstone",
+          "inventory": true,
+          "loot": [
+            "chromacore:scorchstone_wall"
+          ],
+          "recipes": [
+            {
+              "id": "scorchstone_wall",
+              "type": "minecraft:crafting_shaped",
+              "key": {
+                "#": "chromacore:scorchstone"
+              },
+              "pattern": [
+                "###",
+                "###"
+              ],
+              "result": {
+                "count": 6,
+                "id": "chromacore:scorchstone_wall"
+              }
+            },
+            {
+              "id": "scorchstone_wall_from_scorchstone_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:scorchstone",
+              "result": {
+                "id": "chromacore:scorchstone_wall"
+              }
+            }
+          ]
         },
         {
           "id": "scorching_vines",
@@ -1249,12 +1437,28 @@ const data = {
           "type": "item",
           "role": "Aktif eşya",
           "use": "Taşıyıcıya Anka verir, yakındaki dostlara en yakından başlayarak dönen mühürler yollar. Önceki mühür yarı yolu geçince sıradaki fırlatılır.",
-          "source": "Büyü başına 1 Ankataşı ve dayanıklılık. Tarif yok.",
+          "source": "Büyü başına 1 Ankataşı ve dayanıklılık.",
           "name": "Anka Asası",
           "english": "Phoenix Wand",
           "image": "item/phoenix_wand",
           "inventory": true,
-          "recipes": []
+          "recipes": [
+            {
+              "id": "phoenix_wand",
+              "type": "minecraft:crafting_shaped",
+              "key": {
+                "P": "chromacore:phoenixtone",
+                "S": "minecraft:stick"
+              },
+              "pattern": [
+                " P",
+                "S "
+              ],
+              "result": {
+                "id": "chromacore:phoenix_wand"
+              }
+            }
+          ]
         },
         {
           "id": "phoenix",
@@ -1347,7 +1551,7 @@ const data = {
       "terrain": "Yaşarit kuşakları, yalnızca Yaşarite yerleşen cevher ve damardan sonra açık yüzlere yazılan liken. Standart su.",
       "loop": "Yaşarit → Yaşaryum Cevheri → 16³ kısa tarama ve Yaşaryum → depolama bloğu.",
       "active": "Cevher kırılınca kısa tarama dalgası",
-      "accessory": "Yaşar Vizörü · NeoForge / head",
+      "accessory": "Yaşar Vizörü · Curios head / Trinkets head/face",
       "design": "Vizör hareket hâlinde kişisel tarama sağlıyor. Cevher dalgası bulunduğu noktadan yayılıyor ve çevresindeki cevherlerle mobları yakındaki oyunculara kısa süre gösteriyor. Yaşarit, cilalı taş ve tuğla seçenekleriyle mağaranın renk paletini yapılara taşıyor.",
       "rows": [
         {
@@ -1457,12 +1661,29 @@ const data = {
           "type": "item",
           "role": "Aksesuar",
           "use": "16 blok yarıçapında değerli blokları yeşil çerçeveyle, canlıları ise modellerini izleyen yeşil Yashar Glowing konturuyla gösterir.",
-          "source": "NeoForge Curios head yuvası, kasktan bağımsız 3B model. Fabric’te kayıtlı temel eşya. Tarif yok.",
+          "source": "Kasktan bağımsız 3B model. Curios head ve Trinkets head/face yuvalarında takılır.",
           "name": "Yaşar Vizörü",
           "english": "Yashar Visor",
           "image": "item/yashar_visor",
           "inventory": true,
-          "recipes": [],
+          "recipes": [
+            {
+              "id": "yashar_visor",
+              "type": "minecraft:crafting_shaped",
+              "key": {
+                "I": "minecraft:iron_ingot",
+                "Y": "chromacore:yasharium"
+              },
+              "pattern": [
+                " I ",
+                "YYY",
+                " I "
+              ],
+              "result": {
+                "id": "chromacore:yashar_visor"
+              }
+            }
+          ],
           "variants": [
             [
               "neo:geckolib/yashar_visor",
@@ -1563,6 +1784,366 @@ const data = {
               }
             }
           ]
+        },
+        {
+          "id": "yasharite_stairs",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "name": "Yaşarit Merdiveni",
+          "english": "Yasharite Stairs",
+          "use": "Yapı merdiveni ve kademeli kenar.",
+          "source": "Yaşarit yapı ailesi. Üretim masası ve taş kesici tarifleri var.",
+          "image": "block/yasharite",
+          "inventory": true,
+          "loot": [
+            "chromacore:yasharite_stairs"
+          ],
+          "recipes": [
+            {
+              "id": "yasharite_stairs",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:yasharite"
+              },
+              "pattern": [
+                "#  ",
+                "## ",
+                "###"
+              ],
+              "result": {
+                "count": 4,
+                "id": "chromacore:yasharite_stairs"
+              }
+            },
+            {
+              "id": "yasharite_stairs_from_yasharite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:yasharite",
+              "result": {
+                "id": "chromacore:yasharite_stairs"
+              }
+            }
+          ]
+        },
+        {
+          "id": "yasharite_slab",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "name": "Yaşarit Yarım Bloğu",
+          "english": "Yasharite Slab",
+          "use": "Yarım blok ve döşeme.",
+          "source": "Yaşarit yapı ailesi. Üretim masası ve taş kesici tarifleri var.",
+          "image": "block/yasharite",
+          "inventory": true,
+          "loot": [
+            "chromacore:yasharite_slab"
+          ],
+          "recipes": [
+            {
+              "id": "yasharite_slab",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:yasharite"
+              },
+              "pattern": [
+                "###"
+              ],
+              "result": {
+                "count": 6,
+                "id": "chromacore:yasharite_slab"
+              }
+            },
+            {
+              "id": "yasharite_slab_from_yasharite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:yasharite",
+              "result": {
+                "count": 2,
+                "id": "chromacore:yasharite_slab"
+              }
+            }
+          ]
+        },
+        {
+          "id": "yasharite_wall",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "name": "Yaşarit Duvarı",
+          "english": "Yasharite Wall",
+          "use": "Birleşen alçak yapı duvarı.",
+          "source": "Yaşarit yapı ailesi. Üretim masası ve taş kesici tarifleri var.",
+          "image": "block/yasharite",
+          "inventory": true,
+          "loot": [
+            "chromacore:yasharite_wall"
+          ],
+          "recipes": [
+            {
+              "id": "yasharite_wall",
+              "type": "minecraft:crafting_shaped",
+              "key": {
+                "#": "chromacore:yasharite"
+              },
+              "pattern": [
+                "###",
+                "###"
+              ],
+              "result": {
+                "count": 6,
+                "id": "chromacore:yasharite_wall"
+              }
+            },
+            {
+              "id": "yasharite_wall_from_yasharite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:yasharite",
+              "result": {
+                "id": "chromacore:yasharite_wall"
+              }
+            }
+          ]
+        },
+        {
+          "id": "polished_yasharite_stairs",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "name": "Cilalı Yaşarit Merdiveni",
+          "english": "Polished Yasharite Stairs",
+          "use": "Yapı merdiveni ve kademeli kenar.",
+          "source": "Yaşarit yapı ailesi. Üretim masası ve taş kesici tarifleri var.",
+          "image": "block/polished_yasharite",
+          "inventory": true,
+          "loot": [
+            "chromacore:polished_yasharite_stairs"
+          ],
+          "recipes": [
+            {
+              "id": "polished_yasharite_stairs",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:polished_yasharite"
+              },
+              "pattern": [
+                "#  ",
+                "## ",
+                "###"
+              ],
+              "result": {
+                "count": 4,
+                "id": "chromacore:polished_yasharite_stairs"
+              }
+            },
+            {
+              "id": "polished_yasharite_stairs_from_polished_yasharite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:polished_yasharite",
+              "result": {
+                "id": "chromacore:polished_yasharite_stairs"
+              }
+            }
+          ]
+        },
+        {
+          "id": "polished_yasharite_slab",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "name": "Cilalı Yaşarit Yarım Bloğu",
+          "english": "Polished Yasharite Slab",
+          "use": "Yarım blok ve döşeme.",
+          "source": "Yaşarit yapı ailesi. Üretim masası ve taş kesici tarifleri var.",
+          "image": "block/polished_yasharite",
+          "inventory": true,
+          "loot": [
+            "chromacore:polished_yasharite_slab"
+          ],
+          "recipes": [
+            {
+              "id": "polished_yasharite_slab",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:polished_yasharite"
+              },
+              "pattern": [
+                "###"
+              ],
+              "result": {
+                "count": 6,
+                "id": "chromacore:polished_yasharite_slab"
+              }
+            },
+            {
+              "id": "polished_yasharite_slab_from_polished_yasharite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:polished_yasharite",
+              "result": {
+                "count": 2,
+                "id": "chromacore:polished_yasharite_slab"
+              }
+            }
+          ]
+        },
+        {
+          "id": "polished_yasharite_wall",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "name": "Cilalı Yaşarit Duvarı",
+          "english": "Polished Yasharite Wall",
+          "use": "Birleşen alçak yapı duvarı.",
+          "source": "Yaşarit yapı ailesi. Üretim masası ve taş kesici tarifleri var.",
+          "image": "block/polished_yasharite",
+          "inventory": true,
+          "loot": [
+            "chromacore:polished_yasharite_wall"
+          ],
+          "recipes": [
+            {
+              "id": "polished_yasharite_wall",
+              "type": "minecraft:crafting_shaped",
+              "key": {
+                "#": "chromacore:polished_yasharite"
+              },
+              "pattern": [
+                "###",
+                "###"
+              ],
+              "result": {
+                "count": 6,
+                "id": "chromacore:polished_yasharite_wall"
+              }
+            },
+            {
+              "id": "polished_yasharite_wall_from_polished_yasharite_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:polished_yasharite",
+              "result": {
+                "id": "chromacore:polished_yasharite_wall"
+              }
+            }
+          ]
+        },
+        {
+          "id": "yasharite_brick_stairs",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "name": "Yaşarit Tuğla Merdiveni",
+          "english": "Yasharite Brick Stairs",
+          "use": "Yapı merdiveni ve kademeli kenar.",
+          "source": "Yaşarit yapı ailesi. Üretim masası ve taş kesici tarifleri var.",
+          "image": "block/yasharite_bricks",
+          "inventory": true,
+          "loot": [
+            "chromacore:yasharite_brick_stairs"
+          ],
+          "recipes": [
+            {
+              "id": "yasharite_brick_stairs",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:yasharite_bricks"
+              },
+              "pattern": [
+                "#  ",
+                "## ",
+                "###"
+              ],
+              "result": {
+                "count": 4,
+                "id": "chromacore:yasharite_brick_stairs"
+              }
+            },
+            {
+              "id": "yasharite_brick_stairs_from_yasharite_bricks_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:yasharite_bricks",
+              "result": {
+                "id": "chromacore:yasharite_brick_stairs"
+              }
+            }
+          ]
+        },
+        {
+          "id": "yasharite_brick_slab",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "name": "Yaşarit Tuğla Yarım Bloğu",
+          "english": "Yasharite Brick Slab",
+          "use": "Yarım blok ve döşeme.",
+          "source": "Yaşarit yapı ailesi. Üretim masası ve taş kesici tarifleri var.",
+          "image": "block/yasharite_bricks",
+          "inventory": true,
+          "loot": [
+            "chromacore:yasharite_brick_slab"
+          ],
+          "recipes": [
+            {
+              "id": "yasharite_brick_slab",
+              "type": "minecraft:crafting_shaped",
+              "category": "building",
+              "key": {
+                "#": "chromacore:yasharite_bricks"
+              },
+              "pattern": [
+                "###"
+              ],
+              "result": {
+                "count": 6,
+                "id": "chromacore:yasharite_brick_slab"
+              }
+            },
+            {
+              "id": "yasharite_brick_slab_from_yasharite_bricks_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:yasharite_bricks",
+              "result": {
+                "count": 2,
+                "id": "chromacore:yasharite_brick_slab"
+              }
+            }
+          ]
+        },
+        {
+          "id": "yasharite_brick_wall",
+          "type": "block",
+          "role": "Yapı bloğu",
+          "name": "Yaşarit Tuğla Duvarı",
+          "english": "Yasharite Brick Wall",
+          "use": "Birleşen alçak yapı duvarı.",
+          "source": "Yaşarit yapı ailesi. Üretim masası ve taş kesici tarifleri var.",
+          "image": "block/yasharite_bricks",
+          "inventory": true,
+          "loot": [
+            "chromacore:yasharite_brick_wall"
+          ],
+          "recipes": [
+            {
+              "id": "yasharite_brick_wall",
+              "type": "minecraft:crafting_shaped",
+              "key": {
+                "#": "chromacore:yasharite_bricks"
+              },
+              "pattern": [
+                "###",
+                "###"
+              ],
+              "result": {
+                "count": 6,
+                "id": "chromacore:yasharite_brick_wall"
+              }
+            },
+            {
+              "id": "yasharite_brick_wall_from_yasharite_bricks_stonecutting",
+              "type": "minecraft:stonecutting",
+              "ingredient": "chromacore:yasharite_bricks",
+              "result": {
+                "id": "chromacore:yasharite_brick_wall"
+              }
+            }
+          ]
         }
       ],
       "features": [
@@ -1612,12 +2193,11 @@ const data = {
               "type": "minecraft:crafting_shaped",
               "category": "building",
               "key": {
-                "#": "chromacore:gravitium"
+                "G": "chromacore:gravitium"
               },
               "pattern": [
-                "###",
-                "###",
-                "###"
+                "GG",
+                "GG"
               ],
               "result": {
                 "id": "chromacore:gravitium_block"
@@ -1645,7 +2225,7 @@ const data = {
           "id": "gravitium",
           "type": "item",
           "role": "Malzeme",
-          "use": "Hayalet Yay mühimmatı, hançer kombo yakıtı ve depolanabilir mücevher.",
+          "use": "Hayalet Ok ve ekipman tariflerinde, ayrıca hançer kombosunda kullanılır.",
           "source": "Gravityum Kümeleri.",
           "name": "Gravityum",
           "english": "Gravitium",
@@ -1659,7 +2239,7 @@ const data = {
                 "chromacore:gravitium_block"
               ],
               "result": {
-                "count": 9,
+                "count": 4,
                 "id": "chromacore:gravitium"
               }
             }
@@ -1670,24 +2250,82 @@ const data = {
           "type": "item",
           "role": "Aktif eşya",
           "use": "Bloklardan geçebilen ok atar. Hasar alan mobu ve 16×16×16 alandaki diğer mobları yaklaşık 3 sn lacivert-mor Ghost Glowing ile işaretler.",
-          "source": "Atış başına 1 Gravityum ve dayanıklılık. Tarif yok.",
+          "source": "Atış başına 1 Hayalet Ok ve dayanıklılık.",
           "name": "Hayalet Yay",
           "english": "Ghost Bow",
           "image": "item/ghost_bow",
           "inventory": true,
-          "recipes": []
+          "recipes": [
+            {
+              "id": "ghost_bow",
+              "type": "minecraft:crafting_shaped",
+              "key": {
+                "G": "chromacore:gravitium",
+                "B": "minecraft:bow"
+              },
+              "pattern": [
+                " G ",
+                "GBG",
+                " G "
+              ],
+              "result": {
+                "id": "chromacore:ghost_bow"
+              }
+            }
+          ]
         },
         {
           "id": "shadowstep_dagger",
           "type": "item",
           "role": "Aktif eşya",
           "use": "Vurduğu rakibe 3 sn Ghost Glowing verir. Kombo oyuncuyu hedef çevresinde ışınlar ve saldırı gücünü artırır.",
-          "source": "Tamamlanan 6 vuruşluk kombo 1 Gravityum harcar. Tarif yok.",
+          "source": "Tamamlanan 6 vuruşluk kombo 1 Gravityum harcar.",
           "name": "Gölge Adım Hançeri",
           "english": "Shadowstep Dagger",
           "image": "item/shadowstep_dagger",
           "inventory": true,
-          "recipes": []
+          "recipes": [
+            {
+              "id": "shadowstep_dagger",
+              "type": "minecraft:crafting_shaped",
+              "key": {
+                "G": "chromacore:gravitium",
+                "S": "minecraft:stick"
+              },
+              "pattern": [
+                "  G",
+                " G ",
+                "S  "
+              ],
+              "result": {
+                "id": "chromacore:shadowstep_dagger"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ghost_arrow",
+          "type": "item",
+          "role": "Mühimmat",
+          "use": "Hayalet Yayın mühimmatı. Bloklardan geçebilen Hayalet Ok fırlatır.",
+          "source": "Normal ok ve Gravityum ile üretilir.",
+          "name": "Hayalet Ok",
+          "english": "Ghost Arrow",
+          "image": "item/ghost_arrow",
+          "inventory": true,
+          "recipes": [
+            {
+              "id": "ghost_arrow",
+              "type": "minecraft:crafting_shapeless",
+              "ingredients": [
+                "minecraft:arrow",
+                "chromacore:gravitium"
+              ],
+              "result": {
+                "id": "chromacore:ghost_arrow"
+              }
+            }
+          ]
         },
         {
           "id": "ghost_arrow",
@@ -1733,7 +2371,7 @@ const data = {
     "block/yasharite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAZZJREFUOI1tkzFvo0AQhT+864XItgixpbjASXGFi9NVkfwL7or88/SpUlzjS2FLFyEUVtgbEFewsweWt4LZN2/eewPR7dOuM8YA4JwDQGUpytY454gf7gHoDgXXjr7WDNDObjACSuc0niRaZ/17WdF8ntACjv0FQFNWYWLzeQrTnHOwP9JkfU3ZGu2cAz9dznl/RJQNSYwxOOdoizLc62FRfA8tGa9Q2ZrpdsM8X1K+vNF6BRNhFiuSwbCubE20zmjKivP7B3qRBLxuZzcAxOuM7lAEEmXrcbjexnl/HG9B2GbfHzmnc6Ky6n37yXLaohw1inUtjLIaedbpHPv6OwCHloYk0fLnr07YjTFMtxtiHxQXKgCm201YNdB/B/HD/f+9lxWn979BtjIGyUnZmq+3P32gPhOtF8lo792hoB1Ilma9SOi8GsGoLGUiGTjnRl6HzUm+uopRtmYik2c/vnH3vCNaZwGobE2Sr4jzJWL1kii6fdp1KktJ8lX4QcT/MHVRI/VgTYpf3p/yDepifcrW/R96Eeo/Fkb5zIdX21YAAAAASUVORK5CYII=",
     "block/yasharium_lichen": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAVdJREFUOI2NkjFLw1AUhb8XBLcEStaABFxdu9q5i4tIBh1Kh/wE6xI6+RPsEFxLEEfndCr4I1IKGVtsmy1Lr0tffCSv4J3CeSfn3nvOBaCfTyRMY/GTSGiVxnqjoQC0eQ5AsVizX5btfwHYTufKTyK5frwhTGNZjWfKDbxG8KI3GsqxrPh5/1J5ncnz7ZVsih2r8UxpETfwKBZrjmUFQFUe+Hx74j5w/yYO01j6+UTMsc+to/kAjp9E4ieRrMYztSl2ABzLyiriBl6D6wlVm6RN3RQ79ssSJ3DZTufKxM31rKXHA8jrrJOQn0RicuAUk3bWJGvM1qThncvfFLVV85bXmfWI2uK2Y3MABpcPyg08OBllEtzAa7CqPHQScvRHVR7o5xP5Hrwqs5OON0xj+Xi5a0St1XbW3F/fS8cTc5y8zqym/cefTsfeaGjtePbkbdlrEduqGv8FxZHh/yf2v+gAAAAASUVORK5CYII=",
     "block/yasharium_ore": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAnpJREFUOI1tk0trE1EUx3/zyJ2ZTpoHMbYlTWhJXwgtAaFg6UpawWUXLlyIK8GP4NKlH0Fd61Jw10VRCkIXruqii2JDaxqlNZVpmoRMbuZmXEwypeJdHs7/nPN/XC1zdzUUQgAgpQTAyKYxOl2klFilCQDCM4//PfNfsLtcxq9foFwHMWpKJwmAhGNB0ka3Bb3TBkHLxwRQrkNyeQbdjiDmuB1vDFo+AIl8GrGaJF/O0qh6BFcu4ZmHLqVEeU0Kj4tMbU1grgh0Yd44s99o4k8p8uUsr9Yq5MtZdBlcUxidX1nIsA9QzlJ7Dd2jnwggMHRSxTSVhQwv9vZpVD0GwyU6gGEYNKoeH97u82qtEm1dskkulgDQZJ98OcvO9jHV3RPk1za9+h+U66DlNjZDAG2gGMw4zD9ZobKQYWf7GPn5gvZhDWeugOZY+Ee/GHT9G/R0c9zGHLdJrd3BPFNUd0/Y2T7mcu80bio9X+L9my2sQi6ujdwze7Xz2CrNSsCXc9q2hwm0z2sxvUe7H7ENIwaOhmi5jc1Qec24kFgsYk3n8OsXkY2HdZRSADhzBfRbKdRVl6DZvhbRKk3EkzVhwExA8eks9noGMTsJqSShSFB4No+5ItCEQdDyCVp+pMGIhlIqDsvI79guYdKoemw+nEWsJhG5ZBT7hJt5OQKHYUh/coz7D2Z4t38SJa7mk0i5ALQ/HXHYknQPGlgDQfj7Eu32vfVQSom7XGbg+/TGolDpxRT29z6hSGBN5+gc/ACIrx1pZkopMbJpAAa9AOqtSLxvDeRQl/7hKcp1bgCV66Bg+Jm8Jv1ON7LzuiuOuBACo9ONfugQDGB0uvwFt00G5olppHEAAAAASUVORK5CYII=",
-    "item/yashar_visor": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAMpJREFUOI3tkDFqA0EMRd+GVAYNUREY2CKFIaAuR8mBUuZAOcdU7gYMLhcWXCiw4HZSmBlmk/UJ4l9JfOn/L8EdQ9+YWQEQEVJKmxxAzrlxD7WIMRYRYRxHlmX541Q5EVmJNQFVJYSAiKwcKlJKg4gA4O6sBMysuDvTNG269wghoKotxVDjbw2raqt718rlnIfH2rg7u893AJ7318W31ycOx2/OJ+dlr5xPV5HLx1cTarf+TtG7byWY53n9pxhj6b97C2ZWbp38X/EDmttFToCh0VgAAAAASUVORK5CYII=",
+    "item/yashar_visor": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAL9JREFUOI3tkTEKAjEQRd+KlTDBKYTAloIwnUfxQJYeyHOkslsQLBcWLCIs2MZCXJLd9QT6u3wm7/9M4K9qbJhZAhARQghV7gE0TVPcWeQH730SEeq6pu/7wf94IlLAJgBVxTmHiBRJIYRKRACIMTILMLMUY6Rt2yI9l3MOVS1aDCne+zR3SVUnqao6NFyOB1enA5utArDfrQG4XB/cb2/I83guYMVG8xaqWgzmLbqum/zeABhvOZeZpW9P/WW9AJdMQkRsqjqwAAAAAElFTkSuQmCC",
     "block/gravitium_block": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABr0lEQVQ4T21TO0hDQRDc1xoEC38oRIP4iViIQgrRQgUbLRS1MYiQMgHFRhGCIWJlk8akCopIKgutRXiFYJFCLMSgIlFB8VcIEtsnszDHveA0d7dvbnZ39p6zMZf3itcXEukbksnZMVlZX5aJyLQ8vT3K7fOVdAf7dUUMOC2eaOz961XPzsJw0sMhnUrK3U1ZsgcZQ3j5fJCZ0UW9ZItyD44RiM5H5b5UNmRUBYGB8Ihcls4lv7svueyeXkK1rMYncOa6SkZWZqtUfpS8Ft/UtXBUUAF+dwaDUx4+oGwAAkBrQ4euIB+7hyoKj1LpbWmqbzFcFairadTA9++HZkTZbc3t2gbI/5nI6pzxnpjHi4FArZJAiCdiOhHAFkU12PsE6DYzJJZWpas3pALMhpUCAKejJrJEe0yd4ZCOFHsQ0SbaockAWnTwkNgXUC2GaiBEn+y3gZgKUI0ETIDmQQDvwzYU4FvRFug4LgMcIcyFwE5uy5iIzHaLKgAyHpM9Rp5BpnGcEkQBI4Cy6HK1HwBFGYMofzyfiXaJNBFxVIP+7QTcGwFbFXuAcfhj/0AURYt/YiZtZ/QztwgAAAAASUVORK5CYII=",
     "block/gravitium_cluster": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABgElEQVQ4T7WSQSiDcRjG3++krJXIUrRixchhUYqmlV0Ut3FgRS0nTlJK4UI5yclNK2ocUA4OUjssi1rRDrKhGctqTaRmyumv5633v0/biTynt/f/PL/3fb8+g/4oQ1e/1P8Dgkth1drRTO6xlorDKjbNWhjZUkO+Aa4rQcoaoujeg0LA6wwo/6ifNrc36DJzXObXDQlIfXeTpsCK1+i2D6uaahu9f+Y1wOzVANyKgNT3iTStHUxpABROBg0zHD0NwK0ISH0aO+KJOCH7kqLGegcDzHB4NUAmwYS6WCxQ8jWiARaLlfDe09lHsetz9v0AOOs8SkwQQgLA/QBC2CT5fEHZj0QJMO5eVFeJM+pq76fbTJwhEpqfXqbQfoiBGADl3lLUUOvgExkgKxe+8vwwMzlLuHPnZJ0mBufoKfdIkfghh/EOgMflo93oagmAJmStsvEmEELOpl7eBu94kyGQ3gASCEy4EyuLWfqQnCH/hAZA8i0QFMlUqQFos7t4ffS+AfEn4xGMHbI2AAAAAElFTkSuQmCC",
     "item/ghost_bow": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAARtJREFUOI3F0TFrwkAYxvH/lUC2LEUI6OZSwdlBh2KHYqFLFjcRCn4Ex34C134BZ7+Am4WSDAFDh9AsDgmEktLi4OZ0DiXhYkJ7nfpOB3e/h+fl4L9HANzfOlqPd9u9PPdGfgq8t1pkmXaBmo02vW6fJIv5+HonSl1p/IQOx6xAfugRpS5R6qrvRCXAMm3pDCckWUwQvZSQZdrCGU4AZJLF4vl1hVGHH58eCDYx49mKTmsget0+AMv1AkAu1wuRm0oDP/QINjeMZ3cAQm0wHc1LuBJwOGbwSYHVuzoMcKHW77QG3yGauBQAkO+qiysBfuj9CRcBu+1eNhttotRlOpoLXVxqoH6VLi4FJFmsXVsdAXB1eV2scP4Dv80JwKSGc/jDooEAAAAASUVORK5CYII=",
@@ -1778,21 +2416,22 @@ const data = {
     "neo:geckolib/yashar_visor_glowmask": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAZElEQVR4nGNkYGBgMN9f+Z8BDzjp2M7IQCPACLL89d33DKLKggwg2tVTESxx4dYHBpg4CIDYIADiG6gJoKgBgXspM8hyJONAh8AoGAWjYBSMglEwCkbBKBgFo2AUjIJRwDDQAADkwiEExj4TSgAAAABJRU5ErkJggg==",
     "entity/yasharium_spell/circle": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAA9hJREFUWIWVVz1o21oU/q5sCgITgw3GMQ+CRj9SMBF06VBKqIqwFxsyZQl0zlBIhkKhiyFDDBkyG7JkMtSLhSEQQqbCAwWDDW80XWxjkGlDQIvT28E+ytW1ZMnf4h+de/50zvnOZdgQmmVy8bfTmnrfk7tZzE5u2Cb6YglnGoZndD5wcHG2g87IDZTtTV6+D8vdSP1rBTTL5F/3VJ+xSkFFWX0Ny+3j9PoJ84EDLKOfDxzsH+dQKaj4/OUnkrtZAFibldAHmYbBzw9TnrHPX356zx6v7MBzlKl37xM+h+sPbmg2QhWJ0ZxeP0VGImLrSOcAkD3I4cfbN7DcfqgTK3+Ixm8vp2sjjgJlkV5hbxJRF5mGwbeOdF61TU5RhKFqL7qhOa6tlSO9zXGNV22Ty13ERCEx8qio5QJt6+srPtMwONWGmAmFBNLFBC7OdnB7OfWqdx1KeeDT9ncWZLxqm1zOzOzkht3fPaNSUH2zA1gWTXNc45Nf31YOUqrpMw5Ih6xLs0w++fWNa9bLq0jSw87IRX3yH37//+wz3ta7rDmucYo2DsKGlNOawtrro5R/GViKLCC2GhmvPwQrDELVNnlvsviUnX68shm1NCGpWSZfeScCSAllI8oBkhlGyJXywO+GwZlmmbyUB+7vniMHzTrZTMPg6eKiyqM4YOtI59RtCpbjMg7IeLqY8BEUtbBYP4SoeaF83VuQy/lhauWgfKitd1m6mIDTmmI+cJBpGFyzTD4fOEjuZpEuJnzRV22TVwoqNGu1HrAkMOX0+sljNhGVgopP29+ZZplcbMFhuctoTswHDpzWFH/GrvdMdrgzWnCAGAydPz9MQZkPHHRGrkerhM7IRXNc48Nyl8nFNzu5YcndrGf41Yd/QuuHzsoZIFr35oA8/dp6l7WDNApOpD7+y/+MXcyuNtuCKEAU+lDEdIqFFRfKdrwCJmwd6fz8MIXbyynqDy6U2ckN602A/ePcprahbKuxeENE9iCHsvoa2YMchuUu803Cd+8TkGmYijCojR6vbCa/e6LdIPlMw+BOawrL7XuE5DlAy4eMUv6lmmUEEVRn5KKtd1n9wQ3s/f3jnI8rFEjtc3G246uFSkH15rsM4gr5v6pt8mF51WnqtN4kYMvSLDOUkoNA2w2lPOi5qCfTMLxNK7TYRYVxOiLurkCrXpDxlf4lwgHiEVQUiCcQcnMKVC46QcW5ybUr6E4Rdj5UoegE4f5uwXZhjojRyjeksDORvC1fuToj11tciQUJtPWSHHXOuv0gVkppBaeUhu188iyJc6HZuMDENGM5WkXEuRGL+Atgp4tlyrPt7gAAAABJRU5ErkJggg==",
     "block/polished_yasharite": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAbNJREFUOI11k82Ko0AUhb+OloixIEESaILZZNGQ7Qz9EMPAvHjWgTRkMxIaFIl0GSmqKHoW0Yp2MxeEKj3355xzfVr/+f0plhIhI6J1xtcwZY1Vhvnu2Z+HsFdFKJYSXVTYTtNxhvXCA1yrifMVQkbczu/oovJ3qwyu1YRCRtg0RvQfAKwy6KLyXUACEHQaeyqwoyZhtM7oDmcseKA9FZDEk1EBXBITdBrKBpfEuOaD0KPKBt3qO6DvBuCAII1xrUbuN0TrjObwRgC45oPZUJkeONGgfz9oYZXBlDViKR8UTFkT9BroovJFXDudZKBhT83DoltLaJVBLCXz3bNXd+zCmOI4XBLDFWZCRthTMfFYyIhkmxF02tMYkoZniNmwPN3hjC4qv1Dd39rrMU6S+w1yvyHOV/cCpqwRL7kHWGVoDm+TsYM0vmsDqOMFq4zXJPzquy6qh4XJI1EspddkjAkH3uOkia1Ass2wynzHmPS+BwDJzx2LX6/E+Yqguy+UazXJNvM/mXjJfbOg072NV+XFup3f8feevzpe4Hjx00yoGcPT4sfr53gxAJinj/P/Yp4C8A/c+vvn9xxYPAAAAABJRU5ErkJggg==",
-    "block/yasharite_bricks": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAeVJREFUOI1lkr9r21AQxz9Cz0JYErYwMhjXgWIowUO7pNCxQ8dCx9Ktf0D/rc7tVDoG2ql4ymCagDvEVQMKiuTIEuKJhzroh6Xkpnt37773vbuvNv/4obSWM0p3xGDs8NCKOEGL9oinT1q/sfjbL4S1nCGDEIKQ/XUIgDrkAOi2ycCtQbc3FWCUALRxUbojsvVVi9oUO6s5xnRC6Y7Qoj3x+orx2TNK9xQt2hOeX6CkRGjRnoHrtMh6VgEkGx8HMAAZhAxPJgRff2IYRtVpaFYMAKzljHRbzxzEqDqZbHzY+Oi2CUF8LJ6O0YMYBWjTd2/Lh4tr5+7M3Iyn22b7ln8DBEH8ePMdFo3pWY4OqG4wPSBkdAeW3QsCEPVBVfNHyt4/4X1637tt14LP37Fevah2dnZajVdrpYgT7r78QBSXf0g2PubCo7jcoYZmewmAfHfL5PVz0vXvXsxceJgLD5Fdh5gLD2s5Q7x52SJXdG3MhUd4ftFj5qzmrS+oN51uwQI0wFx4Fc0sx1rO2q4Ns6xWLIAYnkxINj4D1yHd3vTOJqV81F0NTehIXRSJxFnNe6iNnEkPKOgLqJNXhxyR724panG0hYCK73tMDMOg0YzeYSRUfI/y/x0jln3UAsd7y5SjXjr5/6ud7qWi+TLfAAAAAElFTkSuQmCC",
+    "block/yasharite_bricks": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADqSURBVDhPnVO9CsJgDMwjFIQuLk4iroWC4KZjobOTvoCLr+CDf3Lpd+G+tJPDlaRJLj/X2v71KMfv5y/0l2sxGIf309HPk2N3uztgo4GCOW6TgC+1GIRNt3lqfOR0w7gQKDNYASXhhCjQeBCQhGNxCl2FhY7qO4GOr/vlnbme+guBMgtWU2y8707nYniAKQB/C5ojeXGDLSCBq+QYlTBcF4YekOOCAL4eGWA+4EfMHWLHYYwCBWUFQgUlUUnp62SqRLNClg0TaOesghOgSP8D6u0r1OvnzkpiZMqBkKrKlr8TwlbaZz/HUvwH5lSzUvqBcP0AAAAASUVORK5CYII=",
     "item/gravitium": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAOpJREFUOI3dkbFqwlAUhj+ri4KDSkrhKgpZfAUn8RF8gD5L7UO0OHXpJohT1zo4uGWNS8BiLsgNWNqIt0HwdlALYkwz+4+Hc77/5/xw3WpW2qZZaZukndylQwBh2QCEkTIAcu1mUgEAup17AD6Wc6DFzJ/G7mXj3IVl0x88UMyXUItPxG2N6Ae+NkFPb78fExOEkUIG4IznvA3fGY1fEZaNDLz0PwB4fnrBcSd/wDBS6QHCsqnfNQBw3MkhAWgd/g+QazeDz0l1MvBQ2mO18c9aOBsAlAtVA5C/KQKgd3vnOECiyoWqOcKuWL9SW1lYD8pBOAAAAABJRU5ErkJggg==",
     "entity/projectiles/ghost_arrow": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAGvmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNi4wLWMwMDIgNzkuMTY0NDg4LCAyMDIwLzA3LzEwLTIyOjA2OjUzICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjIuMCAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDI1LTEwLTEyVDE3OjQ5OjA5KzAzOjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyNS0xMC0zMVQxNzo1ODoxNyswMzowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyNS0xMC0zMVQxNzo1ODoxNyswMzowMCIgZGM6Zm9ybWF0PSJpbWFnZS9wbmciIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiIHBob3Rvc2hvcDpJQ0NQcm9maWxlPSJzUkdCIElFQzYxOTY2LTIuMSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDpkNzcwYzc2OS02YzU0LWU2NDktOTE4Mi03NzhlOTQ5OGUxYmQiIHhtcE1NOkRvY3VtZW50SUQ9ImFkb2JlOmRvY2lkOnBob3Rvc2hvcDoyZDkyMjVhZS03MGRiLTkwNDEtYjgxZS05ODdhNWZlZmVlMWUiIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo4NjY3ZDFjNy02ZTNjLTM4NDAtYjc0ZS0wOGQ2NjMwOWEyNzYiPiA8eG1wTU06SGlzdG9yeT4gPHJkZjpTZXE+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJjcmVhdGVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjg2NjdkMWM3LTZlM2MtMzg0MC1iNzRlLTA4ZDY2MzA5YTI3NiIgc3RFdnQ6d2hlbj0iMjAyNS0xMC0xMlQxNzo0OTowOSswMzowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIyLjAgKFdpbmRvd3MpIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDo3MzI2NjNkMS1iMmFhLTViNDItYjZhNy1jZTczZTYzNWIyOTIiIHN0RXZ0OndoZW49IjIwMjUtMTAtMjhUMjI6NDk6MzcrMDM6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMi4wIChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6ZDc3MGM3NjktNmM1NC1lNjQ5LTkxODItNzc4ZTk0OThlMWJkIiBzdEV2dDp3aGVuPSIyMDI1LTEwLTMxVDE3OjU4OjE3KzAzOjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjIuMCAoV2luZG93cykiIHN0RXZ0OmNoYW5nZWQ9Ii8iLz4gPC9yZGY6U2VxPiA8L3htcE1NOkhpc3Rvcnk+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+EWTn0QAAAOxJREFUWIXtkjEOAUEUhr+3cQQJ0XAGN7DtlusESlxAoXIFVLI32HLbLRVqB6AREnd4CkZYhE0MzfubmfnnvZlv3jwZdRcaxSFZmgs/VBSHmqU5ASBZmhPFoZZJvo0vrj+9HJDKar1UgO1+Q3/Q0yzN3fwuyfmH4w6A8bQHnC9td1pMhgmr9VJr1QbNeosoDu/y57Pk6s9niTtHZdRdAJT6BvdaF19cl6mA/LsHXAUAFChCPPO+quCG6GHzmecD4NrBl1FfeN4AxP3/ZZQXnhf9vQdE1Vt1P1LwPsQADMAADMAADMAADMAADMCvTupAe30uJ4i8AAAAAElFTkSuQmCC",
-    "entity/gravitium_spell/burst": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC2klEQVR4nL1XPWgUQRSeWa4yCELQRgiizRWpDKQIgZAEbLRQtLFIkZAyaCmCcBwIwdKQMsTCwiaihTZCDEJIEYiVxTUJQQhI5CAgudIN3yTf8nbyZnaW/Hxw7N7u2/fmffP+xpqamGzO5PL/3t/t4r6v76rZ+v3F1tHXSBEaGniQS4NLi+/M14/fT56MlGSvXblRyK52lisXY6u8bbdeCWPG3H88Ye6O3zI/13bN8xfPzOHhv8J73D8an3Iys3PT7hkQY8XGvH77ZqEwBoVEp/vDxpi6N/ywtOBW+3USGyVFzf6x/OWTpXz9w06O/3IbqoBv8QODvT//nQ4/dgjrP4AhUvlp7X3U4yqQRW7h5q+NOBNDwnNcY8ohgyu8S1kI5PCNz0QW8rzKa3gDpfCOiwkBQYiABYYHR06lsgMeQiE8T9lvGtWMM3ZCTJxit9k/5l4wYFINhUAdvi4GJa5kocGXoLLV3jAHvf2S8fmVWQtFo09vJweirBsSKGJIaWwDtrBALPBiKaSBgRZiDNsgg7GBG1nPfdBzslG1AMqsdpajcmDhoLefu32B8jqF5qyQjGcslxeFynqxHon+lCJTZVyLITLgWGdu+ltA47GASl2E1CcD0T0LZcB5MBACnQbzRR1wvbtbjub5FXNhOK4VEybj0IA+cBmZAKbRIdFvMCdkaBSoSmhCl4Gb1++4IQdXtOaiG3KS8WOBQZgaD2y7oWbEcszil/Elhw+tYiEetPquZQfkIA96tUWAabVXNL0RzPco1A80I6EOShvReaCnFCUNVMQFau+13I/OG5NC4VmHEm3U04xbbRHYd+Db5ufaJx3NuDw7+Poy/wOkBocFZkXqmCaNcjuR8yHjgHo0OxmdHRNefXCLCLFCb/FjpeMJKfSNjXkCz/0jFxQjZfmclVSeiChHJmNngUZsAW407x7HBc+E8CoE1pI6B5raASaDCkBJlah1BjTGHAH8KnVoHTpAUAAAAABJRU5ErkJggg=="
+    "entity/gravitium_spell/burst": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC2klEQVR4nL1XPWgUQRSeWa4yCELQRgiizRWpDKQIgZAEbLRQtLFIkZAyaCmCcBwIwdKQMsTCwiaihTZCDEJIEYiVxTUJQQhI5CAgudIN3yTf8nbyZnaW/Hxw7N7u2/fmffP+xpqamGzO5PL/3t/t4r6v76rZ+v3F1tHXSBEaGniQS4NLi+/M14/fT56MlGSvXblRyK52lisXY6u8bbdeCWPG3H88Ye6O3zI/13bN8xfPzOHhv8J73D8an3Iys3PT7hkQY8XGvH77ZqEwBoVEp/vDxpi6N/ywtOBW+3USGyVFzf6x/OWTpXz9w06O/3IbqoBv8QODvT//nQ4/dgjrP4AhUvlp7X3U4yqQRW7h5q+NOBNDwnNcY8ohgyu8S1kI5PCNz0QW8rzKa3gDpfCOiwkBQYiABYYHR06lsgMeQiE8T9lvGtWMM3ZCTJxit9k/5l4wYFINhUAdvi4GJa5kocGXoLLV3jAHvf2S8fmVWQtFo09vJweirBsSKGJIaWwDtrBALPBiKaSBgRZiDNsgg7GBG1nPfdBzslG1AMqsdpajcmDhoLefu32B8jqF5qyQjGcslxeFynqxHon+lCJTZVyLITLgWGdu+ltA47GASl2E1CcD0T0LZcB5MBACnQbzRR1wvbtbjub5FXNhOK4VEybj0IA+cBmZAKbRIdFvMCdkaBSoSmhCl4Gb1++4IQdXtOaiG3KS8WOBQZgaD2y7oWbEcszil/Elhw+tYiEetPquZQfkIA96tUWAabVXNL0RzPco1A80I6EOShvReaCnFCUNVMQFau+13I/OG5NC4VmHEm3U04xbbRHYd+Db5ufaJx3NuDw7+Poy/wOkBocFZkXqmCaNcjuR8yHjgHo0OxmdHRNefXCLCLFCb/FjpeMJKfSNjXkCz/0jFxQjZfmclVSeiChHJmNngUZsAW407x7HBc+E8CoE1pI6B5raASaDCkBJlah1BjTGHAH8KnVoHTpAUAAAAABJRU5ErkJggg==",
+    "item/ghost_arrow": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAJtJREFUOI1jYBhyIMqm5v+3F//+O2sk/WdgYGBgIUVjVnYSAwMDA0NKSB1cnIlYA16+ecaQkpMIZ++9MY+RJAOevr7L8Or7XYZpU+cRqwUBNITt/wtxyfxnYGBggPmdLM0U2TxENM+r3fu/MmQOSZrh0Tivdu//29fvM6hqKjIoihiQbDmDsZzP/3m1e/8by/mQ52+YIWRrJhcAAIO/P+ke4QMhAAAAAElFTkSuQmCC"
   },
   "branch": "dev/accessories-and-spells",
   "sha": "92bdc4b",
   "counts": {
-    "block": 40,
-    "item": 50,
+    "block": 52,
+    "item": 62,
     "effect": 3,
     "entity": 13,
     "biome": 5
   },
-  "recipeCount": 39,
+  "recipeCount": 63,
   "rest": {
     "Yapılandırılmış oluşum": [
       "calcite_blob",

@@ -1,6 +1,10 @@
 package net.trique.chromacore.entity;
 
-import net.minecraft.core.UUIDUtil;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Deque;
+import java.util.List;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -11,38 +15,26 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.trique.chromacore.registry.ModEntities;
 import net.trique.chromacore.registry.ModMobEffects;
 import net.trique.chromacore.registry.ModSounds;
+import net.trique.chromacore.util.HandPosition;
 import org.jspecify.annotations.Nullable;
-
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.Deque;
-import java.util.List;
-import java.util.UUID;
-
-import static net.trique.chromacore.entity.PhoenixSpellTimeline.*;
 
 /**
  * The Phoenix Wand spell. The moment it is cast the caster gets Phoenix and every friend within
- * {@link PhoenixSpellTimeline#EFFECT_RADIUS} blocks (players and every mob that is not a monster) is listed,
+ * {@link #EFFECT_RADIUS} blocks (players and every mob that is not a monster) is listed,
  * nearest first. A spinning sigil flies from the wand to each target, with the next launch triggered at
  * the previous flight's halfway point. It gives the target Phoenix on arrival. The spell ends after the
  * last sigil lands.
@@ -50,10 +42,8 @@ import static net.trique.chromacore.entity.PhoenixSpellTimeline.*;
  * While it runs, a phoenix circle and flame cross spin under the caster's feet (it follows them), popping in at
  * the cast and shrinking away at the end. Its age comes from the synced start time.
  */
-public class PhoenixSpellEntity extends Entity {
+public class PhoenixSpellEntity extends SpellEntity {
 
-    private static final EntityDataAccessor<Long> START_TIME =
-            SynchedEntityData.defineId(PhoenixSpellEntity.class, EntityDataSerializers.LONG);
     /** Game time the spell finished (-1 while it runs): the circle shrinks away from then. */
     private static final EntityDataAccessor<Long> END_TIME =
             SynchedEntityData.defineId(PhoenixSpellEntity.class, EntityDataSerializers.LONG);
@@ -65,10 +55,13 @@ public class PhoenixSpellEntity extends Entity {
     /** Phoenix palette, darkest to lightest, taken from the circle texture. */
     public static final int[] PALETTE = {0x6D1402, 0x9F2004, 0xCC3E08, 0xF26A1F, 0xFEC15C, 0xFCE7BD};
 
+    /** Friends within this many blocks of the caster get a sigil. */
+    private static final double EFFECT_RADIUS = 17.0;
+    /** Phoenix (rebirth) lasts 30 seconds. */
+    static final int EFFECT_TICKS = 20 * 30;
     /** Ticks the circle takes to shrink away once the spell is over. */
     public static final int OUTRO_TICKS = 10;
 
-    private @Nullable UUID ownerId;
     /** Server: friends still waiting for their sigil, nearest first. */
     private final Deque<LivingEntity> queue = new ArrayDeque<>();
     private final List<PhoenixBoltEntity> inFlight = new ArrayList<>();
@@ -79,16 +72,13 @@ public class PhoenixSpellEntity extends Entity {
 
     public PhoenixSpellEntity(EntityType<? extends PhoenixSpellEntity> type, Level level) {
         super(type, level);
-        this.noPhysics = true;
-        this.setNoGravity(true);
     }
 
     public static void cast(ServerLevel level, LivingEntity caster) {
         PhoenixSpellEntity spell = new PhoenixSpellEntity(ModEntities.PHOENIX_SPELL.get(), level);
         spell.snapTo(caster.getX(), caster.getY(), caster.getZ(), caster.getYRot(), 0.0F);
-        spell.ownerId = caster.getUUID();
         spell.castingHand = caster.getUsedItemHand();
-        spell.entityData.set(START_TIME, level.getGameTime());
+        spell.startSpell();
         spell.entityData.set(OWNER, caster.getId());
 
         // the caster first, at once; then everyone else, nearest first
@@ -121,18 +111,10 @@ public class PhoenixSpellEntity extends Entity {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(START_TIME, -1L);
+        super.defineSynchedData(builder);
         builder.define(END_TIME, -1L);
         builder.define(OWNER, -1);
         builder.define(LAST_DISPATCH, -1L);
-    }
-
-    public float getSpellAge(float partialTicks) {
-        long start = this.entityData.get(START_TIME);
-        if (start < 0L) {
-            return this.tickCount + partialTicks;
-        }
-        return (float) (this.level().getGameTime() - start) + partialTicks;
     }
 
     /** Ticks since the spell finished (negative while it runs). */
@@ -210,14 +192,7 @@ public class PhoenixSpellEntity extends Entity {
 
     /** Roughly where the wand's tip is: in front of the caster, on the side of the hand holding it. */
     private static Vec3 wandTip(LivingEntity caster, InteractionHand hand) {
-        Vec3 look = caster.getLookAngle();
-        Vec3 right = look.cross(new Vec3(0.0, 1.0, 0.0));
-        right = right.lengthSqr() < 1.0E-4 ? new Vec3(1.0, 0.0, 0.0) : right.normalize();
-        boolean rightHand = (hand == InteractionHand.MAIN_HAND) == (caster.getMainArm() == HumanoidArm.RIGHT);
-        return caster.getEyePosition()
-                .add(look.scale(0.8))
-                .add(right.scale(rightHand ? 0.35 : -0.35))
-                .add(0.0, -0.25, 0.0);
+        return HandPosition.fromEyes(caster, 0.8, 0.35 * HandPosition.side(caster, hand), 0.0).add(0.0, -0.25, 0.0);
     }
 
     // ---------------------------------------------------------------- client
@@ -237,42 +212,13 @@ public class PhoenixSpellEntity extends Entity {
         for (int i = 0; i < 30; i++) {
             double a = random.nextDouble() * Mth.TWO_PI;
             double r = random.nextDouble() * 1.5;
-            level.addParticle(new DustParticleOptions(PALETTE[2 + random.nextInt(PALETTE.length - 2)], 1.5F),
+            level.addParticle(new DustParticleOptions(brightColor(PALETTE, random), 1.5F),
                     x + Math.cos(a) * r, y + 0.2 + random.nextDouble() * 2.0, z + Math.sin(a) * r, 0.0, 0.1, 0.0);
         }
-    }
-
-    // ---------------------------------------------------------------- misc entity behaviour
-
-    @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
-        return false;
-    }
-
-    @Override
-    public boolean isPickable() {
-        return false;
-    }
-
-    @Override
-    public boolean shouldBeSaved() {
-        return false;
     }
 
     @Override
     public boolean shouldRenderAtSqrDistance(double distanceSqr) {
         return distanceSqr < 128.0 * 128.0;
-    }
-
-    @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-        this.ownerId = input.read("Owner", UUIDUtil.CODEC).orElse(null);
-    }
-
-    @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
-        if (this.ownerId != null) {
-            output.store("Owner", UUIDUtil.CODEC, this.ownerId);
-        }
     }
 }

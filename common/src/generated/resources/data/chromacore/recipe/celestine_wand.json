@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "chromacore:celestine_shard",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " C",
+    "S "
+  ],
+  "result": {
+    "id": "chromacore:celestine_wand"
+  }
+}

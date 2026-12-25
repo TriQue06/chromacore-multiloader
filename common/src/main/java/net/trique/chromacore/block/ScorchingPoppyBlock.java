@@ -2,10 +2,10 @@ package net.trique.chromacore.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.BlockGetter;
 
 /** Scorching Caves flower. Grows only on scorchstone; its bloom glows. */
 public class ScorchingPoppyBlock extends FlowerBlock {

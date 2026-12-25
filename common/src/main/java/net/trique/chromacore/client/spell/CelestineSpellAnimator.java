@@ -1,8 +1,8 @@
 package net.trique.chromacore.client.spell;
 
-import net.minecraft.util.Mth;
-
 import java.util.List;
+import net.minecraft.util.Mth;
+import net.trique.chromacore.util.Easing;
 
 import static net.trique.chromacore.entity.CelestineSpellTimeline.*;
 
@@ -33,15 +33,15 @@ public final class CelestineSpellAnimator {
         if (a >= SURGE) {
             return;
         }
-        float fade = smoothstep(44.0F, 62.0F, a);
-        float appear = clamp01(a / 5.0F);
-        float grow = easeOutBack(progress(a, 0.0F, 14.0F), 1.6F);
+        float fade = Easing.smoothstep(44.0F, 62.0F, a);
+        float appear = Mth.clamp(a / 5.0F, 0.0F, 1.0F);
+        float grow = Easing.outBack(Easing.progress(a, 0.0F, 14.0F), 1.6F);
         float breathe = 1.0F + 0.02F * Mth.sin(a * 0.35F);
 
         // faint, larger echo turning the other way, a little above the veil
-        float echoIn = progress(a, 6.0F, 20.0F);
+        float echoIn = Easing.progress(a, 6.0F, 20.0F);
         if (echoIn > 0.0F) {
-            out.add(new Layer(Texture.RUNES, VEIL_Y + 0.3F, 30.0F * easeOutCubic(echoIn) * (1.0F + 0.1F * fade),
+            out.add(new Layer(Texture.RUNES, VEIL_Y + 0.3F, 30.0F * Easing.outCubic(echoIn) * (1.0F + 0.1F * fade),
                     -1.0F * a, 0.35F * echoIn * (1.0F - fade)));
         }
         // the veil itself: grows in, turns slowly, then dies out while drifting outward
@@ -57,16 +57,16 @@ public final class CelestineSpellAnimator {
         }
 
         // shockwave of the circle bursting in
-        float wave = progress(a, SURGE, SURGE + 12.0F);
+        float wave = Easing.progress(a, SURGE, SURGE + 12.0F);
         if (wave < 1.0F) {
-            out.add(new Layer(Texture.CIRCLE, CIRCLE_Y + 0.12F, CIRCLE_SIZE * (1.0F + 1.1F * easeOutCubic(wave)),
+            out.add(new Layer(Texture.CIRCLE, CIRCLE_Y + 0.12F, CIRCLE_SIZE * (1.0F + 1.1F * Easing.outCubic(wave)),
                     -circleAngle(a) * 0.25F, 0.8F * (1.0F - wave)));
         }
 
         // crown above the circle
         if (a >= 72.0F) {
-            float pop = easeOutBack(progress(a, 72.0F, 82.0F), 2.0F);
-            float out1 = easeInBack(progress(a, 146.0F, 154.0F), 1.7F);
+            float pop = Easing.outBack(Easing.progress(a, 72.0F, 82.0F), 2.0F);
+            float out1 = Easing.inBack(Easing.progress(a, 146.0F, 154.0F), 1.7F);
             float size = CROWN_SIZE * pop * (1.0F - out1);
             if (size > 0.01F) {
                 out.add(new Layer(Texture.RUNES, CROWN_Y + 0.25F * Mth.sin(a * 0.12F), size, ringAngle(a, 72.0F, 1.0F), 1.0F));
@@ -74,8 +74,8 @@ public final class CelestineSpellAnimator {
         }
         // root on the ground
         if (a >= 76.0F) {
-            float pop = easeOutBack(progress(a, 76.0F, 86.0F), 2.0F);
-            float out1 = easeInBack(progress(a, 148.0F, 156.0F), 1.7F);
+            float pop = Easing.outBack(Easing.progress(a, 76.0F, 86.0F), 2.0F);
+            float out1 = Easing.inBack(Easing.progress(a, 148.0F, 156.0F), 1.7F);
             float size = ROOT_SIZE * pop * (1.0F - out1);
             if (size > 0.01F) {
                 out.add(new Layer(Texture.RUNES, ROOT_Y, size, ringAngle(a, 76.0F, -1.0F), 1.0F));
@@ -83,25 +83,25 @@ public final class CelestineSpellAnimator {
         }
 
         // the main circle: pops in with overshoot, pulses on every music beat, spins ever faster
-        float pop = easeOutBack(progress(a, SURGE, SURGE + 9.0F), 2.2F);
+        float pop = Easing.outBack(Easing.progress(a, SURGE, SURGE + 9.0F), 2.2F);
         float beatPhase = (a - SURGE) % 8.0F;
         float pulse = 1.0F + 0.045F * (float) Math.exp(-beatPhase / 2.0F);
-        float collapse = easeInBack(progress(a, RELEASE, RELEASE + 8.0F), 1.7F);
+        float collapse = Easing.inBack(Easing.progress(a, RELEASE, RELEASE + 8.0F), 1.7F);
         float size = CIRCLE_SIZE * pop * pulse * (1.0F - collapse);
         if (size > 0.01F) {
             float angle = circleAngle(a);
             // motion-blur trails, slightly below, lagging behind the spin
             for (int k = 3; k >= 1; k--) {
-                float lag = 7.0F * k * (0.6F + 0.4F * progress(a, SURGE, RELEASE));
+                float lag = 7.0F * k * (0.6F + 0.4F * Easing.progress(a, SURGE, RELEASE));
                 out.add(new Layer(Texture.CIRCLE, CIRCLE_Y - 0.02F * k, size, angle - lag, 0.55F / (k + 0.4F)));
             }
             out.add(new Layer(Texture.CIRCLE, CIRCLE_Y, size, angle, 1.0F));
         }
 
         // release shockwave
-        float release = progress(a, RELEASE, RELEASE + 12.0F);
+        float release = Easing.progress(a, RELEASE, RELEASE + 12.0F);
         if (a >= RELEASE && release < 1.0F) {
-            out.add(new Layer(Texture.CIRCLE, CIRCLE_Y + 0.12F, 8.0F + 72.0F * easeOutCubic(release),
+            out.add(new Layer(Texture.CIRCLE, CIRCLE_Y + 0.12F, 8.0F + 72.0F * Easing.outCubic(release),
                     circleAngle(a) * 0.5F, 0.9F * (1.0F - release)));
         }
     }
@@ -113,7 +113,7 @@ public final class CelestineSpellAnimator {
             return;
         }
         float s = a - (RELEASE + 4);
-        float alpha = 0.55F * smoothstep(RELEASE + 4, RELEASE + 20, a) * (1.0F - smoothstep(210.0F, END - 2, a));
+        float alpha = 0.55F * Easing.smoothstep(RELEASE + 4, RELEASE + 20, a) * (1.0F - Easing.smoothstep(210.0F, END - 2, a));
         if (alpha > 0.0F) {
             out.add(new Layer(Texture.RUNES, AFTERGLOW_Y, 14.0F + 5.0F * (s / (END - RELEASE)), 0.6F * s, alpha));
         }

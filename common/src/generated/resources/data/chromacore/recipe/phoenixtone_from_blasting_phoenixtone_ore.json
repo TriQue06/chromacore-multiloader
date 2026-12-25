@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "group": "phoenixtone",
+  "ingredient": "chromacore:phoenixtone_ore",
+  "result": {
+    "id": "chromacore:phoenixtone"
+  }
+}

@@ -1,14 +1,15 @@
 package net.trique.chromacore.registry;
 
 import com.mojang.serialization.MapCodec;
+import java.util.function.Supplier;
+import net.minecraft.world.level.levelgen.feature.OreFeature;
 import net.trique.chromacore.platform.Services;
+import net.trique.chromacore.worldgen.GleamingVinesFeature;
 import net.trique.chromacore.worldgen.LargeCelestineFeature;
 import net.trique.chromacore.worldgen.LargeGravitiumFeature;
 import net.trique.chromacore.worldgen.PurpleMushroomTreeFeature;
 import net.trique.chromacore.worldgen.ScorchingVinesFeature;
-import net.trique.chromacore.worldgen.GleamingVinesFeature;
-
-import java.util.function.Supplier;
+import net.trique.chromacore.worldgen.YashariumOreFeature;
 
 public class ModFeatures {
 
@@ -27,8 +28,8 @@ public class ModFeatures {
     public static final Supplier<MapCodec<PurpleMushroomTreeFeature>> PURPLE_MUSHROOM_TREE = Services.REGISTRY.registerFeatureType(
             "purple_mushroom_tree", () -> PurpleMushroomTreeFeature.CODEC);
 
-    public static final Supplier<MapCodec<net.minecraft.world.level.levelgen.feature.OreFeature>> YASHARIUM_ORE = Services.REGISTRY.registerFeatureType(
-            "yasharium_ore", () -> net.trique.chromacore.worldgen.YashariumOreFeature.CODEC);
+    public static final Supplier<MapCodec<OreFeature>> YASHARIUM_ORE = Services.REGISTRY.registerFeatureType(
+            "yasharium_ore", () -> YashariumOreFeature.CODEC);
 
     public static void init() {
     }

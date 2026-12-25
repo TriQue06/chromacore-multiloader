@@ -1,4 +1,12 @@
-// 26.3	2026-10-24T15:01:10.5369778	chromacore-global/Tags for minecraft:item mod id chromacore
-711a635c89ae548a1c40ea506bf3a8a85e1df5f2 data/minecraft/tags/item/slabs.json
-b6fd8d34931feca51b4a7f5b078416b005f22578 data/minecraft/tags/item/stairs.json
-f0623af5718349b007193b5d828d503871612799 data/minecraft/tags/item/walls.json
+// 26.3	2026-12-25T20:05:53.8543408	chromacore-global/Tags for minecraft:item mod id chromacore
+c1726bc906929b62404c83ed337b608d01d72214 data/c/tags/item/ores.json
+2defbea9bd5cbabe4020c0290190e3e8d1ae7953 data/minecraft/tags/item/arrows.json
+d557391d3facb34a90e14fa8f57cf4e4d3ed1c8e data/minecraft/tags/item/bee_food.json
+585eaab432d9f63802cb2e0cd54a4894c59b30b5 data/minecraft/tags/item/enchantable/bow.json
+ee9ba6d1cc802d5520d3706eebf219e6ede25ab4 data/minecraft/tags/item/enchantable/durability.json
+58f5cd8d2ccc1ab11139e4342f4ff4aebb784e1b data/minecraft/tags/item/enchantable/melee_weapon.json
+c1726bc906929b62404c83ed337b608d01d72214 data/minecraft/tags/item/ores.json
+84542eb998be2bfb569b6fbedc8cc6543c3e807c data/minecraft/tags/item/slabs.json
+d557391d3facb34a90e14fa8f57cf4e4d3ed1c8e data/minecraft/tags/item/small_flowers.json
+a4e4016b461c5b29446d6e3db062c833a2848074 data/minecraft/tags/item/stairs.json
+976679f0d0c18933d2abc1044cc2b21baa41f8ed data/minecraft/tags/item/walls.json

@@ -3,21 +3,14 @@ package net.trique.chromacore.entity;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.trique.chromacore.registry.ModEntities;
@@ -28,7 +21,7 @@ import net.trique.chromacore.registry.ModSounds;
  * and bursts on exactly the yasharium ore's timing. At the burst everything alive around (the
  * player who mined it included) catches fire and is thrown back a little. The animation is computed on the client from the synced start time.
  */
-public class PhoenixOreBurstEntity extends Entity {
+public class PhoenixOreBurstEntity extends SpellEntity {
 
     public static final int BUILD_TICKS = 6;
     public static final int BURST_TICKS = 24;
@@ -38,41 +31,24 @@ public class PhoenixOreBurstEntity extends Entity {
     private static final double PUSH = 0.8;
     private static final double LIFT = 0.35;
 
-    private static final EntityDataAccessor<Long> START_TIME = SynchedEntityData.defineId(PhoenixOreBurstEntity.class, EntityDataSerializers.LONG);
-
     private boolean burst;
     private boolean clientBurst;
 
     public PhoenixOreBurstEntity(EntityType<? extends PhoenixOreBurstEntity> type, Level level) {
         super(type, level);
-        this.noPhysics = true;
-        this.setNoGravity(true);
     }
 
     public static void spawn(ServerLevel level, Vec3 center) {
         PhoenixOreBurstEntity burst = new PhoenixOreBurstEntity(ModEntities.PHOENIX_ORE_BURST.get(), level);
         burst.snapTo(center.x, center.y, center.z, level.getRandom().nextFloat() * 360.0F, 0.0F);
-        burst.entityData.set(START_TIME, level.getGameTime());
+        burst.startSpell();
         level.addFreshEntity(burst);
-    }
-
-    @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(START_TIME, -1L);
-    }
-
-    public float getBurstAge(float partialTicks) {
-        long start = this.entityData.get(START_TIME);
-        if (start < 0L) {
-            return this.tickCount + partialTicks;
-        }
-        return (float) (this.level().getGameTime() - start) + partialTicks;
     }
 
     @Override
     public void tick() {
         super.tick();
-        float age = this.getBurstAge(0.0F);
+        float age = this.getSpellAge(0.0F);
         if (this.level() instanceof ServerLevel server) {
             if (!this.burst && age >= BUILD_TICKS) {
                 this.burst = true;
@@ -123,7 +99,7 @@ public class PhoenixOreBurstEntity extends Entity {
         for (int i = 0; i < 28; i++) {
             double a = random.nextDouble() * Mth.TWO_PI;
             double speed = 0.6 * (0.4 + random.nextDouble() * 0.6);
-            int color = palette[2 + random.nextInt(palette.length - 2)];
+            int color = brightColor(palette, random);
             this.particle(new DustParticleOptions(color, 1.4F + random.nextFloat()), x, y, z, Math.cos(a) * speed, 0.05, Math.sin(a) * speed);
         }
         for (int i = 0; i < 24; i++) {
@@ -137,30 +113,7 @@ public class PhoenixOreBurstEntity extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
-        return false;
-    }
-
-    @Override
-    public boolean isPickable() {
-        return false;
-    }
-
-    @Override
-    public boolean shouldBeSaved() {
-        return false;
-    }
-
-    @Override
     public boolean shouldRenderAtSqrDistance(double distanceSqr) {
         return distanceSqr < 128.0 * 128.0;
-    }
-
-    @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-    }
-
-    @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
     }
 }

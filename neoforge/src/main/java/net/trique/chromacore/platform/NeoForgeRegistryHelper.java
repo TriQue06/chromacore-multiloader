@@ -1,8 +1,8 @@
 package net.trique.chromacore.platform;
 
 import com.mojang.serialization.MapCodec;
-import net.trique.chromacore.Constants;
-import net.trique.chromacore.platform.services.IRegistryHelper;
+import java.util.function.Supplier;
+import java.util.List;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
@@ -12,25 +12,16 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.neoforged.neoforge.registries.DeferredRegister;
-
-import java.util.List;
-import java.util.function.Supplier;
+import net.trique.chromacore.Constants;
+import net.trique.chromacore.item.CurioShimmerCapsuleItem;
+import net.trique.chromacore.item.CurioYasharVisorItem;
+import net.trique.chromacore.platform.services.IRegistryHelper;
 
 public class NeoForgeRegistryHelper implements IRegistryHelper {
-
-    @Override
-    public Item createShimmerCapsule(Item.Properties properties) {
-        return new net.trique.chromacore.item.CurioShimmerCapsuleItem(properties);
-    }
-
-    @Override
-    public Item createYasharVisor(Item.Properties properties) {
-        return new net.trique.chromacore.item.CurioYasharVisorItem(properties);
-    }
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Constants.MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Constants.MOD_ID);
@@ -39,6 +30,16 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
     public static final DeferredRegister<MobEffect> MOB_EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, Constants.MOD_ID);
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, Constants.MOD_ID);
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT, Constants.MOD_ID);
+
+    @Override
+    public Item createShimmerCapsule(Item.Properties properties) {
+        return new CurioShimmerCapsuleItem(properties);
+    }
+
+    @Override
+    public Item createYasharVisor(Item.Properties properties) {
+        return new CurioYasharVisorItem(properties);
+    }
 
     @Override
     public <T extends Block> Supplier<T> registerBlock(String id, Supplier<T> block) {

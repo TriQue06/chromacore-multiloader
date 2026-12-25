@@ -1,6 +1,8 @@
 package net.trique.chromacore.block;
 
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -9,25 +11,34 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.AmethystClusterBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.trique.chromacore.entity.GravitiumBurstEntity;
 import net.trique.chromacore.entity.YashariumSpellEntity;
 import net.trique.chromacore.registry.ModBlocks;
 import net.trique.chromacore.registry.ModSounds;
-
-import java.util.List;
+import org.jspecify.annotations.Nullable;
 
 /**
- * Gravitium Cluster. Charged while attached to a Block of Gravitium (see {@link BurstingClusterBlock}).
+ * Gravitium Cluster. It is charged while attached, on any face, to a Block of Gravitium; the {@code on_crystal} flag
+ * follows the block it is attached to, whether it was generated or placed by a player. On any other block it is inert.
  *
  * When a charged cluster stops existing it bursts with the shadowstep dagger's magic: a dark
  * gravitium sprite blooms out over half a second, and every living thing caught
  * in the 8x8x8 cube around it is blinked to a random spot in that area three times in a row, each
  * blink leaving a puff of shadow behind.
  */
-public class GravitiumClusterBlock extends BurstingClusterBlock {
+public class GravitiumClusterBlock extends AmethystClusterBlock {
+
+    public static final BooleanProperty ON_CRYSTAL = BooleanProperty.create("on_crystal");
 
     /** Half the side of the 8x8x8 cube the burst reaches and the blinks land in. */
     public static final double BURST_REACH = 4.0;
@@ -41,15 +52,51 @@ public class GravitiumClusterBlock extends BurstingClusterBlock {
 
     public GravitiumClusterBlock(float height, float width, Properties properties) {
         super(height, width, properties);
+        this.registerDefaultState(this.defaultBlockState().setValue(ON_CRYSTAL, false));
     }
 
     @Override
-    protected boolean isCharger(BlockState support) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(ON_CRYSTAL);
+    }
+
+    @Override
+    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockState state = super.getStateForPlacement(context);
+        if (state == null) {
+            return null;
+        }
+        BlockPos support = context.getClickedPos().relative(state.getValue(FACING).getOpposite());
+        return state.setValue(ON_CRYSTAL, isCharger(context.getLevel().getBlockState(support)));
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
+                                     Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
+        BlockState updated = super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
+        // only refresh while the cluster survives: when its support is broken it pops off still
+        // carrying on_crystal=true, so it still bursts
+        if (updated.is(this) && directionToNeighbour == state.getValue(FACING).getOpposite()) {
+            updated = updated.setValue(ON_CRYSTAL, isCharger(neighbourState));
+        }
+        return updated;
+    }
+
+    @Override
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+        if (state.getValue(ON_CRYSTAL)) {
+            burst(level, pos, state);
+        }
+    }
+
+    /** Whether {@code support} charges this cluster. */
+    private static boolean isCharger(BlockState support) {
         return support.is(ModBlocks.GRAVITIUM_BLOCK.get());
     }
 
-    @Override
-    protected void burst(ServerLevel level, BlockPos pos, BlockState state) {
+    private static void burst(ServerLevel level, BlockPos pos, BlockState state) {
         Vec3 center = Vec3.atCenterOf(pos);
         AABB area = new AABB(center, center).inflate(BURST_REACH);
         List<LivingEntity> caught = level.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive);

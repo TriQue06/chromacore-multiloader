@@ -2,12 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": "chromacore:gravitium"
+    "G": "chromacore:gravitium"
   },
   "pattern": [
-    "###",
-    "###",
-    "###"
+    "GG",
+    "GG"
   ],
   "result": {
     "id": "chromacore:gravitium_block"

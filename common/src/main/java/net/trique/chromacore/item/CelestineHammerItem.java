@@ -1,5 +1,6 @@
 package net.trique.chromacore.item;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -7,25 +8,27 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EquipmentSlotGroup;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.SwingAnimation;
+import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.trique.chromacore.entity.CelestineBlastEntity;
 import net.trique.chromacore.entity.CelestineOrbEntity;
 import net.trique.chromacore.entity.CelestineSpellEntity;
+import net.trique.chromacore.registry.ModItems;
 import net.trique.chromacore.registry.ModSounds;
+import net.trique.chromacore.util.HandPosition;
 
 /**
  * Celestine Hammer, a weapon with two uses. Both are paid in Celestine Shards from the inventory (none in creative).
@@ -38,7 +41,7 @@ import net.trique.chromacore.registry.ModSounds;
  *   paid, quakes around itself like a small orb blast centred on it, at a quarter of the orb's scale.
  *   The wielder is never thrown by their own quake.</li>
  * </ul>
- * Held like a sword; only while charging is it held like a drawn bow (see the item model).
+ * An orb or a melee hit wears it by one point. Held like a sword; only while charging is it held like a drawn bow (see the item model).
  */
 public class CelestineHammerItem extends Item {
 
@@ -57,7 +60,9 @@ public class CelestineHammerItem extends Item {
                         AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, ATTACK_SPEED - 4.0F,
                         AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                .build()));
+                .build())
+                // makes every melee hit cost one point of durability, like a sword
+                .component(DataComponents.WEAPON, new Weapon(1)));
     }
 
     @Override
@@ -66,16 +71,16 @@ public class CelestineHammerItem extends Item {
         if (!(attacker.level() instanceof ServerLevel server)) {
             return;
         }
-        if (attacker instanceof Player player && !CelestineShardItem.consumeShard(player)) {
+        if (attacker instanceof Player player && !ItemFuel.consume(player, ModItems.CELESTINE_SHARD.get())) {
             return;
         }
         Vec3 center = target.position().add(0.0, target.getBbHeight() * 0.5, 0.0);
-        CelestineBlastEntity.detonate(server, center, attacker, true, QUAKE_SCALE);
+        CelestineBlastEntity.detonate(server, center, QUAKE_SCALE, attacker);
     }
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (!CelestineShardItem.hasShard(player)) {
+        if (!ItemFuel.has(player, ModItems.CELESTINE_SHARD.get())) {
             if (!level.isClientSide()) {
                 level.playSound(null, player.getX(), player.getY(), player.getZ(),
                         SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 0.8F, 1.6F);
@@ -111,7 +116,7 @@ public class CelestineHammerItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
         if (level instanceof ServerLevel server) {
-            if (user instanceof Player player && !CelestineShardItem.consumeShard(player)) {
+            if (user instanceof Player player && !ItemFuel.consume(player, ModItems.CELESTINE_SHARD.get())) {
                 return stack;
             }
             CelestineOrbEntity.launch(server, user);
@@ -122,6 +127,7 @@ public class CelestineHammerItem extends Item {
                     player.getCooldowns().addCooldown(stack, COOLDOWN_TICKS);
                 }
                 player.awardStat(Stats.ITEM_USED.get(this));
+                stack.hurtAndBreak(1, player, player.getUsedItemHand().asEquipmentSlot());
             }
             user.swing(user.getUsedItemHand(), SwingAnimation.DEFAULT, true);
         }
@@ -131,18 +137,7 @@ public class CelestineHammerItem extends Item {
     /** Celestine light drawn in towards the drawn-back hammer head, faster as the charge fills. */
     private void chargeParticles(Level level, LivingEntity user, int ticksUsing) {
         RandomSource random = user.getRandom();
-        Vec3 look = user.getViewVector(1.0F);
-        Vec3 right = look.cross(new Vec3(0.0, 1.0, 0.0));
-        if (right.lengthSqr() < 1.0E-4) {
-            right = new Vec3(1.0, 0.0, 0.0);
-        }
-        right = right.normalize();
-        Vec3 up = right.cross(look).normalize();
-        boolean rightHand = (user.getUsedItemHand() == InteractionHand.MAIN_HAND) == (user.getMainArm() == HumanoidArm.RIGHT);
-        Vec3 head = user.getEyePosition()
-                .add(look.scale(0.75))
-                .add(right.scale(rightHand ? 0.2 : -0.2))
-                .add(up.scale(-0.1));
+        Vec3 head = HandPosition.fromEyes(user, 0.75, 0.2 * HandPosition.side(user, user.getUsedItemHand()), -0.1);
         float charge = (float) ticksUsing / CHARGE_TICKS;
         int count = 2 + Math.round(charge * 4);
         for (int i = 0; i < count; i++) {

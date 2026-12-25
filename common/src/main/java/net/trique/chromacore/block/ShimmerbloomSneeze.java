@@ -7,19 +7,20 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.Util;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.trique.chromacore.registry.ModMobEffects;
 import net.trique.chromacore.registry.ModSounds;
 
 /**
  * The shimmerbloom sneeze, shared by the bloom, the fan and the wall fan.
- * Every 3-7 seconds (re-rolled each time) the plant sneezes: a puff sound, a light flash (level 10)
+ * Every 10-20 seconds (re-rolled each time) the plant sneezes: a puff sound, a light flash (level 7)
  * with an emissive texture for a moment, a cloud of its own blue/white dust, and everyone inside the
  * 3x3x3 cube centred on it gets Calm Shimmer for 5 seconds.
  * Runs on scheduled ticks; worldgen schedules the first one, and a random tick restarts the cycle
@@ -85,7 +86,7 @@ public final class ShimmerbloomSneeze {
 
         // the puff: a burst of dust in the bloom's own colours, a few bright motes drifting up
         for (int i = 0; i < 5; i++) {
-            int color = PALETTE[random.nextInt(PALETTE.length)];
+            int color = Util.getRandom(PALETTE, random);
             level.sendParticles(new DustParticleOptions(color, 0.9F + random.nextFloat() * 0.8F),
                     x, y, z, 6, 0.45, 0.35, 0.45, 0.02);
         }

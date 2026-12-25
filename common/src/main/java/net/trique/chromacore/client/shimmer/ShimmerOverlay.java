@@ -1,11 +1,12 @@
 package net.trique.chromacore.client.shimmer;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.trique.chromacore.client.Vignette;
 import net.trique.chromacore.registry.ModMobEffects;
 
 /**
@@ -40,27 +41,7 @@ public final class ShimmerOverlay {
         }
         int w = mc.getWindow().getGuiScaledWidth();
         int h = mc.getWindow().getGuiScaledHeight();
-        gg.fill(0, 0, w, h, ARGB.color(Math.round(intensity * 0.22F * 255), ARGB.red(WASH), ARGB.green(WASH), ARGB.blue(WASH)));
-        vignette(gg, w, h, intensity * 0.45F);
-    }
-
-    /** Soft-edged vignette built from nested border frames. */
-    private static void vignette(GuiGraphicsExtractor gg, int w, int h, float alpha) {
-        int steps = 12;
-        int thickness = Math.max(2, Math.min(w, h) / 40);
-        for (int k = 0; k < steps; k++) {
-            float f = 1.0F - k / (float) steps;
-            int a = Math.round(Mth.clamp(alpha * f * f, 0.0F, 1.0F) * 255);
-            if (a <= 0) {
-                continue;
-            }
-            int color = (a << 24) | VIGNETTE;
-            int o = k * thickness;
-            int i = o + thickness;
-            gg.fill(o, o, w - o, i, color);
-            gg.fill(o, h - i, w - o, h - o, color);
-            gg.fill(o, i, i, h - i, color);
-            gg.fill(w - i, i, w - o, h - i, color);
-        }
+        gg.fill(0, 0, w, h, ARGB.color(Math.round(intensity * 0.22F * 255), WASH));
+        Vignette.render(gg, w, h, VIGNETTE, intensity * 0.45F, 12, 40);
     }
 }

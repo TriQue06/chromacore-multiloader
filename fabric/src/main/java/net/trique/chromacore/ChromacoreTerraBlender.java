@@ -6,6 +6,6 @@ public class ChromacoreTerraBlender implements TerraBlenderApi {
 
     @Override
     public void onTerraBlenderInitialized() {
-        CommonClass.registerTerraBlenderRegions();
+        ChromacoreCommon.registerTerraBlenderRegions();
     }
 }

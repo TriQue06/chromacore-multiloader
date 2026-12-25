@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_phoenixtone_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "chromacore:phoenixtone_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "chromacore:phoenixtone_from_smelting_phoenixtone_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_phoenixtone_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "chromacore:phoenixtone_from_smelting_phoenixtone_ore"
+    ]
+  }
+}

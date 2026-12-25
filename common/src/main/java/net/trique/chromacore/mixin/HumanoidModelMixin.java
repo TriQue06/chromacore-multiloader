@@ -1,17 +1,18 @@
 package net.trique.chromacore.mixin;
 
-import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
-import net.trique.chromacore.item.CelestineWandSpiral;
+import net.trique.chromacore.item.WandItem;
+import net.trique.chromacore.item.WandSpiral;
 import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** Third-person: while channelling a spell wand, the arm draws the spiral in front of the body. */
 @Mixin(HumanoidModel.class)
@@ -27,14 +28,14 @@ public abstract class HumanoidModelMixin {
             return;
         }
         HumanoidArm arm = state.useItemHand.asArm(state.mainArm);
-        if (!CelestineWandSpiral.isSpiralWand(state.getUseItemStackForArm(arm))) {
+        if (!(state.getUseItemStackForArm(arm).getItem() instanceof WandItem)) {
             return;
         }
         float ticks = state.ticksUsingItem;
-        float p = CelestineWandSpiral.progress(ticks);
-        float b = CelestineWandSpiral.blendIn(ticks);
-        float dx = CelestineWandSpiral.x(p);
-        float dy = CelestineWandSpiral.y(p);
+        float p = WandSpiral.progress(ticks);
+        float b = WandSpiral.blendIn(ticks);
+        float dx = WandSpiral.x(p);
+        float dy = WandSpiral.y(p);
         float side = arm == HumanoidArm.RIGHT ? 1.0F : -1.0F;
         ModelPart part = arm == HumanoidArm.RIGHT ? this.rightArm : this.leftArm;
 

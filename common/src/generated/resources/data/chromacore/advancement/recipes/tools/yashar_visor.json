@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "chromacore:yashar_visor"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_yasharium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "chromacore:yasharium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_yasharium"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "chromacore:yashar_visor"
+    ]
+  }
+}

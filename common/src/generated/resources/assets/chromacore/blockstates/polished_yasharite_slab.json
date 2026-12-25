@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chromacore:block/polished_yasharite_slab"
+    },
+    "type=double": {
+      "model": "chromacore:block/polished_yasharite"
+    },
+    "type=top": {
+      "model": "chromacore:block/polished_yasharite_slab_top"
+    }
+  }
+}

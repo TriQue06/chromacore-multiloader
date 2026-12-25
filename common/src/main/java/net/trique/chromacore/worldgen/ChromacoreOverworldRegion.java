@@ -1,16 +1,15 @@
 package net.trique.chromacore.worldgen;
 
-import net.trique.chromacore.Constants;
 import com.mojang.datafixers.util.Pair;
+import java.util.function.Consumer;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
+import net.trique.chromacore.Constants;
 import terrablender.api.Region;
 import terrablender.api.RegionType;
-
-import java.util.function.Consumer;
 
 /**
  * Chromacore's overworld region: the complete, unmodified vanilla overworld layout plus Chromacore's

@@ -1,7 +1,9 @@
 package net.trique.chromacore.worldgen;
 
-import net.trique.chromacore.Constants;
+import java.util.List;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -9,19 +11,18 @@ import net.minecraft.data.worldgen.placement.EndPlacements;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ARGB;
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.attribute.AmbientParticle;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
 import net.minecraft.world.level.biome.MobSpawnSettings;
-import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.carver.WorldCarver;
+import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-
-import java.util.List;
+import net.trique.chromacore.Constants;
+import net.trique.chromacore.registry.ModEntities;
 
 public class ModBiomes {
 
@@ -40,7 +41,7 @@ public class ModBiomes {
 
         bootstrapShimmerCaves(context, placedFeatures, carvers);
         bootstrapCelestineCaves(context, placedFeatures, carvers);
-        bootstrapEmberCaves(context, placedFeatures, carvers);
+        bootstrapScorchingCaves(context, placedFeatures, carvers);
         bootstrapYasharCaves(context, placedFeatures, carvers);
         bootstrapGravitiumValley(context, placedFeatures, carvers);
     }
@@ -138,7 +139,7 @@ public class ModBiomes {
      * (they are listed before the ores), then vanilla's own ore features fill them with stone and
      * deepslate ores as they would anywhere else. Glowing scorching vines, poppies and shrubs.
      */
-    private static void bootstrapEmberCaves(BootstrapContext<Biome> context, HolderGetter<PlacedFeature> placedFeatures, HolderGetter<WorldCarver> carvers) {
+    private static void bootstrapScorchingCaves(BootstrapContext<Biome> context, HolderGetter<PlacedFeature> placedFeatures, HolderGetter<WorldCarver> carvers) {
 
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
         BiomeDefaultFeatures.dripstoneCavesSpawns(spawns);
@@ -181,6 +182,8 @@ public class ModBiomes {
     private static void bootstrapYasharCaves(BootstrapContext<Biome> context, HolderGetter<PlacedFeature> placedFeatures, HolderGetter<WorldCarver> carvers) {
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
         BiomeDefaultFeatures.dripstoneCavesSpawns(spawns);
+        // three times as likely as bats; the eyes' own spawn rule keeps them apart
+        spawns.addSpawn(ModEntities.YASHAR_EYE.get(), 30, ConstantInt.of(1));
 
         BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placedFeatures, carvers);
         BiomeDefaultFeatures.addDefaultCarversAndLakes(generation);
@@ -204,7 +207,7 @@ public class ModBiomes {
      * Gravitium Valley: the End version of Mythic Chasms' Citrine Caves. End highlands terrain with
      * Large Gravitium formations on the island tops and
      * hanging from their undersides, and rarer extra-large ones. No chorus plants.
-     * Placed by TerraBlender's End highlands/midlands pools (CommonClass.registerTerraBlenderRegions).
+     * Placed by TerraBlender's End highlands/midlands pools (ChromacoreCommon.registerTerraBlenderRegions).
      */
     private static void bootstrapGravitiumValley(BootstrapContext<Biome> context, HolderGetter<PlacedFeature> placedFeatures, HolderGetter<WorldCarver> carvers) {
 

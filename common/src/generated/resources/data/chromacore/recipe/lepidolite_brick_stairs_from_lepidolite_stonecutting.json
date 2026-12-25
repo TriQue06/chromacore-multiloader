@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "chromacore:lepidolite",
+  "result": {
+    "id": "chromacore:lepidolite_brick_stairs"
+  }
+}

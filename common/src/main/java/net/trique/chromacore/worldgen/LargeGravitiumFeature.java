@@ -1,19 +1,19 @@
 package net.trique.chromacore.worldgen;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.IntProviders;
-import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.trique.chromacore.block.BurstingClusterBlock;
+import net.minecraft.world.level.WorldGenLevel;
+import net.trique.chromacore.block.GravitiumClusterBlock;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -65,14 +65,14 @@ public record LargeGravitiumFeature(BlockState column, BlockState cluster, boole
             column = column.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
         }
         BlockState cluster = this.cluster;
-        if (cluster.hasProperty(BurstingClusterBlock.FACING)) {
-            cluster = cluster.setValue(BurstingClusterBlock.FACING, dir);
+        if (cluster.hasProperty(GravitiumClusterBlock.FACING)) {
+            cluster = cluster.setValue(GravitiumClusterBlock.FACING, dir);
         }
-        if (cluster.hasProperty(BurstingClusterBlock.WATERLOGGED)) {
-            cluster = cluster.setValue(BurstingClusterBlock.WATERLOGGED, false);
+        if (cluster.hasProperty(GravitiumClusterBlock.WATERLOGGED)) {
+            cluster = cluster.setValue(GravitiumClusterBlock.WATERLOGGED, false);
         }
-        if (cluster.hasProperty(BurstingClusterBlock.ON_CRYSTAL)) {
-            cluster = cluster.setValue(BurstingClusterBlock.ON_CRYSTAL, true);
+        if (cluster.hasProperty(GravitiumClusterBlock.ON_CRYSTAL)) {
+            cluster = cluster.setValue(GravitiumClusterBlock.ON_CRYSTAL, true);
         }
 
         boolean placed = false;

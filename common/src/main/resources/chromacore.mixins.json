@@ -4,14 +4,18 @@
   "package": "net.trique.chromacore.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "BlocksAttacksCooldownMixin",
-    "ShieldFuelMixin",
-    "PlayerBlockingMixin",
-    "ServerPlayerGameModeMixin"
+    "BlocksAttacksMixin",
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "ServerPlayerMixin"
   ],
   "client": [
-    "EntityOutlineMixin",
-    "ShimmerTooltipMixin",
+    "AbstractClientPlayerMixin",
+    "EntityRenderDispatcherMixin",
+    "EntityRendererMixin",
+    "LightCoordsUtilMixin",
+    "MouseHandlerMixin",
+    "ClientTooltipComponentMixin",
     "HumanoidModelMixin",
     "FirstPersonHandsAndItemsRendererMixin",
     "LivingEntityRenderStateMixin",

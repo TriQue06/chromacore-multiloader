@@ -1,7 +1,7 @@
 {
   "values": [
-    "chromacore:yasharium_lichen",
     "chromacore:purple_mushroom_block",
-    "chromacore:purple_mushroom_stem"
+    "chromacore:purple_mushroom_stem",
+    "chromacore:yasharium_lichen"
   ]
 }

@@ -1,5 +1,7 @@
 package net.trique.chromacore.entity;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -9,20 +11,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.trique.chromacore.registry.ModEntities;
 import net.trique.chromacore.registry.ModSounds;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * ORE: a short reveal around a broken ore, in a 16x16x16 cube.
@@ -30,7 +25,7 @@ import java.util.List;
  *
  * All animation is computed on the client from the synced start time.
  */
-public class YashariumSpellEntity extends Entity {
+public class YashariumSpellEntity extends SpellEntity {
 
     public static final double ORE_REACH = 8.0;
     private static final double GHOST_REACH = 8.0;
@@ -62,7 +57,6 @@ public class YashariumSpellEntity extends Entity {
     public static final int[] PALETTE = {0x0C5A1E, 0x138A2A, 0x22B53A, 0x4CD94A, 0x9BF06A, 0xD9FFB0};
 
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(YashariumSpellEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Long> START_TIME = SynchedEntityData.defineId(YashariumSpellEntity.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<String> MARKS = SynchedEntityData.defineId(YashariumSpellEntity.class, EntityDataSerializers.STRING);
 
     public record MobMark(int entityId, int delay) {}
@@ -73,8 +67,6 @@ public class YashariumSpellEntity extends Entity {
 
     public YashariumSpellEntity(EntityType<? extends YashariumSpellEntity> type, Level level) {
         super(type, level);
-        this.noPhysics = true;
-        this.setNoGravity(true);
     }
 
     /** The single sigil a broken yasharium ore leaves behind. */
@@ -117,14 +109,14 @@ public class YashariumSpellEntity extends Entity {
         YashariumSpellEntity spell = new YashariumSpellEntity(ModEntities.YASHARIUM_SPELL.get(), level);
         spell.snapTo(pos.x, pos.y, pos.z, level.getRandom().nextFloat() * 360.0F, 0.0F);
         spell.entityData.set(KIND, kind.ordinal());
-        spell.entityData.set(START_TIME, level.getGameTime());
+        spell.startSpell();
         return spell;
     }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
         builder.define(KIND, 0);
-        builder.define(START_TIME, -1L);
         builder.define(MARKS, "");
     }
 
@@ -156,14 +148,6 @@ public class YashariumSpellEntity extends Entity {
 
     public Kind getKind() {
         return Kind.byId(this.entityData.get(KIND));
-    }
-
-    public float getSpellAge(float partialTicks) {
-        long start = this.entityData.get(START_TIME);
-        if (start < 0L) {
-            return this.tickCount + partialTicks;
-        }
-        return (float) (this.level().getGameTime() - start) + partialTicks;
     }
 
     /**
@@ -214,30 +198,7 @@ public class YashariumSpellEntity extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
-        return false;
-    }
-
-    @Override
-    public boolean isPickable() {
-        return false;
-    }
-
-    @Override
-    public boolean shouldBeSaved() {
-        return false;
-    }
-
-    @Override
     public boolean shouldRenderAtSqrDistance(double distanceSqr) {
         return distanceSqr < 160.0 * 160.0;
-    }
-
-    @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-    }
-
-    @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
     }
 }

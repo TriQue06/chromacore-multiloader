@@ -2,6 +2,10 @@
   "values": [
     "chromacore:lepidolite_wall",
     "chromacore:polished_lepidolite_wall",
-    "chromacore:lepidolite_brick_wall"
+    "chromacore:lepidolite_brick_wall",
+    "chromacore:yasharite_wall",
+    "chromacore:polished_yasharite_wall",
+    "chromacore:yasharite_brick_wall",
+    "chromacore:scorchstone_wall"
   ]
 }

@@ -1,5 +1,8 @@
 package net.trique.chromacore.entity;
 
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.Map;
+import java.util.UUID;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -8,38 +11,26 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.trique.chromacore.registry.ModEntities;
 import net.trique.chromacore.registry.ModMobEffects;
-
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * The small phoenix spell that keeps turning around someone while they carry Phoenix.
  * The server keeps it on its host and removes it when the effect ends; the renderer draws it
  * at the host's interpolated position, so it never lags behind (also seen by the host in first person).
  */
-public class PhoenixAuraEntity extends Entity {
+public class PhoenixAuraEntity extends SpellEntity {
 
     private static final EntityDataAccessor<Integer> HOST_ID =
             SynchedEntityData.defineId(PhoenixAuraEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Long> START_TIME =
-            SynchedEntityData.defineId(PhoenixAuraEntity.class, EntityDataSerializers.LONG);
 
     private static final Map<UUID, PhoenixAuraEntity> AURAS = new ConcurrentHashMap<>();
 
     public PhoenixAuraEntity(EntityType<? extends PhoenixAuraEntity> type, Level level) {
         super(type, level);
-        this.noPhysics = true;
-        this.setNoGravity(true);
     }
 
     /** Gives the host an aura unless it already has a live one. */
@@ -51,27 +42,19 @@ public class PhoenixAuraEntity extends Entity {
         PhoenixAuraEntity aura = new PhoenixAuraEntity(ModEntities.PHOENIX_AURA.get(), level);
         aura.snapTo(host.getX(), host.getY(), host.getZ(), host.getYRot(), 0.0F);
         aura.entityData.set(HOST_ID, host.getId());
-        aura.entityData.set(START_TIME, level.getGameTime());
+        aura.startSpell();
         level.addFreshEntity(aura);
         AURAS.put(host.getUUID(), aura);
     }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
         builder.define(HOST_ID, -1);
-        builder.define(START_TIME, -1L);
     }
 
     public LivingEntity getHost() {
         return this.level().getEntity(this.entityData.get(HOST_ID)) instanceof LivingEntity living ? living : null;
-    }
-
-    public float getAuraAge(float partialTicks) {
-        long start = this.entityData.get(START_TIME);
-        if (start < 0L) {
-            return this.tickCount + partialTicks;
-        }
-        return (float) (this.level().getGameTime() - start) + partialTicks;
     }
 
     @Override
@@ -97,7 +80,7 @@ public class PhoenixAuraEntity extends Entity {
 
     private void embers(LivingEntity host) {
         RandomSource random = this.random;
-        float age = this.getAuraAge(0.0F);
+        float age = this.getSpellAge(0.0F);
         double r = Math.max(1.1, host.getBbWidth() * 2.0);
         // two sparks riding the spinning rim
         double spin = Math.toRadians(age * -9.0F);
@@ -116,28 +99,5 @@ public class PhoenixAuraEntity extends Entity {
             this.level().addParticle(ParticleTypes.SMALL_FLAME, host.getX() + Math.cos(a) * d, host.getY() + 0.1,
                     host.getZ() + Math.sin(a) * d, 0.0, 0.03, 0.0);
         }
-    }
-
-    @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
-        return false;
-    }
-
-    @Override
-    public boolean isPickable() {
-        return false;
-    }
-
-    @Override
-    public boolean shouldBeSaved() {
-        return false;
-    }
-
-    @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-    }
-
-    @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
     }
 }

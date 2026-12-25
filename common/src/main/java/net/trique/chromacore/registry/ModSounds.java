@@ -1,11 +1,10 @@
 package net.trique.chromacore.registry;
 
+import java.util.function.Supplier;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.trique.chromacore.Constants;
 import net.trique.chromacore.platform.Services;
-
-import java.util.function.Supplier;
 
 public class ModSounds {
 
@@ -19,7 +18,7 @@ public class ModSounds {
     public static final Supplier<SoundEvent> CELESTINE_HAMMER_FIRE = register("item.celestine_hammer.fire");
     public static final Supplier<SoundEvent> CELESTINE_ORB_FLY = register("entity.celestine_orb.fly");
     public static final Supplier<SoundEvent> CELESTINE_ORB_EXPLODE = register("entity.celestine_orb.explode");
-    public static final Supplier<SoundEvent> CELESTINE_SHIELD_BURST_SOUND = register("item.celestine_shield.burst");
+    public static final Supplier<SoundEvent> CELESTINE_SHIELD_BURST = register("item.celestine_shield.burst");
 
     public static final Supplier<SoundEvent> PHOENIX_WAND_CHANNEL = register("item.phoenix_wand.channel");
     public static final Supplier<SoundEvent> PHOENIX_SPELL_IGNITE = register("spell.phoenix.ignite");
@@ -29,7 +28,6 @@ public class ModSounds {
     public static final Supplier<SoundEvent> PHOENIX_SPELL_MUSIC = register("spell.phoenix.music");
     public static final Supplier<SoundEvent> PHOENIX_AMBIENT = register("effect.phoenix.ambient");
     public static final Supplier<SoundEvent> PHOENIX_REVIVE = register("effect.phoenix.revive");
-
 
     public static final Supplier<SoundEvent> SHIMMER_GULP = register("item.shimmer.gulp");
 

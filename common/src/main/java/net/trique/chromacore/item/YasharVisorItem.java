@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
  * Yashar Visor, worn in an accessory slot on the head (Curios on NeoForge, Trinkets on
  * Fabric; not the helmet slot) and drawn on the head in 3D. While it is worn
  * its wearer sees ores, chests and other valuables through walls in yasharium green (see
- * {@code client.sight.YasharSight}), like Mythic Upgrades' Spelunker effect.
+ * {@code client.YasharSight}), like Mythic Upgrades' Spelunker effect.
  */
 public class YasharVisorItem extends Item implements GeoItem {
 

@@ -1,10 +1,10 @@
 package net.trique.chromacore.platform;
 
 import com.mojang.serialization.MapCodec;
-import net.trique.chromacore.Constants;
-import net.trique.chromacore.platform.services.IRegistryHelper;
-import net.minecraft.core.Registry;
+import java.util.function.Supplier;
+import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
@@ -14,12 +14,11 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.levelgen.feature.Feature;
-
-import java.util.List;
-import java.util.function.Supplier;
+import net.trique.chromacore.Constants;
+import net.trique.chromacore.platform.services.IRegistryHelper;
 
 public class FabricRegistryHelper implements IRegistryHelper {
 

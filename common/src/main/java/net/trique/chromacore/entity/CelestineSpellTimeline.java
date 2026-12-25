@@ -31,44 +31,8 @@ public final class CelestineSpellTimeline {
     public static final float CROWN_SIZE = 20.0F;
     public static final float ROOT_SIZE = 26.0F;
 
-    /** Arm spiral / channel time of the wand before the spell is cast. */
-    public static final int CHANNEL_TICKS = 32;
-    public static final int COOLDOWN_TICKS = 300;
-
     private CelestineSpellTimeline() {
     }
-
-    // ------------------------------------------------------------------ easing helpers
-
-    public static float clamp01(float x) {
-        return x < 0.0F ? 0.0F : (x > 1.0F ? 1.0F : x);
-    }
-
-    public static float progress(float a, float from, float to) {
-        return clamp01((a - from) / (to - from));
-    }
-
-    public static float smoothstep(float from, float to, float a) {
-        float x = progress(a, from, to);
-        return x * x * (3.0F - 2.0F * x);
-    }
-
-    public static float easeOutBack(float x, float overshoot) {
-        float c3 = overshoot + 1.0F;
-        float t = x - 1.0F;
-        return 1.0F + c3 * t * t * t + overshoot * t * t;
-    }
-
-    public static float easeInBack(float x, float overshoot) {
-        return (overshoot + 1.0F) * x * x * x - overshoot * x * x;
-    }
-
-    public static float easeOutCubic(float x) {
-        float t = 1.0F - x;
-        return 1.0F - t * t * t;
-    }
-
-    // ------------------------------------------------------------------ rotation (degrees)
 
     /** Circle spin: 360 deg/s at the surge, accelerating to 840 deg/s at the release and beyond. */
     public static float circleAngle(float a) {

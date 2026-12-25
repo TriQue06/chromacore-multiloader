@@ -1,12 +1,11 @@
 package net.trique.chromacore.datagen;
 
-import net.trique.chromacore.worldgen.ModBiomes;
+import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BiomeTagsProvider;
 import net.minecraft.tags.BiomeTags;
-
-import java.util.concurrent.CompletableFuture;
+import net.trique.chromacore.worldgen.ModBiomes;
 
 public class ModBiomeTagsProvider extends BiomeTagsProvider {
 

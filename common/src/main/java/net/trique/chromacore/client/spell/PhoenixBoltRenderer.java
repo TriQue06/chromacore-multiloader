@@ -1,13 +1,13 @@
 package net.trique.chromacore.client.spell;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.util.Mth;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.world.phys.AABB;
 import net.trique.chromacore.entity.PhoenixBoltEntity;
+import net.trique.chromacore.util.Easing;
 
 /**
  * A horizontal phoenix sigil that spins about the world Y axis throughout flight.
@@ -26,17 +26,11 @@ public class PhoenixBoltRenderer extends EntityRenderer<PhoenixBoltEntity, Phoen
     public void submit(PhoenixRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         float a = state.age;
         // blooms at the wand's tip before it flies
-        float pop = easeOutBack(Mth.clamp(a / PhoenixBoltEntity.HOLD_TICKS, 0.0F, 1.0F));
+        float pop = Easing.outBack(Easing.progress(a, 0.0F, PhoenixBoltEntity.HOLD_TICKS), 2.0F);
         float spin = 40.0F * a;
-        PhoenixPlanes.submit(poseStack, collector, PhoenixPlanes.CROSS, -0.08F, CROSS_SIZE * pop, state.yRot - spin * 0.6F, 0.85F);
-        PhoenixPlanes.submit(poseStack, collector, PhoenixPlanes.CIRCLE, 0.0F, CIRCLE_SIZE * pop, state.yRot + spin, 1.0F);
+        SpellPlanes.submit(poseStack, collector, PhoenixSpellRenderer.CROSS, -0.08F, CROSS_SIZE * pop, -(state.yRot - spin * 0.6F), 0.85F);
+        SpellPlanes.submit(poseStack, collector, PhoenixSpellRenderer.CIRCLE, 0.0F, CIRCLE_SIZE * pop, -(state.yRot + spin), 1.0F);
         super.submit(state, poseStack, collector, camera);
-    }
-
-    private static float easeOutBack(float x) {
-        float c1 = 2.0F;
-        float u = x - 1.0F;
-        return 1.0F + (c1 + 1.0F) * u * u * u + c1 * u * u;
     }
 
     @Override
@@ -52,7 +46,7 @@ public class PhoenixBoltRenderer extends EntityRenderer<PhoenixBoltEntity, Phoen
     @Override
     public void extractRenderState(PhoenixBoltEntity entity, PhoenixRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
-        state.age = entity.getBoltAge(partialTicks);
+        state.age = entity.getSpellAge(partialTicks);
         state.yRot = entity.getYRot();
     }
 }

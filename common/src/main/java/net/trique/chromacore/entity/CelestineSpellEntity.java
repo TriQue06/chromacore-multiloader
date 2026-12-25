@@ -1,84 +1,49 @@
 package net.trique.chromacore.entity;
 
-import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.util.Util;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.trique.chromacore.registry.ModEntities;
 import net.trique.chromacore.registry.ModSounds;
-
-import java.util.UUID;
+import net.trique.chromacore.util.Easing;
 
 import static net.trique.chromacore.entity.CelestineSpellTimeline.*;
 
 /**
- * The Celestine Wand spell's visual/sound "stage". The gameplay is the celestine field
- * ({@link CelestineFieldEntity}) cast together with it.
- * Its age is derived from the synced start game time, so a player who comes into range
- * mid-spell sees the animation at the correct point instead of from the beginning.
+ * The look and sound of the Celestine Wand spell; its timing is in {@link CelestineSpellTimeline}. The gameplay is
+ * the celestine field ({@link CelestineFieldEntity}) cast together with it.
  */
-public class CelestineSpellEntity extends Entity {
-
-    private static final EntityDataAccessor<Long> START_TIME =
-            SynchedEntityData.defineId(CelestineSpellEntity.class, EntityDataSerializers.LONG);
+public class CelestineSpellEntity extends SpellEntity {
 
     /** Celestine palette, taken from the rune textures. */
     public static final int[] PALETTE = {0x102C9C, 0x154AC7, 0x1A68D2, 0x2A8BEF, 0x4FBEF9, 0xCDF6F9};
 
-    private UUID ownerId;
     private int lastClientAge = Integer.MIN_VALUE;
 
     public CelestineSpellEntity(EntityType<? extends CelestineSpellEntity> type, Level level) {
         super(type, level);
-        this.noPhysics = true;
-        this.setNoGravity(true);
     }
 
     public static void cast(ServerLevel level, LivingEntity caster) {
         CelestineSpellEntity spell = new CelestineSpellEntity(ModEntities.CELESTINE_SPELL.get(), level);
         spell.snapTo(caster.getX(), caster.getY(), caster.getZ(), caster.getYRot(), 0.0F);
-        spell.ownerId = caster.getUUID();
-        spell.entityData.set(START_TIME, level.getGameTime());
+        spell.startSpell();
         level.addFreshEntity(spell);
         CelestineFieldEntity.create(level, caster);
-    }
-
-    @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(START_TIME, -1L);
-    }
-
-    /** Ticks since the spell began (with partial tick for smooth rendering). */
-    public float getSpellAge(float partialTicks) {
-        long start = this.entityData.get(START_TIME);
-        if (start < 0L) {
-            return this.tickCount + partialTicks;
-        }
-        return (float) (this.level().getGameTime() - start) + partialTicks;
     }
 
     @Override
     public void tick() {
         super.tick();
         if (this.level() instanceof ServerLevel server) {
-            if (this.entityData.get(START_TIME) < 0L) {
-                // spawned without cast() (e.g. /summon): start now
-                this.entityData.set(START_TIME, server.getGameTime());
-            }
             float age = this.getSpellAge(0.0F);
             if (age >= END) {
                 this.discard();
@@ -123,7 +88,7 @@ public class CelestineSpellEntity extends Entity {
     }
 
     private DustParticleOptions dust(RandomSource random, float scale) {
-        return new DustParticleOptions(PALETTE[random.nextInt(PALETTE.length)], scale);
+        return new DustParticleOptions(Util.getRandom(PALETTE, random), scale);
     }
 
     private void burstCue(int t) {
@@ -226,7 +191,7 @@ public class CelestineSpellEntity extends Entity {
             }
         } else {
             // serenity: slow floating blue motes all around, thinning out at the end
-            float calm = 1.0F - progress(age, END - 60, END);
+            float calm = 1.0F - Easing.progress(age, END - 60, END);
             int count = Math.round(5 * calm);
             for (int i = 0; i < count; i++) {
                 double a = random.nextDouble() * Mth.TWO_PI;
@@ -244,37 +209,8 @@ public class CelestineSpellEntity extends Entity {
         }
     }
 
-    // ------------------------------------------------------------------ misc entity behaviour
-
-    @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
-        return false;
-    }
-
-    @Override
-    public boolean isPickable() {
-        return false;
-    }
-
-    @Override
-    public boolean shouldBeSaved() {
-        return false;
-    }
-
     @Override
     public boolean shouldRenderAtSqrDistance(double distanceSqr) {
         return distanceSqr < 192.0 * 192.0;
-    }
-
-    @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-        this.ownerId = input.read("Owner", UUIDUtil.CODEC).orElse(null);
-    }
-
-    @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
-        if (this.ownerId != null) {
-            output.store("Owner", UUIDUtil.CODEC, this.ownerId);
-        }
     }
 }

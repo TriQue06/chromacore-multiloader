@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:glass_bottle",
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:gold_nugget"
+  },
+  "pattern": [
+    "CCC",
+    "GBG",
+    " C "
+  ],
+  "result": {
+    "id": "chromacore:shimmer_capsule"
+  }
+}

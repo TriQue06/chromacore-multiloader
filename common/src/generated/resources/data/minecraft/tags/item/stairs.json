@@ -2,6 +2,10 @@
   "values": [
     "chromacore:lepidolite_stairs",
     "chromacore:polished_lepidolite_stairs",
-    "chromacore:lepidolite_brick_stairs"
+    "chromacore:lepidolite_brick_stairs",
+    "chromacore:yasharite_stairs",
+    "chromacore:polished_yasharite_stairs",
+    "chromacore:yasharite_brick_stairs",
+    "chromacore:scorchstone_stairs"
   ]
 }

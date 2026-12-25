@@ -1,21 +1,21 @@
 package net.trique.chromacore.item;
 
+import java.util.Collections;
+import java.util.Map;
+import java.util.WeakHashMap;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.phys.Vec3;
 import net.trique.chromacore.entity.CelestineShieldBurstEntity;
-
-import java.util.Collections;
-import java.util.Map;
-import java.util.WeakHashMap;
+import net.trique.chromacore.registry.ModItems;
 
 /**
  * Blocks incoming attacks and releases a golden Celestine blast from the defender's position.
@@ -34,7 +34,7 @@ public class CelestineShieldItem extends ShieldItem {
     /** Creative players can block without a shard. */
     public static boolean canBlock(LivingEntity defender) {
         return defender instanceof Player player
-                && (player.isCreative() || !CelestineShardItem.findShard(player).isEmpty());
+                && ItemFuel.has(player, ModItems.CELESTINE_SHARD.get());
     }
 
     /**
@@ -78,7 +78,7 @@ public class CelestineShieldItem extends ShieldItem {
             if (last != null && now - last < RETALIATE_COOLDOWN) {
                 return;
             }
-            if (!CelestineShardItem.consumeShard(defender)) {
+            if (!ItemFuel.consume(defender, ModItems.CELESTINE_SHARD.get())) {
                 return;
             }
             LAST_BURST.put(defender, now);

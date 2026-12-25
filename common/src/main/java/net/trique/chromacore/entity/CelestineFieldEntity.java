@@ -1,31 +1,22 @@
 package net.trique.chromacore.entity;
 
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
-import net.trique.chromacore.registry.ModEntities;
-
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
-
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.trique.chromacore.registry.ModEntities;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -45,7 +36,7 @@ import org.jspecify.annotations.Nullable;
  * Players move on their own client, so the drag-free motion of the local player is done there
  * (no gravity is a synced flag set by the server); everything else happens on the server.
  */
-public class CelestineFieldEntity extends Entity {
+public class CelestineFieldEntity extends SpellEntity {
 
     /** Full radius: a 32x32x32 sphere. */
     public static final float MAX_RADIUS = 16.0F;
@@ -72,8 +63,6 @@ public class CelestineFieldEntity extends Entity {
     private static final double SLING_EXIT_SPEED = 1.4;
     /** After being hurled out, an entity cannot be slingshot again for this long. */
     private static final int SLING_IMMUNITY = 30;
-
-    private static final EntityDataAccessor<Long> START_TIME = SynchedEntityData.defineId(CelestineFieldEntity.class, EntityDataSerializers.LONG);
 
     /**
      * Body-centre distance of every nearby entity last tick, and the radius then. On the server this
@@ -106,28 +95,13 @@ public class CelestineFieldEntity extends Entity {
 
     public CelestineFieldEntity(EntityType<? extends CelestineFieldEntity> type, Level level) {
         super(type, level);
-        this.noPhysics = true;
-        this.setNoGravity(true);
     }
 
     public static void create(ServerLevel level, LivingEntity caster) {
         CelestineFieldEntity field = new CelestineFieldEntity(ModEntities.CELESTINE_FIELD.get(), level);
         field.snapTo(caster.getX(), caster.getY() + caster.getBbHeight() * 0.5, caster.getZ(), level.getRandom().nextFloat() * 360.0F, 0.0F);
-        field.entityData.set(START_TIME, level.getGameTime());
+        field.startSpell();
         level.addFreshEntity(field);
-    }
-
-    @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(START_TIME, -1L);
-    }
-
-    public float getFieldAge(float partialTicks) {
-        long start = this.entityData.get(START_TIME);
-        if (start < 0L) {
-            return this.tickCount + partialTicks;
-        }
-        return (float) (this.level().getGameTime() - start) + partialTicks;
     }
 
     /** Radius of the sphere (and of its effects) at a given age. */
@@ -137,18 +111,11 @@ public class CelestineFieldEntity extends Entity {
         return START_RADIUS + (MAX_RADIUS - START_RADIUS) * (1.0F - u * u);
     }
 
-    private static Vec3 bodyCenter(Entity e) {
-        return e.position().add(0.0, e.getBbHeight() * 0.5, 0.0);
-    }
-
     @Override
     public void tick() {
         super.tick();
-        float age = this.getFieldAge(0.0F);
+        float age = this.getSpellAge(0.0F);
         if (this.level() instanceof ServerLevel server) {
-            if (this.entityData.get(START_TIME) < 0L) {
-                this.entityData.set(START_TIME, server.getGameTime());
-            }
             if (!this.burst) {
                 if (age >= BURST_TICK) {
                     this.burst(server);
@@ -436,44 +403,19 @@ public class CelestineFieldEntity extends Entity {
         Vec3 c = this.position();
         int[] palette = CelestineSpellEntity.PALETTE;
         for (int i = 0; i < 6; i++) {
-            Vec3 n = CelestineOrbEntity.randomUnit(random);
+            Vec3 n = randomDirection(random);
             Vec3 p = c.add(n.scale(radius * 0.98));
-            level.addParticle(new DustParticleOptions(palette[2 + random.nextInt(palette.length - 2)], 1.6F), p.x, p.y, p.z, 0.0, 0.0, 0.0);
+            level.addParticle(new DustParticleOptions(brightColor(palette, random), 1.6F), p.x, p.y, p.z, 0.0, 0.0, 0.0);
         }
         for (int i = 0; i < 3; i++) {
-            Vec3 n = CelestineOrbEntity.randomUnit(random);
+            Vec3 n = randomDirection(random);
             Vec3 p = c.add(n.scale(Math.cbrt(random.nextDouble()) * radius));
             level.addParticle(ParticleTypes.END_ROD, p.x, p.y, p.z, n.x * 0.02, n.y * 0.02, n.z * 0.02);
         }
     }
 
-    // ------------------------------------------------------------------ misc
-
-    @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
-        return false;
-    }
-
-    @Override
-    public boolean isPickable() {
-        return false;
-    }
-
-    @Override
-    public boolean shouldBeSaved() {
-        return false;
-    }
-
     @Override
     public boolean shouldRenderAtSqrDistance(double distanceSqr) {
         return distanceSqr < 192.0 * 192.0;
-    }
-
-    @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-    }
-
-    @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
     }
 }

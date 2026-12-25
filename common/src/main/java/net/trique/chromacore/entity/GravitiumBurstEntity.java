@@ -1,5 +1,7 @@
 package net.trique.chromacore.entity;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -9,19 +11,12 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.trique.chromacore.block.GravitiumClusterBlock;
 import net.trique.chromacore.registry.ModEntities;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * The flat spell sprite a charged gravitium cluster leaves behind when it breaks. It grows
@@ -31,7 +26,7 @@ import java.util.List;
  * It also carries out the burst's blinks on the server: everything caught by the burst
  * is teleported again {@link GravitiumClusterBlock#BLINK_INTERVAL} ticks after the previous blink.
  */
-public class GravitiumBurstEntity extends Entity {
+public class GravitiumBurstEntity extends SpellEntity {
 
     /** Darkest to brightest. */
     public static final int[] PALETTE = {0x28133F, 0x331E4C, 0x432862, 0x79549C, 0xC4A7DE, 0xF6E8FE};
@@ -42,7 +37,6 @@ public class GravitiumBurstEntity extends Entity {
     public static final float MAX_SIZE = 8.0F;
     private static final int LIFETIME = 13;
 
-    private static final EntityDataAccessor<Long> START_TIME = SynchedEntityData.defineId(GravitiumBurstEntity.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Integer> FACING = SynchedEntityData.defineId(GravitiumBurstEntity.class, EntityDataSerializers.INT);
 
     private boolean puffed;
@@ -52,14 +46,12 @@ public class GravitiumBurstEntity extends Entity {
 
     public GravitiumBurstEntity(EntityType<? extends GravitiumBurstEntity> type, Level level) {
         super(type, level);
-        this.noPhysics = true;
-        this.setNoGravity(true);
     }
 
     public static GravitiumBurstEntity spawn(ServerLevel level, Vec3 pos, Direction facing) {
         GravitiumBurstEntity burst = new GravitiumBurstEntity(ModEntities.GRAVITIUM_BURST.get(), level);
         burst.snapTo(pos.x, pos.y, pos.z, level.getRandom().nextFloat() * 360.0F, 0.0F);
-        burst.entityData.set(START_TIME, level.getGameTime());
+        burst.startSpell();
         burst.entityData.set(FACING, facing.get3DDataValue());
         level.addFreshEntity(burst);
         return burst;
@@ -74,7 +66,7 @@ public class GravitiumBurstEntity extends Entity {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(START_TIME, -1L);
+        super.defineSynchedData(builder);
         builder.define(FACING, Direction.UP.get3DDataValue());
     }
 
@@ -82,19 +74,11 @@ public class GravitiumBurstEntity extends Entity {
         return Direction.from3DDataValue(this.entityData.get(FACING));
     }
 
-    public float getBurstAge(float partialTicks) {
-        long start = this.entityData.get(START_TIME);
-        if (start < 0L) {
-            return this.tickCount + partialTicks;
-        }
-        return (float) (this.level().getGameTime() - start) + partialTicks;
-    }
-
     @Override
     public void tick() {
         super.tick();
         if (this.level() instanceof ServerLevel server) {
-            float age = this.getBurstAge(0.0F);
+            float age = this.getSpellAge(0.0F);
             while (!this.blinkTargets.isEmpty() && this.blinksDone < GravitiumClusterBlock.BLINKS
                     && age >= this.blinksDone * GravitiumClusterBlock.BLINK_INTERVAL) {
                 this.blinksDone++;
@@ -126,8 +110,7 @@ public class GravitiumBurstEntity extends Entity {
                 case Z -> new Vec3(u, v, 0.0);
                 case X -> new Vec3(0.0, u, v);
             };
-            int[] palette = PALETTE;
-            int color = palette[2 + random.nextInt(palette.length - 2)];
+            int color = brightColor(PALETTE, random);
             level.addParticle(new DustParticleOptions(color, 1.2F + random.nextFloat()), this.getX(), this.getY(), this.getZ(),
                     velocity.x, velocity.y, velocity.z);
         }
@@ -142,30 +125,7 @@ public class GravitiumBurstEntity extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
-        return false;
-    }
-
-    @Override
-    public boolean isPickable() {
-        return false;
-    }
-
-    @Override
-    public boolean shouldBeSaved() {
-        return false;
-    }
-
-    @Override
     public boolean shouldRenderAtSqrDistance(double distanceSqr) {
         return distanceSqr < 96.0 * 96.0;
-    }
-
-    @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-    }
-
-    @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
     }
 }

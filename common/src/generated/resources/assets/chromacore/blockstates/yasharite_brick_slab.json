@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chromacore:block/yasharite_brick_slab"
+    },
+    "type=double": {
+      "model": "chromacore:block/yasharite_bricks"
+    },
+    "type=top": {
+      "model": "chromacore:block/yasharite_brick_slab_top"
+    }
+  }
+}

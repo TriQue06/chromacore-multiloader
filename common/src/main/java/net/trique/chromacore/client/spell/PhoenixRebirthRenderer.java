@@ -1,16 +1,14 @@
 package net.trique.chromacore.client.spell;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.world.phys.AABB;
 import net.trique.chromacore.entity.PhoenixRebirthEntity;
+import net.trique.chromacore.util.Easing;
 
-import static net.trique.chromacore.entity.CelestineSpellTimeline.easeOutBack;
-import static net.trique.chromacore.entity.CelestineSpellTimeline.easeOutCubic;
-import static net.trique.chromacore.entity.CelestineSpellTimeline.progress;
 import static net.trique.chromacore.entity.PhoenixRebirthEntity.CENTER_Y;
 import static net.trique.chromacore.entity.PhoenixRebirthEntity.EXPLODE;
 import static net.trique.chromacore.entity.PhoenixRebirthEntity.SPIN;
@@ -33,18 +31,18 @@ public class PhoenixRebirthRenderer extends EntityRenderer<PhoenixRebirthEntity,
         float t = state.age;
         float spin = state.yRot + 40.0F * t + 3.0F * t * t;
         if (t < SPIN) {
-            float grow = easeOutBack(progress(t, 0.0F, SPIN), 1.8F);
-            PhoenixPlanes.submit(poseStack, collector, PhoenixPlanes.CROSS, CENTER_Y, CROSS_SIZE * grow, spin, 1.0F);
-            PhoenixPlanes.submit(poseStack, collector, PhoenixPlanes.CROSS, CENTER_Y + 0.05F, CROSS_SIZE * 0.6F * grow, -spin * 1.3F, 1.0F);
-            PhoenixPlanes.submit(poseStack, collector, PhoenixPlanes.CIRCLE, 0.05F, 6.0F * grow, -spin * 0.5F, 1.0F);
+            float grow = Easing.outBack(Easing.progress(t, 0.0F, SPIN), 1.8F);
+            SpellPlanes.submit(poseStack, collector, PhoenixSpellRenderer.CROSS, CENTER_Y, CROSS_SIZE * grow, -spin, 1.0F);
+            SpellPlanes.submit(poseStack, collector, PhoenixSpellRenderer.CROSS, CENTER_Y + 0.05F, CROSS_SIZE * 0.6F * grow, spin * 1.3F, 1.0F);
+            SpellPlanes.submit(poseStack, collector, PhoenixSpellRenderer.CIRCLE, 0.05F, 6.0F * grow, spin * 0.5F, 1.0F);
         } else {
-            float e = progress(t, SPIN, SPIN + EXPLODE);
+            float e = Easing.progress(t, SPIN, SPIN + EXPLODE);
             if (e < 1.0F) {
-                float burst = easeOutCubic(e);
+                float burst = Easing.outCubic(e);
                 float fade = 1.0F - e * e * e; // stays solid, burns away at the end
-                PhoenixPlanes.submit(poseStack, collector, PhoenixPlanes.CROSS, CENTER_Y, CROSS_SIZE + 22.0F * burst, spin, fade);
-                PhoenixPlanes.submit(poseStack, collector, PhoenixPlanes.CROSS, CENTER_Y + 0.05F, CROSS_SIZE * 0.6F + 34.0F * burst, -spin * 1.3F, fade);
-                PhoenixPlanes.submit(poseStack, collector, PhoenixPlanes.CIRCLE, 0.05F, 6.0F + 30.0F * burst, -spin * 0.5F, fade);
+                SpellPlanes.submit(poseStack, collector, PhoenixSpellRenderer.CROSS, CENTER_Y, CROSS_SIZE + 22.0F * burst, -spin, fade);
+                SpellPlanes.submit(poseStack, collector, PhoenixSpellRenderer.CROSS, CENTER_Y + 0.05F, CROSS_SIZE * 0.6F + 34.0F * burst, spin * 1.3F, fade);
+                SpellPlanes.submit(poseStack, collector, PhoenixSpellRenderer.CIRCLE, 0.05F, 6.0F + 30.0F * burst, spin * 0.5F, fade);
             }
         }
         super.submit(state, poseStack, collector, camera);
@@ -63,7 +61,7 @@ public class PhoenixRebirthRenderer extends EntityRenderer<PhoenixRebirthEntity,
     @Override
     public void extractRenderState(PhoenixRebirthEntity entity, PhoenixRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
-        state.age = entity.getAge(partialTicks);
+        state.age = entity.getSpellAge(partialTicks);
         state.yRot = entity.getYRot();
     }
 }

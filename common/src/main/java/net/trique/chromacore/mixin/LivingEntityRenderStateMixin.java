@@ -9,8 +9,6 @@ import org.spongepowered.asm.mixin.Unique;
 public abstract class LivingEntityRenderStateMixin implements ShimmerRenderStateAccess {
 
     @Unique
-    private boolean chromacore$shimmering;
-    @Unique
     private int chromacore$seed;
     @Unique
     private float chromacore$age;
@@ -18,25 +16,15 @@ public abstract class LivingEntityRenderStateMixin implements ShimmerRenderState
     private boolean chromacore$calm;
 
     @Override
-    public void chromacore$setShimmer(boolean shimmering, int seed, float age) {
-        this.chromacore$shimmering = shimmering;
+    public void chromacore$setCalmShimmer(boolean calm, int seed, float age) {
+        this.chromacore$calm = calm;
         this.chromacore$seed = seed;
         this.chromacore$age = age;
     }
 
     @Override
-    public void chromacore$setCalmShimmer(boolean calm) {
-        this.chromacore$calm = calm;
-    }
-
-    @Override
     public boolean chromacore$isCalmShimmering() {
         return this.chromacore$calm;
-    }
-
-    @Override
-    public boolean chromacore$isShimmering() {
-        return this.chromacore$shimmering;
     }
 
     @Override

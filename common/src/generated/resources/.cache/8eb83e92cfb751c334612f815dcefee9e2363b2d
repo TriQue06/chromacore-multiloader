@@ -1,21 +1,24 @@
-// 26.3	2026-11-30T18:21:31.6845617	chromacore-global/Tags for minecraft:block mod id chromacore
+// 26.3	2026-12-25T20:05:53.8568729	chromacore-global/Tags for minecraft:block mod id chromacore
 4a83cc3d6fa3dff5b76d06b9a6d7d33914c9fc3f data/chromacore/tags/block/yashar_visor_highlighted.json
+c1726bc906929b62404c83ed337b608d01d72214 data/c/tags/block/ores.json
 603b69c4e649c054c3d1ac31c9087df986ac582c data/minecraft/tags/block/climbable.json
 959c8d371e986e10b10748bf8437359a9b8120a1 data/minecraft/tags/block/crystal_sound_blocks.json
 4fe396bff798c06293cbd5665d1a2952cdd81f61 data/minecraft/tags/block/inside_step_sound_blocks.json
-75b2673e676fb4180128c477a475fda7429097a8 data/minecraft/tags/block/mineable/axe.json
-3f3232a79a283cdf062f70b6c8c9c5fc5fb71bff data/minecraft/tags/block/mineable/pickaxe.json
+e259fde132e1f18e409acc89ecc7af5cad1b95cd data/minecraft/tags/block/mineable/axe.json
+71b37dd8c9b5fdc02c8ddf70a1c6e7265393c4f9 data/minecraft/tags/block/mineable/hoe.json
+344e93169da3677cb673b55820b43a378b0625a7 data/minecraft/tags/block/mineable/pickaxe.json
 bea74b6dcd7e25100ed52480fcf30fdb492ee2be data/minecraft/tags/block/needs_iron_tool.json
 ef7e3ecf08152c5cbac21065f8284ad34f743d30 data/minecraft/tags/block/needs_stone_tool.json
-0f776641d610366fb768fd696fd5061665e937b9 data/minecraft/tags/block/replaceable.json
+c1726bc906929b62404c83ed337b608d01d72214 data/minecraft/tags/block/ores.json
+4e7a1fa3b123a619120bec06ff72d4a6862c1f34 data/minecraft/tags/block/replaceable.json
 4fe396bff798c06293cbd5665d1a2952cdd81f61 data/minecraft/tags/block/replaceable_by_mushrooms.json
 4fe396bff798c06293cbd5665d1a2952cdd81f61 data/minecraft/tags/block/replaceable_by_trees.json
 4fe396bff798c06293cbd5665d1a2952cdd81f61 data/minecraft/tags/block/shears_minor_breaking_speed.json
-711a635c89ae548a1c40ea506bf3a8a85e1df5f2 data/minecraft/tags/block/slabs.json
+84542eb998be2bfb569b6fbedc8cc6543c3e807c data/minecraft/tags/block/slabs.json
 d557391d3facb34a90e14fa8f57cf4e4d3ed1c8e data/minecraft/tags/block/small_flowers.json
 59237944ff1f446e55c81012ab32a1d249fd021d data/minecraft/tags/block/speleothems.json
-b6fd8d34931feca51b4a7f5b078416b005f22578 data/minecraft/tags/block/stairs.json
+a4e4016b461c5b29446d6e3db062c833a2848074 data/minecraft/tags/block/stairs.json
 a204eadc697ea8c044617479f124ffb4ecbb1da6 data/minecraft/tags/block/stone_ore_replaceables.json
 4fe396bff798c06293cbd5665d1a2952cdd81f61 data/minecraft/tags/block/sword_efficient.json
-f0623af5718349b007193b5d828d503871612799 data/minecraft/tags/block/walls.json
+976679f0d0c18933d2abc1044cc2b21baa41f8ed data/minecraft/tags/block/walls.json
 4fe396bff798c06293cbd5665d1a2952cdd81f61 data/minecraft/tags/block/washed_away_by_fluids.json

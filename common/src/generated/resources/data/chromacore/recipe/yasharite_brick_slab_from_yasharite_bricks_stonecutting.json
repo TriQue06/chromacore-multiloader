@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "chromacore:yasharite_bricks",
+  "result": {
+    "count": 2,
+    "id": "chromacore:yasharite_brick_slab"
+  }
+}

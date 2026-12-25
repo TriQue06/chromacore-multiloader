@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "chromacore:phoenixtone",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " P",
+    "S "
+  ],
+  "result": {
+    "id": "chromacore:phoenix_wand"
+  }
+}

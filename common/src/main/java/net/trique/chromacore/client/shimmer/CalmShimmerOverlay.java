@@ -1,10 +1,11 @@
 package net.trique.chromacore.client.shimmer;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
+import net.trique.chromacore.client.Vignette;
 import net.trique.chromacore.registry.ModMobEffects;
 
 /**
@@ -61,22 +62,6 @@ public final class CalmShimmerOverlay {
         gg.fill(0, 0, w, h, ARGB.color(Math.round(wash * 255), r, g, b));
 
         // brighter glow toward the edges
-        int steps = 10;
-        int thickness = Math.max(2, Math.min(w, h) / 36);
-        float edge = s * (0.16F + 0.1F * breathe);
-        for (int k = 0; k < steps; k++) {
-            float f = 1.0F - k / (float) steps;
-            int a = Math.round(Mth.clamp(edge * f * f, 0.0F, 1.0F) * 255);
-            if (a <= 0) {
-                continue;
-            }
-            int color = ARGB.color(a, r, g, b);
-            int o = k * thickness;
-            int i = o + thickness;
-            gg.fill(o, o, w - o, i, color);
-            gg.fill(o, h - i, w - o, h - o, color);
-            gg.fill(o, i, i, h - i, color);
-            gg.fill(w - i, i, w - o, h - i, color);
-        }
+        Vignette.render(gg, w, h, ARGB.color(r, g, b), s * (0.16F + 0.1F * breathe), 10, 36);
     }
 }

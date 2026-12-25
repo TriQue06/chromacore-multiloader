@@ -9,6 +9,11 @@
               "type": "minecraft:bat",
               "count": 8,
               "weight": 10
+            },
+            {
+              "type": "chromacore:yashar_eye",
+              "count": 1,
+              "weight": 30
             }
           ],
           "monster": [

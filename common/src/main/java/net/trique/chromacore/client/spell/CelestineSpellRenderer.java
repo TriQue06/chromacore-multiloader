@@ -1,41 +1,23 @@
 package net.trique.chromacore.client.spell;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.ARGB;
-import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.world.phys.AABB;
-import net.trique.chromacore.Constants;
-import net.trique.chromacore.entity.CelestineSpellEntity;
-import net.trique.chromacore.entity.CelestineSpellTimeline;
-import org.joml.Matrix4f;
-
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.world.phys.AABB;
+import net.trique.chromacore.entity.CelestineSpellEntity;
+import net.trique.chromacore.entity.CelestineSpellTimeline;
 
-/**
- * Draws the spell's rune planes as flat 2D quads lying in the world (not camera-facing).
- *
- * Uses the "text" render type (what vanilla uses for maps in item frames): it has no directional
- * shading, so a plane looks exactly as bright from below as from above, renders full-bright,
- * keeps transparent pixels transparent, and supports fading through vertex alpha. Each plane is
- * one quad per side (the pipeline culls back faces), so seen from below it is the mirror image,
- * like a real flat sheet.
- */
-public class CelestineSpellRenderer extends EntityRenderer<CelestineSpellEntity, CelestineSpellRenderState> {
+/** Draws the rune planes of the Celestine Wand spell; {@link CelestineSpellAnimator} decides where they are. */
+public class CelestineSpellRenderer extends EntityRenderer<CelestineSpellEntity, CelestineSpellRenderer.State> {
 
-    private static final RenderType CIRCLE = RenderTypes.text(
-            Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/entity/celestine_spell/circle.png"));
-    private static final RenderType RUNES = RenderTypes.text(
-            Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/entity/celestine_spell/runes.png"));
+    private static final RenderType CIRCLE = SpellPlanes.type("celestine_spell/circle");
+    private static final RenderType RUNES = SpellPlanes.type("celestine_spell/runes");
 
     private final List<CelestineSpellAnimator.Layer> layers = new ArrayList<>();
 
@@ -45,38 +27,14 @@ public class CelestineSpellRenderer extends EntityRenderer<CelestineSpellEntity,
     }
 
     @Override
-    public void submit(CelestineSpellRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+    public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         this.layers.clear();
         CelestineSpellAnimator.collect(state.spellAge, this.layers);
         for (CelestineSpellAnimator.Layer layer : this.layers) {
-            if (layer.alpha() <= 0.0F || layer.size() <= 0.0F) {
-                continue;
-            }
-            poseStack.pushPose();
-            poseStack.translate(0.0F, layer.y(), 0.0F);
-            poseStack.rotateDegrees(Axis.YP, -(state.yRot + layer.angle()));
-            float half = layer.size() * 0.5F;
-            int color = ARGB.white(Math.min(1.0F, layer.alpha()));
-            collector.submitCustomGeometry(poseStack, layer.texture() == CelestineSpellAnimator.Texture.CIRCLE ? CIRCLE : RUNES,
-                    (pose, buffer) -> plane(pose.pose(), buffer, half, color));
-            poseStack.popPose();
+            RenderType type = layer.texture() == CelestineSpellAnimator.Texture.CIRCLE ? CIRCLE : RUNES;
+            SpellPlanes.submit(poseStack, collector, type, layer.y(), layer.size(), -(state.yRot + layer.angle()), layer.alpha());
         }
         super.submit(state, poseStack, collector, camera);
-    }
-
-    /** A horizontal square, both windings so it is visible from above and from below. */
-    static void plane(Matrix4f pose, VertexConsumer buffer, float h, int color) {
-        int light = LightCoordsUtil.FULL_BRIGHT;
-        // top side (counter-clockwise seen from above)
-        buffer.addVertex(pose, -h, 0.0F, -h).setColor(color).setUv(0.0F, 0.0F).setLight(light);
-        buffer.addVertex(pose, -h, 0.0F, h).setColor(color).setUv(0.0F, 1.0F).setLight(light);
-        buffer.addVertex(pose, h, 0.0F, h).setColor(color).setUv(1.0F, 1.0F).setLight(light);
-        buffer.addVertex(pose, h, 0.0F, -h).setColor(color).setUv(1.0F, 0.0F).setLight(light);
-        // bottom side (same quad, reversed winding)
-        buffer.addVertex(pose, h, 0.0F, -h).setColor(color).setUv(1.0F, 0.0F).setLight(light);
-        buffer.addVertex(pose, h, 0.0F, h).setColor(color).setUv(1.0F, 1.0F).setLight(light);
-        buffer.addVertex(pose, -h, 0.0F, h).setColor(color).setUv(0.0F, 1.0F).setLight(light);
-        buffer.addVertex(pose, -h, 0.0F, -h).setColor(color).setUv(0.0F, 0.0F).setLight(light);
     }
 
     @Override
@@ -87,14 +45,21 @@ public class CelestineSpellRenderer extends EntityRenderer<CelestineSpellEntity,
     }
 
     @Override
-    public CelestineSpellRenderState createRenderState() {
-        return new CelestineSpellRenderState();
+    public State createRenderState() {
+        return new State();
     }
 
     @Override
-    public void extractRenderState(CelestineSpellEntity entity, CelestineSpellRenderState state, float partialTicks) {
+    public void extractRenderState(CelestineSpellEntity entity, State state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
         state.spellAge = entity.getSpellAge(partialTicks);
         state.yRot = entity.getYRot();
+    }
+
+    public static class State extends EntityRenderState {
+        /** Ticks since the spell started, including partial tick. */
+        public float spellAge;
+        /** Caster's yaw at cast time; the whole rune stage is turned to face it. */
+        public float yRot;
     }
 }

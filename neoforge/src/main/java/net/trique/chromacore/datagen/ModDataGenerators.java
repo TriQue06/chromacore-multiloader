@@ -1,13 +1,13 @@
 package net.trique.chromacore.datagen;
 
-import net.trique.chromacore.worldgen.ModBiomes;
-import net.trique.chromacore.worldgen.ModConfiguredFeatures;
-import net.trique.chromacore.worldgen.ModPlacedFeatures;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
+import net.trique.chromacore.worldgen.ModBiomes;
+import net.trique.chromacore.worldgen.ModConfiguredFeatures;
+import net.trique.chromacore.worldgen.ModPlacedFeatures;
 
 public class ModDataGenerators {
 

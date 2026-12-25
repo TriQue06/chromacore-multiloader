@@ -10,16 +10,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.util.Util;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.trique.chromacore.registry.ModEntities;
@@ -33,7 +31,7 @@ import org.jspecify.annotations.Nullable;
  * racing out, and a celestine spell (rune circle plus rune rings above and below) blooming in the
  * middle, spinning down and fading.
  */
-public class CelestineBlastEntity extends Entity {
+public class CelestineBlastEntity extends SpellEntity {
 
     public static final int LIFETIME = 40;
     /** Everything alive within this many blocks of the centre is thrown. */
@@ -48,7 +46,6 @@ public class CelestineBlastEntity extends Entity {
     private static final double LIFT_CENTER = 1.45;
     private static final double LIFT_EDGE = 0.9;
 
-    private static final EntityDataAccessor<Long> START_TIME = SynchedEntityData.defineId(CelestineBlastEntity.class, EntityDataSerializers.LONG);
     /** Size of the whole show relative to the hammer's blast (the wand's field bursts much bigger). */
     private static final EntityDataAccessor<Float> SCALE = SynchedEntityData.defineId(CelestineBlastEntity.class, EntityDataSerializers.FLOAT);
 
@@ -56,28 +53,16 @@ public class CelestineBlastEntity extends Entity {
 
     public CelestineBlastEntity(EntityType<? extends CelestineBlastEntity> type, Level level) {
         super(type, level);
-        this.noPhysics = true;
-        this.setNoGravity(true);
-    }
-
-    /** The Celestine Hammer orb's blast. */
-    public static void detonate(ServerLevel level, Vec3 at, @Nullable Entity cause) {
-        detonate(level, at, cause, false);
-    }
-
-    /** The orb's blast; with {@code spareCause} it does not throw {@code cause}. */
-    public static void detonate(ServerLevel level, Vec3 at, @Nullable Entity cause, boolean spareCause) {
-        detonate(level, at, cause, spareCause, 1.0F);
     }
 
     /**
-     * The blast of an orb at {@code scale} times its usual size: the show, the
-     * reach, the outward throw and the lift all shrink with it, and the bang is quieter and higher.
+     * The Celestine Hammer's blast at {@code scale} times the orb's size: the show, the reach, the outward throw
+     * and the lift all shrink with it, and the bang is quieter and higher. It does not throw {@code spared}.
      */
-    public static void detonate(ServerLevel level, Vec3 at, @Nullable Entity cause, boolean spareCause, float scale) {
+    public static void detonate(ServerLevel level, Vec3 at, float scale, @Nullable Entity spared) {
         float pitch = (0.95F + level.getRandom().nextFloat() * 0.1F) / Mth.sqrt(scale);
         spawnBlast(level, at, scale, 5.0F * scale, Math.min(pitch, 2.0F));
-        knockback(level, at, RADIUS * scale, PUSH_CENTER * scale, PUSH_EDGE * scale, scale, spareCause ? cause : null);
+        knockback(level, at, RADIUS * scale, PUSH_CENTER * scale, PUSH_EDGE * scale, scale, spared);
     }
 
     /**
@@ -92,7 +77,7 @@ public class CelestineBlastEntity extends Entity {
     private static void spawnBlast(ServerLevel level, Vec3 at, float scale, float volume, float pitch) {
         CelestineBlastEntity blast = new CelestineBlastEntity(ModEntities.CELESTINE_BLAST.get(), level);
         blast.snapTo(at.x, at.y, at.z, level.getRandom().nextFloat() * 360.0F, 0.0F);
-        blast.entityData.set(START_TIME, level.getGameTime());
+        blast.startSpell();
         blast.entityData.set(SCALE, scale);
         level.addFreshEntity(blast);
         level.playSound(null, at.x, at.y, at.z, ModSounds.CELESTINE_ORB_EXPLODE.get(), SoundSource.PLAYERS, volume, pitch);
@@ -106,8 +91,7 @@ public class CelestineBlastEntity extends Entity {
             if (target instanceof Player player && player.isCreative() && player.getAbilities().flying) {
                 continue;
             }
-            Vec3 body = target.position().add(0.0, target.getBbHeight() * 0.5, 0.0);
-            Vec3 offset = body.subtract(center);
+            Vec3 offset = bodyCenter(target).subtract(center);
             double dist = offset.length();
             if (dist > radius) {
                 continue;
@@ -135,7 +119,7 @@ public class CelestineBlastEntity extends Entity {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(START_TIME, -1L);
+        super.defineSynchedData(builder);
         builder.define(SCALE, 1.0F);
     }
 
@@ -143,18 +127,10 @@ public class CelestineBlastEntity extends Entity {
         return this.entityData.get(SCALE);
     }
 
-    public float getBlastAge(float partialTicks) {
-        long start = this.entityData.get(START_TIME);
-        if (start < 0L) {
-            return this.tickCount + partialTicks;
-        }
-        return (float) (this.level().getGameTime() - start) + partialTicks;
-    }
-
     @Override
     public void tick() {
         super.tick();
-        float age = this.getBlastAge(0.0F);
+        float age = this.getSpellAge(0.0F);
         if (this.level() instanceof ServerLevel) {
             if (age >= LIFETIME) {
                 this.discard();
@@ -177,27 +153,26 @@ public class CelestineBlastEntity extends Entity {
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        int[] palette = CelestineSpellEntity.PALETTE;
         float scale = this.getScale();
         int more = scale > 1.0F ? 2 : 1;
         level.addAlwaysVisibleParticle(ColorParticleOption.create(ParticleTypes.FLASH, 0xFF4FBEF9), true, x, y, z, 0.0, 0.0, 0.0);
         level.addAlwaysVisibleParticle(ColorParticleOption.create(ParticleTypes.FLASH, 0xFFCDF6F9), true, x, y, z, 0.0, 0.0, 0.0);
         level.addAlwaysVisibleParticle(ParticleTypes.GUST_EMITTER_LARGE, true, x, y, z, 0.0, 0.0, 0.0);
         for (int i = 0; i < 150 * more; i++) {
-            Vec3 n = CelestineOrbEntity.randomUnit(random);
+            Vec3 n = randomDirection(random);
             double speed = (0.6 + random.nextDouble() * 1.0) * Math.sqrt(scale);
             level.addAlwaysVisibleParticle(ParticleTypes.END_ROD, true, x, y, z, n.x * speed, n.y * speed, n.z * speed);
         }
         for (int i = 0; i < 60; i++) {
-            Vec3 n = CelestineOrbEntity.randomUnit(random);
+            Vec3 n = randomDirection(random);
             double speed = 0.8 + random.nextDouble() * 0.9;
             level.addAlwaysVisibleParticle(ParticleTypes.ELECTRIC_SPARK, true, x, y, z, n.x * speed, n.y * speed, n.z * speed);
         }
         // dust hardly keeps its velocity, so it is scattered through the blast volume instead
         for (int i = 0; i < 220 * more; i++) {
-            Vec3 n = CelestineOrbEntity.randomUnit(random);
+            Vec3 n = randomDirection(random);
             double r = Math.cbrt(random.nextDouble()) * 7.0 * scale;
-            int color = palette[random.nextInt(palette.length)];
+            int color = Util.getRandom(CelestineSpellEntity.PALETTE, random);
             level.addAlwaysVisibleParticle(new DustParticleOptions(color, 1.8F + random.nextFloat() * 1.6F), true,
                     x + n.x * r, y + n.y * r, z + n.z * r, 0.0, 0.0, 0.0);
         }
@@ -218,9 +193,9 @@ public class CelestineBlastEntity extends Entity {
         Level level = this.level();
         RandomSource random = this.random;
         for (int i = 0; i < 4; i++) {
-            Vec3 n = CelestineOrbEntity.randomUnit(random);
+            Vec3 n = randomDirection(random);
             double r = Math.sqrt(random.nextDouble()) * 8.0 * this.getScale();
-            int color = CelestineSpellEntity.PALETTE[2 + random.nextInt(CelestineSpellEntity.PALETTE.length - 2)];
+            int color = brightColor(CelestineSpellEntity.PALETTE, random);
             level.addParticle(new DustParticleOptions(color, 1.0F + random.nextFloat()),
                     this.getX() + n.x * r, this.getY() + n.y * r * 0.5, this.getZ() + n.z * r, 0.0, -0.05, 0.0);
         }
@@ -233,30 +208,7 @@ public class CelestineBlastEntity extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
-        return false;
-    }
-
-    @Override
-    public boolean isPickable() {
-        return false;
-    }
-
-    @Override
-    public boolean shouldBeSaved() {
-        return false;
-    }
-
-    @Override
     public boolean shouldRenderAtSqrDistance(double distanceSqr) {
         return distanceSqr < 192.0 * 192.0;
-    }
-
-    @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-    }
-
-    @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
     }
 }

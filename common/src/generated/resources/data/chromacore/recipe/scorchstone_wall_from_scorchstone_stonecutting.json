@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "chromacore:scorchstone",
+  "result": {
+    "id": "chromacore:scorchstone_wall"
+  }
+}

@@ -1,13 +1,12 @@
 package net.trique.chromacore.item;
 
+import java.util.Map;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
-
-import java.util.Map;
 
 /**
  * Celestine Spike item. Used on the top or bottom of a block it places the classic vertical spike (stalagmite /

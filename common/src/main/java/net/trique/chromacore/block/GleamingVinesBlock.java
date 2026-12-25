@@ -1,6 +1,5 @@
 package net.trique.chromacore.block;
 
-import net.trique.chromacore.registry.ModBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
@@ -9,6 +8,7 @@ import net.minecraft.world.level.block.NetherVines;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.trique.chromacore.registry.ModBlocks;
 
 public class GleamingVinesBlock extends GrowingPlantHeadBlock {
 

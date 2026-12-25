@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "chromacore:yasharium_from_smelting_yasharium_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_yasharium_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "chromacore:yasharium_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_yasharium_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "chromacore:yasharium_from_smelting_yasharium_ore"
+    ]
+  }
+}

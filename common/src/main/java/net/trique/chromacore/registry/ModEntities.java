@@ -1,27 +1,28 @@
 package net.trique.chromacore.registry;
 
+import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.trique.chromacore.Constants;
 import net.trique.chromacore.entity.CelestineBlastEntity;
 import net.trique.chromacore.entity.CelestineFieldEntity;
 import net.trique.chromacore.entity.CelestineOrbEntity;
-import net.trique.chromacore.entity.CelestineSpellEntity;
 import net.trique.chromacore.entity.CelestineShieldBurstEntity;
-import net.trique.chromacore.entity.PhoenixAuraEntity;
-import net.trique.chromacore.entity.PhoenixRebirthEntity;
-import net.trique.chromacore.entity.PhoenixOreBurstEntity;
-import net.trique.chromacore.entity.PhoenixBoltEntity;
-import net.trique.chromacore.entity.PhoenixSpellEntity;
+import net.trique.chromacore.entity.CelestineSpellEntity;
 import net.trique.chromacore.entity.GhostArrowEntity;
 import net.trique.chromacore.entity.GravitiumBurstEntity;
+import net.trique.chromacore.entity.PhoenixAuraEntity;
+import net.trique.chromacore.entity.PhoenixBoltEntity;
+import net.trique.chromacore.entity.PhoenixOreBurstEntity;
+import net.trique.chromacore.entity.PhoenixRebirthEntity;
+import net.trique.chromacore.entity.PhoenixSpellEntity;
+import net.trique.chromacore.entity.YasharEyeEntity;
 import net.trique.chromacore.entity.YashariumSpellEntity;
 import net.trique.chromacore.platform.Services;
-
-import java.util.function.Supplier;
 
 public class ModEntities {
 
@@ -34,125 +35,67 @@ public class ModEntities {
                             .updateInterval(1)
                             .build(key("ghost_arrow")));
 
-    public static final Supplier<EntityType<CelestineSpellEntity>> CELESTINE_SPELL =
-            Services.REGISTRY.registerEntityType("celestine_spell", () ->
-                    EntityType.Builder.<CelestineSpellEntity>of(CelestineSpellEntity::new, MobCategory.MISC)
+    public static final Supplier<EntityType<YasharEyeEntity>> YASHAR_EYE =
+            Services.REGISTRY.registerEntityType("yashar_eye", () ->
+                    EntityType.Builder.of(YasharEyeEntity::new, MobCategory.AMBIENT)
                             .noLootTable()
-                            .sized(0.5F, 0.1F)
-                            .fireImmune()
-                            .clientTrackingRange(8)
-                            .updateInterval(20)
-                            .build(key("celestine_spell")));
+                            .sized(1.5F, 1.5F)
+                            .eyeHeight(0.75F)
+                            .clientTrackingRange(5)
+                            .build(key("yashar_eye")));
+
+    public static final Supplier<EntityType<CelestineSpellEntity>> CELESTINE_SPELL =
+            registerSpell("celestine_spell", CelestineSpellEntity::new, 0.5F, 0.1F, 8, 20);
 
     public static final Supplier<EntityType<YashariumSpellEntity>> YASHARIUM_SPELL =
-            Services.REGISTRY.registerEntityType("yasharium_spell", () ->
-                    EntityType.Builder.<YashariumSpellEntity>of(YashariumSpellEntity::new, MobCategory.MISC)
-                            .noLootTable()
-                            .sized(0.5F, 0.5F)
-                            .fireImmune()
-                            .clientTrackingRange(8)
-                            .updateInterval(20)
-                            .build(key("yasharium_spell")));
+            registerSpell("yasharium_spell", YashariumSpellEntity::new, 0.5F, 0.5F, 8, 20);
 
     public static final Supplier<EntityType<GravitiumBurstEntity>> GRAVITIUM_BURST =
-            Services.REGISTRY.registerEntityType("gravitium_burst", () ->
-                    EntityType.Builder.<GravitiumBurstEntity>of(GravitiumBurstEntity::new, MobCategory.MISC)
-                            .noLootTable()
-                            .sized(0.5F, 0.5F)
-                            .fireImmune()
-                            .clientTrackingRange(8)
-                            .updateInterval(20)
-                            .build(key("gravitium_burst")));
+            registerSpell("gravitium_burst", GravitiumBurstEntity::new, 0.5F, 0.5F, 8, 20);
 
     public static final Supplier<EntityType<PhoenixOreBurstEntity>> PHOENIX_ORE_BURST =
-            Services.REGISTRY.registerEntityType("phoenix_ore_burst", () ->
-                    EntityType.Builder.<PhoenixOreBurstEntity>of(PhoenixOreBurstEntity::new, MobCategory.MISC)
-                            .noLootTable()
-                            .sized(0.5F, 0.5F)
-                            .fireImmune()
-                            .clientTrackingRange(8)
-                            .updateInterval(20)
-                            .build(key("phoenix_ore_burst")));
+            registerSpell("phoenix_ore_burst", PhoenixOreBurstEntity::new, 0.5F, 0.5F, 8, 20);
 
     public static final Supplier<EntityType<PhoenixSpellEntity>> PHOENIX_SPELL =
-            Services.REGISTRY.registerEntityType("phoenix_spell", () ->
-                    EntityType.Builder.<PhoenixSpellEntity>of(PhoenixSpellEntity::new, MobCategory.MISC)
-                            .noLootTable()
-                            .sized(0.5F, 0.1F)
-                            .fireImmune()
-                            .clientTrackingRange(8)
-                            .updateInterval(1)
-                            .build(key("phoenix_spell")));
+            registerSpell("phoenix_spell", PhoenixSpellEntity::new, 0.5F, 0.1F, 8, 1);
 
     public static final Supplier<EntityType<PhoenixBoltEntity>> PHOENIX_BOLT =
-            Services.REGISTRY.registerEntityType("phoenix_bolt", () ->
-                    EntityType.Builder.<PhoenixBoltEntity>of(PhoenixBoltEntity::new, MobCategory.MISC)
-                            .noLootTable()
-                            .sized(0.4F, 0.4F)
-                            .fireImmune()
-                            .clientTrackingRange(8)
-                            .updateInterval(1)
-                            .build(key("phoenix_bolt")));
+            registerSpell("phoenix_bolt", PhoenixBoltEntity::new, 0.4F, 0.4F, 8, 1);
 
     public static final Supplier<EntityType<PhoenixAuraEntity>> PHOENIX_AURA =
-            Services.REGISTRY.registerEntityType("phoenix_aura", () ->
-                    EntityType.Builder.<PhoenixAuraEntity>of(PhoenixAuraEntity::new, MobCategory.MISC)
-                            .noLootTable()
-                            .sized(0.2F, 0.2F)
-                            .fireImmune()
-                            .clientTrackingRange(8)
-                            .updateInterval(1)
-                            .build(key("phoenix_aura")));
+            registerSpell("phoenix_aura", PhoenixAuraEntity::new, 0.2F, 0.2F, 8, 1);
 
     public static final Supplier<EntityType<PhoenixRebirthEntity>> PHOENIX_REBIRTH =
-            Services.REGISTRY.registerEntityType("phoenix_rebirth", () ->
-                    EntityType.Builder.<PhoenixRebirthEntity>of(PhoenixRebirthEntity::new, MobCategory.MISC)
-                            .noLootTable()
-                            .sized(0.5F, 0.5F)
-                            .fireImmune()
-                            .clientTrackingRange(8)
-                            .updateInterval(20)
-                            .build(key("phoenix_rebirth")));
+            registerSpell("phoenix_rebirth", PhoenixRebirthEntity::new, 0.5F, 0.5F, 8, 20);
 
     public static final Supplier<EntityType<CelestineOrbEntity>> CELESTINE_ORB =
-            Services.REGISTRY.registerEntityType("celestine_orb", () ->
-                    EntityType.Builder.<CelestineOrbEntity>of(CelestineOrbEntity::new, MobCategory.MISC)
-                            .noLootTable()
-                            .sized(0.5F, 0.5F)
-                            .fireImmune()
-                            .clientTrackingRange(10)
-                            .updateInterval(1)
-                            .build(key("celestine_orb")));
+            registerSpell("celestine_orb", CelestineOrbEntity::new, 0.5F, 0.5F, 10, 1);
 
     public static final Supplier<EntityType<CelestineBlastEntity>> CELESTINE_BLAST =
-            Services.REGISTRY.registerEntityType("celestine_blast", () ->
-                    EntityType.Builder.<CelestineBlastEntity>of(CelestineBlastEntity::new, MobCategory.MISC)
-                            .noLootTable()
-                            .sized(0.5F, 0.5F)
-                            .fireImmune()
-                            .clientTrackingRange(10)
-                            .updateInterval(20)
-                            .build(key("celestine_blast")));
+            registerSpell("celestine_blast", CelestineBlastEntity::new, 0.5F, 0.5F, 10, 20);
 
     public static final Supplier<EntityType<CelestineShieldBurstEntity>> CELESTINE_SHIELD_BURST =
-            Services.REGISTRY.registerEntityType("celestine_shield_burst", () ->
-                    EntityType.Builder.<CelestineShieldBurstEntity>of(CelestineShieldBurstEntity::new, MobCategory.MISC)
-                            .noLootTable()
-                            .sized(0.5F, 0.5F)
-                            .fireImmune()
-                            .clientTrackingRange(10)
-                            .updateInterval(1)
-                            .build(key("celestine_shield_burst")));
+            registerSpell("celestine_shield_burst", CelestineShieldBurstEntity::new, 0.5F, 0.5F, 10, 1);
 
     public static final Supplier<EntityType<CelestineFieldEntity>> CELESTINE_FIELD =
-            Services.REGISTRY.registerEntityType("celestine_field", () ->
-                    EntityType.Builder.<CelestineFieldEntity>of(CelestineFieldEntity::new, MobCategory.MISC)
-                            .noLootTable()
-                            .sized(0.5F, 0.5F)
-                            .fireImmune()
-                            .clientTrackingRange(10)
-                            .updateInterval(20)
-                            .build(key("celestine_field")));
+            registerSpell("celestine_field", CelestineFieldEntity::new, 0.5F, 0.5F, 10, 20);
+
+    /**
+     * A spell effect: nothing burns it and it drops nothing.
+     *
+     * @param trackingRange  how far away players still see it, in chunks
+     * @param updateInterval ticks between position updates; 1 for effects that move
+     */
+    private static <T extends Entity> Supplier<EntityType<T>> registerSpell(String id, EntityType.EntityFactory<T> factory,
+                                                                            float width, float height, int trackingRange, int updateInterval) {
+        return Services.REGISTRY.registerEntityType(id, () -> EntityType.Builder.of(factory, MobCategory.MISC)
+                .noLootTable()
+                .sized(width, height)
+                .fireImmune()
+                .clientTrackingRange(trackingRange)
+                .updateInterval(updateInterval)
+                .build(key(id)));
+    }
 
     private static ResourceKey<EntityType<?>> key(String id) {
         return ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Constants.MOD_ID, id));

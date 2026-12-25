@@ -1,21 +1,22 @@
 package net.trique.chromacore.datagen;
 
-import net.trique.chromacore.Constants;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import java.util.concurrent.CompletableFuture;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
+import net.trique.chromacore.Constants;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.concurrent.CompletableFuture;
-
+/** Writes the block states, block and item models and item definitions of everything in the mod. */
 public class ModBlockStateProvider implements DataProvider {
 
     private static final String STAIRS_TEMPLATE = """
@@ -91,17 +92,6 @@ public class ModBlockStateProvider implements DataProvider {
             }
             """;
 
-    private static final String WALL_FAN_TEMPLATE = """
-            {
-              "variants": {
-                "facing=east": { "model": "%1$s", "y": 90 },
-                "facing=north": { "model": "%1$s" },
-                "facing=south": { "model": "%1$s", "y": 180 },
-                "facing=west": { "model": "%1$s", "y": 270 }
-              }
-            }
-            """;
-
     private static final String HUGE_MUSHROOM_TEMPLATE = """
             {
               "multipart": [
@@ -149,7 +139,15 @@ public class ModBlockStateProvider implements DataProvider {
             """;
 
     private static final String[] SPELEOTHEM_THICKNESSES = { "tip", "tip_merge", "middle", "frustum", "base" };
-    private static final String[] SPELEOTHEM_DIRECTIONS = { "up", "down" };
+    /** In the order of their y rotation: 0, 90, 180 and 270 degrees. */
+    private static final String[] HORIZONTAL_FACINGS = { "north", "east", "south", "west" };
+
+    /** How much bigger wands and the hammer look in other players' hands and in your own. */
+    private static final float THIRD_PERSON_SCALE = 1.5F;
+    private static final float FIRST_PERSON_SCALE = 1.25F;
+    /** The pixel the hand closes on, from the texture centre (x right, y up): low on the shaft of the sprites. */
+    private static final Vector3f WAND_GRIP = new Vector3f(-5.0F, -5.0F, 0.0F);
+    private static final Vector3f HAMMER_GRIP = new Vector3f(-3.0F, -3.0F, 0.0F);
 
     private static final String CLUSTER_TEMPLATE = """
             {
@@ -185,6 +183,9 @@ public class ModBlockStateProvider implements DataProvider {
             """;
 
     private final PackOutput output;
+    private final Map<Identifier, JsonElement> blockStates = new HashMap<>();
+    private final Map<Identifier, JsonElement> models = new HashMap<>();
+    private final Map<Identifier, JsonElement> items = new HashMap<>();
 
     public ModBlockStateProvider(PackOutput output) {
         this.output = output;
@@ -192,525 +193,300 @@ public class ModBlockStateProvider implements DataProvider {
 
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
-
-        Map<Identifier, JsonElement> blockStates = new HashMap<>();
-        Map<Identifier, JsonElement> models = new HashMap<>();
-        Map<Identifier, JsonElement> items = new HashMap<>();
-
-        addSimpleBlock(blockStates, models, items, "lepidolite");
-        addSimpleBlock(blockStates, models, items, "polished_lepidolite");
-        addSimpleBlock(blockStates, models, items, "chiseled_lepidolite");
-        addSimpleBlock(blockStates, models, items, "lepidolite_bricks");
-
-        addStairsSlabWall(blockStates, models, items, "lepidolite", "lepidolite_stairs", "lepidolite_slab", "lepidolite_wall");
-        addStairsSlabWall(blockStates, models, items, "polished_lepidolite", "polished_lepidolite_stairs", "polished_lepidolite_slab", "polished_lepidolite_wall");
-        addStairsSlabWall(blockStates, models, items, "lepidolite_bricks", "lepidolite_brick_stairs", "lepidolite_brick_slab", "lepidolite_brick_wall");
-
-        addCrossBlock(blockStates, models, items, "shimmerbloom");
-        addCrossBlock(blockStates, models, items, "purple_mushroom");
-        addCoralFan(blockStates, models, items, "shimmerbloom_fan");
-        addCoralWallFan(blockStates, models, "shimmerbloom_wall_fan", "shimmerbloom_fan");
-        addShimmerbloomSneezeStates(blockStates);
-
-        addHugeMushroomBlock(blockStates, models, items, "purple_mushroom_block");
-        addHugeMushroomBlock(blockStates, models, items, "purple_mushroom_stem");
-
-        addSimpleBlock(blockStates, models, items, "shimmerlight");
-
-        addCrossBlockCustomItemIcon(blockStates, models, items, "gleaming_vines", "gleaming_vines_plant");
-        addCrossBlockNoItem(blockStates, models, "gleaming_vines_plant");
-
-        addSimpleBlock(blockStates, models, items, "scorchstone");
-        addCrossBlockCustomItemIcon(blockStates, models, items, "scorching_vines", "scorching_vines_plant");
-        addCrossBlockNoItem(blockStates, models, "scorching_vines_plant");
-        addCrossBlock(blockStates, models, items, "scorching_shrub");
-        addEmissiveCrossBlock(blockStates, models, items, "scorching_poppy");
-
-        addSimpleBlock(blockStates, models, items, "celestine_block");
-        addPointedCrystal(blockStates, models, items, "celestine_spike");
-        addWallPointedCrystal(blockStates, "wall_celestine_spike", "celestine_spike");
-
-        addClusterBlock(blockStates, models, items, "gravitium_cluster");
-
-
-        addSimpleItem(models, items, "shimmer_dust");
-        addSimpleItem(models, items, "shimmer_capsule");
-        addSimpleItem(models, items, "celestine_shard");
-        addSimpleItem(models, items, "shimmer_0");
-        addSimpleItem(models, items, "shimmer_1");
-        addSimpleItem(models, items, "shimmer_2");
-        items.remove(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "shimmer_0"));
-        items.remove(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "shimmer_1"));
-        items.remove(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "shimmer_2"));
-        items.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "shimmer"), JsonParser.parseString("""
-                {"model":{"type":"minecraft:range_dispatch","property":"minecraft:custom_model_data","index":0,
-                "fallback":{"type":"minecraft:model","model":"chromacore:item/shimmer_0"},
-                "entries":[{"threshold":1,"model":{"type":"minecraft:model","model":"chromacore:item/shimmer_1"}},
-                {"threshold":2,"model":{"type":"minecraft:model","model":"chromacore:item/shimmer_2"}}]}}
-                """));
-
-        addPillarBlock(blockStates, models, items, "gravitium_block");
-        addSimpleBlock(blockStates, models, items, "phoenixtone_block");
-        addSimpleBlock(blockStates, models, items, "phoenixtone_ore");
-        addSimpleBlock(blockStates, models, items, "yasharium_block");
-        addSimpleBlock(blockStates, models, items, "yasharium_ore");
-        addSimpleBlock(blockStates, models, items, "yasharite");
-        addSimpleBlock(blockStates, models, items, "polished_yasharite");
-        addSimpleBlock(blockStates, models, items, "yasharite_bricks");
-
-        addBigHeldItem(models, items, "celestine_wand", false);
-        addCelestineHammer(models, items);
-        // held by the blue gem in the middle of the sprite, not by a handle
-        addCelestineShield(items);
-        addHandheldItem(models, items, "shadowstep_dagger");
-        addBigHeldItem(models, items, "phoenix_wand", false);
-        addSimpleItem(models, items, "gravitium");
-        addSimpleItem(models, items, "yashar_visor");
-        addSimpleItem(models, items, "phoenixtone");
-        addSimpleItem(models, items, "yasharium");
-        addSimpleItem(models, items, "yasharium_lichen");
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/yasharium_lichen"),
-                JsonParser.parseString("{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"chromacore:block/yasharium_lichen\"}}"));
-        addBowItem(models, items, "ghost_bow");
-
-        PackOutput.PathProvider blockStatePath = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "blockstates");
-        PackOutput.PathProvider modelPath = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "models");
-        PackOutput.PathProvider itemPath = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "items");
+        this.addStones();
+        this.addPlants();
+        this.addCrystalsAndOres();
+        this.addItems();
 
         return CompletableFuture.allOf(
-                DataProvider.saveAll(cache, element -> element, blockStatePath::json, blockStates),
-                DataProvider.saveAll(cache, element -> element, modelPath::json, models),
-                DataProvider.saveAll(cache, element -> element, itemPath::json, items)
+                this.saveAll(cache, "blockstates", this.blockStates),
+                this.saveAll(cache, "models", this.models),
+                this.saveAll(cache, "items", this.items)
         );
     }
 
-    private void addSimpleBlock(Map<Identifier, JsonElement> blockStates, Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name) {
-
-        Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
-        String textureRef = Constants.MOD_ID + ":block/" + name;
-
-        JsonObject blockState = new JsonObject();
-        JsonObject variant = new JsonObject();
-        JsonObject variantEntry = new JsonObject();
-        variantEntry.addProperty("model", textureRef);
-        variant.add("", variantEntry);
-        blockState.add("variants", variant);
-        blockStates.put(id, blockState);
-
-        JsonObject model = new JsonObject();
-        model.addProperty("parent", "minecraft:block/cube_all");
-        JsonObject textures = new JsonObject();
-        textures.addProperty("all", textureRef);
-        model.add("textures", textures);
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + name), model);
-
-        items.put(id, itemDefinition(textureRef));
+    private CompletableFuture<?> saveAll(CachedOutput cache, String folder, Map<Identifier, JsonElement> files) {
+        return DataProvider.saveAll(cache, element -> element,
+                this.output.createPathProvider(PackOutput.Target.RESOURCE_PACK, folder)::json, files);
     }
 
-    private void addStairsSlabWall(Map<Identifier, JsonElement> blockStates, Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String baseName, String stairsName, String slabName, String wallName) {
+    private void addStones() {
+        this.addSimpleBlock("lepidolite");
+        this.addSimpleBlock("polished_lepidolite");
+        this.addSimpleBlock("chiseled_lepidolite");
+        this.addSimpleBlock("lepidolite_bricks");
+        this.addStairsSlabWall("lepidolite", "lepidolite");
+        this.addStairsSlabWall("polished_lepidolite", "polished_lepidolite");
+        this.addStairsSlabWall("lepidolite_bricks", "lepidolite_brick");
 
-        String textureRef = Constants.MOD_ID + ":block/" + baseName;
+        this.addSimpleBlock("yasharite");
+        this.addSimpleBlock("polished_yasharite");
+        this.addSimpleBlock("yasharite_bricks");
+        this.addStairsSlabWall("yasharite", "yasharite");
+        this.addStairsSlabWall("polished_yasharite", "polished_yasharite");
+        this.addStairsSlabWall("yasharite_bricks", "yasharite_brick");
 
-        String stairsModelId = Constants.MOD_ID + ":block/" + stairsName;
-        blockStates.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, stairsName), JsonParser.parseString(STAIRS_TEMPLATE.formatted(stairsModelId)));
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + stairsName), stairsModel("minecraft:block/stairs", textureRef));
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + stairsName + "_inner"), stairsModel("minecraft:block/inner_stairs", textureRef));
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + stairsName + "_outer"), stairsModel("minecraft:block/outer_stairs", textureRef));
-        items.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, stairsName), itemDefinition(stairsModelId));
-
-        String slabModelId = Constants.MOD_ID + ":block/" + slabName;
-        blockStates.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, slabName), JsonParser.parseString(SLAB_TEMPLATE.formatted(slabModelId, textureRef)));
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + slabName), stairsModel("minecraft:block/slab", textureRef));
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + slabName + "_top"), stairsModel("minecraft:block/slab_top", textureRef));
-        items.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, slabName), itemDefinition(slabModelId));
-
-        String wallModelId = Constants.MOD_ID + ":block/" + wallName;
-        blockStates.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, wallName), JsonParser.parseString(WALL_TEMPLATE.formatted(wallModelId)));
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + wallName + "_post"), wallModel("minecraft:block/template_wall_post", textureRef));
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + wallName + "_side"), wallModel("minecraft:block/template_wall_side", textureRef));
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + wallName + "_side_tall"), wallModel("minecraft:block/template_wall_side_tall", textureRef));
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + wallName + "_inventory"), wallModel("minecraft:block/wall_inventory", textureRef));
-        items.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, wallName), itemDefinition(wallModelId + "_inventory"));
+        this.addSimpleBlock("scorchstone");
+        this.addStairsSlabWall("scorchstone", "scorchstone");
     }
 
-    private void addCrossBlock(Map<Identifier, JsonElement> blockStates, Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name) {
+    private void addPlants() {
+        this.addShimmerblooms();
+        this.addCrossBlock("purple_mushroom");
+        this.addHugeMushroomBlock("purple_mushroom_block");
+        this.addHugeMushroomBlock("purple_mushroom_stem");
+        this.addSimpleBlock("shimmerlight");
 
-        Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
-        String textureRef = Constants.MOD_ID + ":block/" + name;
-        String blockModelId = Constants.MOD_ID + ":block/" + name;
-        String itemModelId = Constants.MOD_ID + ":item/" + name;
+        this.addVines("gleaming_vines");
+        this.addVines("scorching_vines");
+        this.addCrossBlock("scorching_shrub");
+        this.addEmissiveCrossBlock("scorching_poppy");
 
-        JsonObject blockState = new JsonObject();
-        JsonObject variant = new JsonObject();
-        JsonObject variantEntry = new JsonObject();
-        variantEntry.addProperty("model", blockModelId);
-        variant.add("", variantEntry);
-        blockState.add("variants", variant);
-        blockStates.put(id, blockState);
-
-        JsonObject model = new JsonObject();
-        model.addProperty("parent", "minecraft:block/cross");
-        JsonObject textures = new JsonObject();
-        textures.addProperty("cross", textureRef);
-        model.add("textures", textures);
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + name), model);
-
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/" + name), itemSpriteModel(textureRef));
-        items.put(id, itemDefinition(itemModelId));
+        // the lichen's block state and block model are written by hand
+        this.addSpriteItem("yasharium_lichen", block("yasharium_lichen"));
     }
 
-    private void addCrossBlockCustomItemIcon(Map<Identifier, JsonElement> blockStates, Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name, String itemIconTextureName) {
+    private void addCrystalsAndOres() {
+        this.addSimpleBlock("celestine_block");
+        this.addPointedCrystal("celestine_spike");
+        this.addWallPointedCrystal("wall_celestine_spike", "celestine_spike");
 
-        Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
-        String textureRef = Constants.MOD_ID + ":block/" + name;
-        String blockModelId = Constants.MOD_ID + ":block/" + name;
-        String itemModelId = Constants.MOD_ID + ":item/" + name;
-        String itemIconTextureRef = Constants.MOD_ID + ":block/" + itemIconTextureName;
+        this.addPillarBlock("gravitium_block");
+        this.addClusterBlock("gravitium_cluster");
+        this.addSimpleBlock("phoenixtone_block");
+        this.addSimpleBlock("phoenixtone_ore");
+        this.addSimpleBlock("yasharium_block");
+        this.addSimpleBlock("yasharium_ore");
+    }
 
-        JsonObject blockState = new JsonObject();
-        JsonObject variant = new JsonObject();
-        JsonObject variantEntry = new JsonObject();
-        variantEntry.addProperty("model", blockModelId);
-        variant.add("", variantEntry);
-        blockState.add("variants", variant);
-        blockStates.put(id, blockState);
+    private void addItems() {
+        for (String name : List.of("celestine_shard", "ghost_arrow", "gravitium", "phoenixtone",
+                "shimmer_capsule", "shimmer_dust", "yashar_eye_spawn_egg", "yashar_visor", "yasharium")) {
+            this.addSpriteItem(name, item(name));
+        }
+        this.addShimmer();
+        this.addCelestineHammer();
+        this.addCelestineShield();
+        this.addGhostBow();
+        this.addBigWand("celestine_wand");
+        this.addBigWand("phoenix_wand");
 
-        JsonObject model = new JsonObject();
-        model.addProperty("parent", "minecraft:block/cross");
-        JsonObject textures = new JsonObject();
-        textures.addProperty("cross", textureRef);
-        model.add("textures", textures);
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + name), model);
+        this.models.put(id("item/shadowstep_dagger"), model("minecraft:item/handheld", "layer0", item("shadowstep_dagger")));
+        this.items.put(id("shadowstep_dagger"), itemDefinition(item("shadowstep_dagger")));
+    }
 
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/" + name), itemSpriteModel(itemIconTextureRef));
-        items.put(id, itemDefinition(itemModelId));
+    // ---------------------------------------------------------------- blocks
+
+    /** The same texture on all six sides. */
+    private void addSimpleBlock(String name) {
+        this.blockStates.put(id(name), singleState(block(name)));
+        this.models.put(id("block/" + name), model("minecraft:block/cube_all", "all", block(name)));
+        this.items.put(id(name), itemDefinition(block(name)));
+    }
+
+    /** Stairs, slab and wall named after {@code prefix}, with the texture of {@code baseName}. */
+    private void addStairsSlabWall(String baseName, String prefix) {
+        String texture = block(baseName);
+
+        String stairs = prefix + "_stairs";
+        this.blockStates.put(id(stairs), JsonParser.parseString(STAIRS_TEMPLATE.formatted(block(stairs))));
+        this.models.put(id("block/" + stairs), sidedModel("minecraft:block/stairs", texture));
+        this.models.put(id("block/" + stairs + "_inner"), sidedModel("minecraft:block/inner_stairs", texture));
+        this.models.put(id("block/" + stairs + "_outer"), sidedModel("minecraft:block/outer_stairs", texture));
+        this.items.put(id(stairs), itemDefinition(block(stairs)));
+
+        String slab = prefix + "_slab";
+        this.blockStates.put(id(slab), JsonParser.parseString(SLAB_TEMPLATE.formatted(block(slab), texture)));
+        this.models.put(id("block/" + slab), sidedModel("minecraft:block/slab", texture));
+        this.models.put(id("block/" + slab + "_top"), sidedModel("minecraft:block/slab_top", texture));
+        this.items.put(id(slab), itemDefinition(block(slab)));
+
+        String wall = prefix + "_wall";
+        this.blockStates.put(id(wall), JsonParser.parseString(WALL_TEMPLATE.formatted(block(wall))));
+        this.models.put(id("block/" + wall + "_post"), model("minecraft:block/template_wall_post", "wall", texture));
+        this.models.put(id("block/" + wall + "_side"), model("minecraft:block/template_wall_side", "wall", texture));
+        this.models.put(id("block/" + wall + "_side_tall"), model("minecraft:block/template_wall_side_tall", "wall", texture));
+        this.models.put(id("block/" + wall + "_inventory"), model("minecraft:block/wall_inventory", "wall", texture));
+        this.items.put(id(wall), itemDefinition(block(wall + "_inventory")));
+    }
+
+    /** A plant drawn as two crossed planes; its item shows the block texture. */
+    private void addCrossBlock(String name) {
+        this.addCrossBlockWithoutItem(name);
+        this.addSpriteItem(name, block(name));
+    }
+
+    private void addCrossBlockWithoutItem(String name) {
+        this.blockStates.put(id(name), singleState(block(name)));
+        this.models.put(id("block/" + name), model("minecraft:block/cross", "cross", block(name)));
     }
 
     /** Cross plant with a glowing overlay: block/NAME plus block/NAME_emissive at full brightness. */
-    private void addEmissiveCrossBlock(Map<Identifier, JsonElement> blockStates, Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name) {
-
-        Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
-        String textureRef = Constants.MOD_ID + ":block/" + name;
-        String blockModelId = Constants.MOD_ID + ":block/" + name;
-        String itemModelId = Constants.MOD_ID + ":item/" + name;
-
-        JsonObject blockState = new JsonObject();
-        JsonObject variant = new JsonObject();
-        JsonObject variantEntry = new JsonObject();
-        variantEntry.addProperty("model", blockModelId);
-        variant.add("", variantEntry);
-        blockState.add("variants", variant);
-        blockStates.put(id, blockState);
-
-        JsonObject model = new JsonObject();
-        model.addProperty("parent", "minecraft:block/cross_emissive");
-        JsonObject textures = new JsonObject();
-        textures.addProperty("cross", textureRef);
-        textures.addProperty("cross_emissive", textureRef + "_emissive");
-        model.add("textures", textures);
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + name), model);
-
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/" + name), itemSpriteModel(textureRef));
-        items.put(id, itemDefinition(itemModelId));
+    private void addEmissiveCrossBlock(String name) {
+        this.addCrossBlock(name);
+        this.models.put(id("block/" + name), model("minecraft:block/cross_emissive",
+                "cross", block(name), "cross_emissive", block(name + "_emissive")));
     }
 
-    private void addCrossBlockNoItem(Map<Identifier, JsonElement> blockStates, Map<Identifier, JsonElement> models, String name) {
-
-        Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
-        String textureRef = Constants.MOD_ID + ":block/" + name;
-        String blockModelId = Constants.MOD_ID + ":block/" + name;
-
-        JsonObject blockState = new JsonObject();
-        JsonObject variant = new JsonObject();
-        JsonObject variantEntry = new JsonObject();
-        variantEntry.addProperty("model", blockModelId);
-        variant.add("", variantEntry);
-        blockState.add("variants", variant);
-        blockStates.put(id, blockState);
-
-        JsonObject model = new JsonObject();
-        model.addProperty("parent", "minecraft:block/cross");
-        JsonObject textures = new JsonObject();
-        textures.addProperty("cross", textureRef);
-        model.add("textures", textures);
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + name), model);
-    }
-
-    /** Axis-rotated column: block/NAME on the sides, block/NAME_top on both ends. */
-    private void addPillarBlock(Map<Identifier, JsonElement> blockStates, Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name) {
-
-        Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
-        String blockModelId = Constants.MOD_ID + ":block/" + name;
-        String horizontalModelId = blockModelId + "_horizontal";
-
-        JsonObject variants = new JsonObject();
-        JsonObject y = new JsonObject();
-        y.addProperty("model", blockModelId);
-        variants.add("axis=y", y);
-        JsonObject z = new JsonObject();
-        z.addProperty("model", horizontalModelId);
-        z.addProperty("x", 90);
-        variants.add("axis=z", z);
-        JsonObject x = new JsonObject();
-        x.addProperty("model", horizontalModelId);
-        x.addProperty("x", 90);
-        x.addProperty("y", 90);
-        variants.add("axis=x", x);
-        JsonObject blockState = new JsonObject();
-        blockState.add("variants", variants);
-        blockStates.put(id, blockState);
-
-        for (String[] parent : new String[][]{{"", "minecraft:block/cube_column"}, {"_horizontal", "minecraft:block/cube_column_horizontal"}}) {
-            JsonObject model = new JsonObject();
-            model.addProperty("parent", parent[1]);
-            JsonObject textures = new JsonObject();
-            textures.addProperty("end", blockModelId + "_top");
-            textures.addProperty("side", blockModelId);
-            model.add("textures", textures);
-            models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + name + parent[0]), model);
-        }
-
-        items.put(id, itemDefinition(blockModelId));
-    }
-
-    private void addClusterBlock(Map<Identifier, JsonElement> blockStates, Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name) {
-
-        Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
-        String textureRef = Constants.MOD_ID + ":block/" + name;
-        String blockModelId = Constants.MOD_ID + ":block/" + name;
-        String itemModelId = Constants.MOD_ID + ":item/" + name;
-
-        blockStates.put(id, JsonParser.parseString(CLUSTER_TEMPLATE.formatted(blockModelId)));
-
-        JsonObject model = new JsonObject();
-        model.addProperty("parent", "minecraft:block/cross");
-        JsonObject textures = new JsonObject();
-        textures.addProperty("cross", textureRef);
-        model.add("textures", textures);
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + name), model);
-
-        // same item model as vanilla's amethyst_cluster, including its head offset
-        JsonObject itemModel = itemSpriteModel(textureRef);
-        JsonObject headTranslation = new JsonObject();
-        headTranslation.add("translation", JsonParser.parseString("[0, 14, -5]"));
-        JsonObject display = new JsonObject();
-        display.add("head", headTranslation);
-        itemModel.add("display", display);
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/" + name), itemModel);
-        items.put(id, itemDefinition(itemModelId));
-    }
-
-    private void addCoralFan(Map<Identifier, JsonElement> blockStates, Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name) {
-
-        Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
-        String textureRef = Constants.MOD_ID + ":block/" + name;
-        String blockModelId = Constants.MOD_ID + ":block/" + name;
-        String itemModelId = Constants.MOD_ID + ":item/" + name;
-
-        JsonObject blockState = new JsonObject();
-        JsonObject variant = new JsonObject();
-        JsonObject variantEntry = new JsonObject();
-        variantEntry.addProperty("model", blockModelId);
-        variant.add("", variantEntry);
-        blockState.add("variants", variant);
-        blockStates.put(id, blockState);
-
-        JsonObject model = new JsonObject();
-        model.addProperty("parent", "minecraft:block/coral_fan");
-        JsonObject textures = new JsonObject();
-        textures.addProperty("fan", textureRef);
-        model.add("textures", textures);
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + name), model);
-
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/" + name), itemSpriteModel(textureRef));
-        items.put(id, itemDefinition(itemModelId));
-    }
-
-    private void addCoralWallFan(Map<Identifier, JsonElement> blockStates, Map<Identifier, JsonElement> models, String name, String fanTextureName) {
-
-        Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
-        String textureRef = Constants.MOD_ID + ":block/" + fanTextureName;
-        String blockModelId = Constants.MOD_ID + ":block/" + name;
-
-        blockStates.put(id, JsonParser.parseString(WALL_FAN_TEMPLATE.formatted(blockModelId)));
-
-        JsonObject model = new JsonObject();
-        model.addProperty("parent", "minecraft:block/coral_wall_fan");
-        JsonObject textures = new JsonObject();
-        textures.addProperty("fan", textureRef);
-        model.add("textures", textures);
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + name), model);
+    /** Hanging vines: the growing tip NAME and the body above it NAME_plant, whose texture the item shows. */
+    private void addVines(String name) {
+        this.addCrossBlockWithoutItem(name);
+        this.addCrossBlockWithoutItem(name + "_plant");
+        this.addSpriteItem(name, block(name + "_plant"));
     }
 
     /**
-     * Shimmerblooms flash while sneezing: sneezing=true points at the hand-written emissive models
-     * (assets/chromacore/models/block/*_sneeze.json). Replaces the plain states written above.
+     * Bloom, fan and wall fan. They flash while sneezing: sneezing=true points at the hand-written emissive
+     * models (assets/chromacore/models/block/*_sneeze.json).
      */
-    private void addShimmerbloomSneezeStates(Map<Identifier, JsonElement> blockStates) {
-        for (String name : new String[]{"shimmerbloom", "shimmerbloom_fan"}) {
+    private void addShimmerblooms() {
+        this.addCrossBlock("shimmerbloom");
+        this.models.put(id("block/shimmerbloom_fan"), model("minecraft:block/coral_fan", "fan", block("shimmerbloom_fan")));
+        this.models.put(id("block/shimmerbloom_wall_fan"), model("minecraft:block/coral_wall_fan", "fan", block("shimmerbloom_fan")));
+        this.addSpriteItem("shimmerbloom_fan", block("shimmerbloom_fan"));
+
+        for (String name : List.of("shimmerbloom", "shimmerbloom_fan")) {
             JsonObject variants = new JsonObject();
-            JsonObject idle = new JsonObject();
-            idle.addProperty("model", Constants.MOD_ID + ":block/" + name);
-            JsonObject sneezing = new JsonObject();
-            sneezing.addProperty("model", Constants.MOD_ID + ":block/" + name + "_sneeze");
-            variants.add("sneezing=false", idle);
-            variants.add("sneezing=true", sneezing);
-            JsonObject blockState = new JsonObject();
-            blockState.add("variants", variants);
-            blockStates.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, name), blockState);
+            variants.add("sneezing=false", variant(block(name), 0, 0));
+            variants.add("sneezing=true", variant(block(name + "_sneeze"), 0, 0));
+            this.blockStates.put(id(name), blockState(variants));
         }
 
-        JsonObject variants = new JsonObject();
-        String[] facings = {"east", "north", "south", "west"};
-        int[] rotations = {90, 0, 180, 270};
-        for (int i = 0; i < facings.length; i++) {
-            for (boolean sneezing : new boolean[]{false, true}) {
-                JsonObject entry = new JsonObject();
-                entry.addProperty("model", Constants.MOD_ID + ":block/shimmerbloom_wall_fan" + (sneezing ? "_sneeze" : ""));
-                if (rotations[i] != 0) {
-                    entry.addProperty("y", rotations[i]);
-                }
-                variants.add("facing=" + facings[i] + ",sneezing=" + sneezing, entry);
-            }
+        JsonObject wallVariants = new JsonObject();
+        for (int i = 0; i < HORIZONTAL_FACINGS.length; i++) {
+            String facing = "facing=" + HORIZONTAL_FACINGS[i];
+            wallVariants.add(facing + ",sneezing=false", variant(block("shimmerbloom_wall_fan"), 0, i * 90));
+            wallVariants.add(facing + ",sneezing=true", variant(block("shimmerbloom_wall_fan_sneeze"), 0, i * 90));
         }
-        JsonObject blockState = new JsonObject();
-        blockState.add("variants", variants);
-        blockStates.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "shimmerbloom_wall_fan"), blockState);
+        this.blockStates.put(id("shimmerbloom_wall_fan"), blockState(wallVariants));
     }
 
-    private void addHugeMushroomBlock(Map<Identifier, JsonElement> blockStates, Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name) {
+    private void addHugeMushroomBlock(String name) {
+        this.blockStates.put(id(name), JsonParser.parseString(HUGE_MUSHROOM_TEMPLATE.formatted(block(name))));
+        this.models.put(id("block/" + name), model("minecraft:block/template_single_face", "texture", block(name)));
+        this.models.put(id("block/" + name + "_inventory"), model("minecraft:block/cube_all", "all", block(name)));
+        this.items.put(id(name), itemDefinition(block(name + "_inventory")));
+    }
 
-        Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
-        String textureRef = Constants.MOD_ID + ":block/" + name;
-        String blockModelId = Constants.MOD_ID + ":block/" + name;
-        String inventoryModelId = Constants.MOD_ID + ":block/" + name + "_inventory";
+    /** Axis-rotated column: block/NAME on the sides, block/NAME_top on both ends. */
+    private void addPillarBlock(String name) {
+        JsonObject variants = new JsonObject();
+        variants.add("axis=y", variant(block(name), 0, 0));
+        variants.add("axis=z", variant(block(name + "_horizontal"), 90, 0));
+        variants.add("axis=x", variant(block(name + "_horizontal"), 90, 90));
+        this.blockStates.put(id(name), blockState(variants));
 
-        blockStates.put(id, JsonParser.parseString(HUGE_MUSHROOM_TEMPLATE.formatted(blockModelId)));
+        this.models.put(id("block/" + name), model("minecraft:block/cube_column",
+                "end", block(name + "_top"), "side", block(name)));
+        this.models.put(id("block/" + name + "_horizontal"), model("minecraft:block/cube_column_horizontal",
+                "end", block(name + "_top"), "side", block(name)));
+        this.items.put(id(name), itemDefinition(block(name)));
+    }
 
-        JsonObject model = new JsonObject();
-        model.addProperty("parent", "minecraft:block/template_single_face");
-        JsonObject textures = new JsonObject();
-        textures.addProperty("texture", textureRef);
-        model.add("textures", textures);
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + name), model);
+    private void addClusterBlock(String name) {
+        this.blockStates.put(id(name), JsonParser.parseString(CLUSTER_TEMPLATE.formatted(block(name))));
+        this.models.put(id("block/" + name), model("minecraft:block/cross", "cross", block(name)));
 
-        JsonObject inventoryModel = new JsonObject();
-        inventoryModel.addProperty("parent", "minecraft:block/cube_all");
-        JsonObject inventoryTextures = new JsonObject();
-        inventoryTextures.addProperty("all", textureRef);
-        inventoryModel.add("textures", inventoryTextures);
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + name + "_inventory"), inventoryModel);
+        // same item model as vanilla's amethyst_cluster, including its head offset
+        JsonObject itemModel = spriteModel(block(name));
+        itemModel.add("display", JsonParser.parseString("{\"head\": {\"translation\": [0, 14, -5]}}"));
+        this.models.put(id("item/" + name), itemModel);
+        this.items.put(id(name), itemDefinition(item(name)));
+    }
 
-        items.put(id, itemDefinition(inventoryModelId));
+    private void addPointedCrystal(String name) {
+        this.models.put(id("block/" + name + "_template"), JsonParser.parseString(POINTED_CRYSTAL_TEMPLATE));
+
+        JsonObject variants = new JsonObject();
+        for (String direction : List.of("up", "down")) {
+            for (String thickness : SPELEOTHEM_THICKNESSES) {
+                String part = name + "_" + direction + "_" + thickness;
+                this.models.put(id("block/" + part), model(block(name + "_template"), "cross", block(part)));
+                variants.add("thickness=" + thickness + ",vertical_direction=" + direction, variant(block(part), 0, 0));
+            }
+        }
+        this.blockStates.put(id(name), blockState(variants));
+        this.addSpriteItem(name, block(name + "_down_tip"));
     }
 
     /**
      * Sideways pointed crystal: the vertical crystal's "up" models turned on their side, tip pointing along
      * {@code facing} (x 90 turns up into north, y then swings it round).
      */
-    private void addWallPointedCrystal(Map<Identifier, JsonElement> blockStates, String name, String verticalName) {
+    private void addWallPointedCrystal(String name, String verticalName) {
         JsonObject variants = new JsonObject();
-        String[] facings = {"north", "east", "south", "west"};
-        for (int i = 0; i < facings.length; i++) {
+        for (int i = 0; i < HORIZONTAL_FACINGS.length; i++) {
             for (String thickness : SPELEOTHEM_THICKNESSES) {
-                JsonObject variant = new JsonObject();
-                variant.addProperty("model", Constants.MOD_ID + ":block/" + verticalName + "_up_" + thickness);
-                variant.addProperty("x", 90);
-                if (i > 0) {
-                    variant.addProperty("y", i * 90);
+                variants.add("facing=" + HORIZONTAL_FACINGS[i] + ",thickness=" + thickness,
+                        variant(block(verticalName + "_up_" + thickness), 90, i * 90));
+            }
+        }
+        this.blockStates.put(id(name), blockState(variants));
+    }
+
+    // ---------------------------------------------------------------- items
+
+    /** An item drawn as one flat texture. */
+    private void addSpriteItem(String name, String texture) {
+        this.models.put(id("item/" + name), spriteModel(texture));
+        this.items.put(id(name), itemDefinition(item(name)));
+    }
+
+    /** One bottle per number of doses drunk from it, picked by custom_model_data (see ShimmerItem). */
+    private void addShimmer() {
+        for (String name : List.of("shimmer_0", "shimmer_1", "shimmer_2")) {
+            this.models.put(id("item/" + name), spriteModel(item(name)));
+        }
+        this.items.put(id("shimmer"), JsonParser.parseString("""
+                {
+                  "model": {
+                    "type": "minecraft:range_dispatch",
+                    "property": "minecraft:custom_model_data",
+                    "index": 0,
+                    "fallback": { "type": "minecraft:model", "model": "chromacore:item/shimmer_0" },
+                    "entries": [
+                      { "threshold": 1, "model": { "type": "minecraft:model", "model": "chromacore:item/shimmer_1" } },
+                      { "threshold": 2, "model": { "type": "minecraft:model", "model": "chromacore:item/shimmer_2" } }
+                    ]
+                  }
                 }
-                variants.add("facing=" + facings[i] + ",thickness=" + thickness, variant);
-            }
+                """));
+    }
+
+    private void addGhostBow() {
+        for (String suffix : List.of("", "_pulling_0", "_pulling_1", "_pulling_2")) {
+            String name = "ghost_bow" + suffix;
+            this.models.put(id("item/" + name), model("minecraft:item/bow", "layer0", item(name)));
         }
-        JsonObject blockState = new JsonObject();
-        blockState.add("variants", variants);
-        blockStates.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, name), blockState);
+        this.items.put(id("ghost_bow"), JsonParser.parseString(BOW_ITEM_TEMPLATE.formatted(item("ghost_bow"))));
     }
 
-    private void addPointedCrystal(Map<Identifier, JsonElement> blockStates, Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name) {
-
-        Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
-        String templateModelId = Constants.MOD_ID + ":block/" + name + "_template";
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + name + "_template"), JsonParser.parseString(POINTED_CRYSTAL_TEMPLATE));
-
-        JsonObject variants = new JsonObject();
-
-        for (String direction : SPELEOTHEM_DIRECTIONS) {
-            for (String thickness : SPELEOTHEM_THICKNESSES) {
-
-                String suffix = direction + "_" + thickness;
-                String textureRef = Constants.MOD_ID + ":block/" + name + "_" + suffix;
-                String modelId = Constants.MOD_ID + ":block/" + name + "_" + suffix;
-
-                JsonObject model = new JsonObject();
-                model.addProperty("parent", templateModelId);
-                JsonObject textures = new JsonObject();
-                textures.addProperty("cross", textureRef);
-                model.add("textures", textures);
-                models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "block/" + name + "_" + suffix), model);
-
-                JsonObject variantEntry = new JsonObject();
-                variantEntry.addProperty("model", modelId);
-                variants.add("thickness=" + thickness + ",vertical_direction=" + direction, variantEntry);
-            }
-        }
-
-        JsonObject blockState = new JsonObject();
-        blockState.add("variants", variants);
-        blockStates.put(id, blockState);
-
-        String itemModelId = Constants.MOD_ID + ":item/" + name;
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/" + name), itemSpriteModel(Constants.MOD_ID + ":block/" + name + "_down_tip"));
-        items.put(id, itemDefinition(itemModelId));
+    /** Drawn by the chromacore:celestine_shield special renderer, in the vanilla shield's poses. */
+    private void addCelestineShield() {
+        this.items.put(id("celestine_shield"), JsonParser.parseString("""
+                {
+                  "model": {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:using_item",
+                    "on_false": {"type": "minecraft:special", "base": "minecraft:item/shield", "model": {"type": "chromacore:celestine_shield"}},
+                    "on_true": {"type": "minecraft:special", "base": "minecraft:item/shield_blocking", "model": {"type": "chromacore:celestine_shield"}},
+                    "transformation": {"left_rotation": [0, 0, 0, 1], "right_rotation": [0, 0, 0, 1], "scale": [1, -1, -1], "translation": [0, 0, 0]}
+                  }
+                }"""));
     }
 
-    private void addSimpleItem(Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name) {
+    // ---------------------------------------------------------------- wands and the hammer, drawn bigger in the hands
 
-        Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
-        String textureRef = Constants.MOD_ID + ":item/" + name;
-        String itemModelId = Constants.MOD_ID + ":item/" + name;
-
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/" + name), itemSpriteModel(textureRef));
-        items.put(id, itemDefinition(itemModelId));
+    private void addBigWand(String name) {
+        this.models.put(id("item/" + name), bigHandheldModel(item(name)));
+        this.items.put(id(name), itemDefinition(item(name)));
     }
 
-    private void addHandheldItem(Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name) {
-        addItemWithParent(models, items, name, "minecraft:item/handheld");
-    }
-
-    /** Single-texture item held exactly like a vanilla bow (inherits the bow model's display transforms). */
-    private void addBowHeldItem(Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name) {
-        addItemWithParent(models, items, name, "minecraft:item/bow");
-    }
-
-    // ---------------------------------------------------------------- big held items (wands, staff, hammer)
-
-    /** How much bigger wands and the hammer look in other players' hands (third person) and in your own (first person). */
-    private static final float THIRD_PERSON_SCALE = 1.5F;
-    private static final float FIRST_PERSON_SCALE = 1.25F;
-    /** The pixel the hand closes on, from the texture centre (x right, y up): low on the shaft of the diagonal sprites. */
-    private static final Vector3f WAND_GRIP = new Vector3f(-5.0F, -5.0F, 0.0F);
-    private static final Vector3f HAMMER_GRIP = new Vector3f(-3.0F, -3.0F, 0.0F);
-    /** The Concept Weapon's blue pixel, (7, 8) on the texture. */
-
-    /**
-     * A handheld (or bow-held) item drawn bigger in the hands. The parent's hand poses are scaled up and moved so
-     * the grip stays in the fist instead of the whole sprite growing around its centre; ground, GUI and frame
-     * poses stay the parent's.
-     */
-    private void addBigHeldItem(Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name, boolean bowHeld) {
-        addBigHeldModel(models, name, name, bowHeld);
-        items.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, name), itemDefinition(Constants.MOD_ID + ":item/" + name));
-    }
-
-    /**
-     * Celestine Hammer: held like a sword or any other handheld tool (it is also a melee weapon), and like a
-     * drawn bow only while right click is held to charge an orb.
-     */
-    private void addCelestineHammer(Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items) {
-        addBigHeldModel(models, "celestine_hammer", "celestine_hammer", false);
-        addBigHeldModel(models, "celestine_hammer_pulling", "celestine_hammer", true);
-        items.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "celestine_hammer"), JsonParser.parseString("""
+    /** Held like a sword, and like a drawn bow only while right click is held to charge an orb. */
+    private void addCelestineHammer() {
+        this.models.put(id("item/celestine_hammer"), bigHandheldModel(item("celestine_hammer")));
+        this.models.put(id("item/celestine_hammer_pulling"), bigBowModel(item("celestine_hammer")));
+        this.items.put(id("celestine_hammer"), JsonParser.parseString("""
                 {
                   "model": {
                     "type": "minecraft:condition",
@@ -721,63 +497,48 @@ public class ModBlockStateProvider implements DataProvider {
                 }"""));
     }
 
-    /**
-     * Model {@code item/<model>} of a handheld (or bow-held) item drawn bigger in the hands. The parent's hand poses
-     * are scaled up and moved so the grip stays in the fist instead of the whole sprite growing around its centre;
-     * ground, GUI and frame poses stay the parent's.
-     */
-    private void addBigHeldModel(Map<Identifier, JsonElement> models, String model, String texture, boolean bowHeld) {
-        addBigHeldModel(models, model, texture, bowHeld, bowHeld ? HAMMER_GRIP : WAND_GRIP);
-    }
-
-    /**
-     * As above, with the hand closing on {@code grip} (a pixel from the texture centre) instead: the sprite is moved
-     * so that pixel lands where the parent model puts the hand (on its handle, {@link #WAND_GRIP} / {@link #HAMMER_GRIP}).
-     */
-    private void addBigHeldModel(Map<Identifier, JsonElement> models, String model, String texture, boolean bowHeld, Vector3f grip) {
-        JsonObject json = new JsonObject();
-        json.addProperty("parent", bowHeld ? "minecraft:item/bow" : "minecraft:item/handheld");
-        JsonObject textures = new JsonObject();
-        textures.addProperty("layer0", Constants.MOD_ID + ":item/" + texture);
-        json.add("textures", textures);
-        Vector3f hand = bowHeld ? HAMMER_GRIP : WAND_GRIP;
+    /** minecraft:item/handheld with its hand poses scaled up. */
+    private static JsonObject bigHandheldModel(String texture) {
         JsonObject display = new JsonObject();
-        if (bowHeld) {
-            // minecraft:item/bow
-            addScaledPose(display, "thirdperson", new float[]{-80, 260, -40}, new float[]{-80, -280, 40}, new float[]{-1, -2, 2.5F}, 0.9F, THIRD_PERSON_SCALE, hand, grip);
-        } else {
-            // minecraft:item/handheld
-            addScaledPose(display, "thirdperson", new float[]{0, -90, 55}, new float[]{0, 90, -55}, new float[]{0, 4, 0.5F}, 0.85F, THIRD_PERSON_SCALE, hand, grip);
-        }
-        addScaledPose(display, "firstperson", new float[]{0, -90, 25}, new float[]{0, 90, -25}, new float[]{1.13F, 3.2F, 1.13F}, 0.68F, FIRST_PERSON_SCALE, hand, grip);
-        json.add("display", display);
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/" + model), json);
+        addScaledPose(display, "thirdperson", new float[]{0, -90, 55}, new float[]{0, 90, -55}, new float[]{0, 4, 0.5F}, 0.85F, THIRD_PERSON_SCALE, WAND_GRIP);
+        addScaledPose(display, "firstperson", new float[]{0, -90, 25}, new float[]{0, 90, -25}, new float[]{1.13F, 3.2F, 1.13F}, 0.68F, FIRST_PERSON_SCALE, WAND_GRIP);
+        JsonObject model = model("minecraft:item/handheld", "layer0", texture);
+        model.add("display", display);
+        return model;
+    }
+
+    /** minecraft:item/bow with its hand poses scaled up. */
+    private static JsonObject bigBowModel(String texture) {
+        JsonObject display = new JsonObject();
+        addScaledPose(display, "thirdperson", new float[]{-80, 260, -40}, new float[]{-80, -280, 40}, new float[]{-1, -2, 2.5F}, 0.9F, THIRD_PERSON_SCALE, HAMMER_GRIP);
+        addScaledPose(display, "firstperson", new float[]{0, -90, 25}, new float[]{0, 90, -25}, new float[]{1.13F, 3.2F, 1.13F}, 0.68F, FIRST_PERSON_SCALE, HAMMER_GRIP);
+        JsonObject model = model("minecraft:item/bow", "layer0", texture);
+        model.add("display", display);
+        return model;
     }
 
     /**
-     * Right and left hand poses for one perspective. The parent pose puts the hand on sprite pixel {@code hand}; scaled
-     * by {@code factor}, pixel {@code grip} should sit there instead. A sprite point p ends up at T + R(scale * p), so
-     * the translation becomes T + R(scale * hand) - R(scale * factor * grip) (with grip = hand this only undoes the
-     * drift of scaling around the centre). For the left hand the game negates the entry's Y/Z rotation and X
-     * translation before applying it, so the shift is worked out with that final rotation and its X goes back in negated.
+     * Right and left hand poses for one perspective: the parent's pose, {@code factor} times as big. Scaling alone
+     * would grow the sprite around its centre and pull it out of the fist, so it is also moved to keep the pixel
+     * {@code grip} where it was. For the left hand the game mirrors the Y and Z rotation and the X translation, so
+     * the shift is worked out with the mirrored rotation and its X goes back in negated.
      */
-    private static void addScaledPose(JsonObject display, String perspective, float[] rightRot, float[] leftRot,
-                                      float[] translation, float scale, float factor, Vector3f hand, Vector3f grip) {
-        Vector3f right = gripShift(rightRot[0], rightRot[1], rightRot[2], scale, factor, hand, grip);
-        Vector3f left = gripShift(leftRot[0], -leftRot[1], -leftRot[2], scale, factor, hand, grip);
-        display.add(perspective + "_righthand", pose(rightRot,
+    private static void addScaledPose(JsonObject display, String perspective, float[] rightRotation, float[] leftRotation,
+                                      float[] translation, float scale, float factor, Vector3f grip) {
+        Vector3f right = gripShift(rightRotation[0], rightRotation[1], rightRotation[2], scale, factor, grip);
+        Vector3f left = gripShift(leftRotation[0], -leftRotation[1], -leftRotation[2], scale, factor, grip);
+        display.add(perspective + "_righthand", pose(rightRotation,
                 new float[]{translation[0] + right.x, translation[1] + right.y, translation[2] + right.z}, scale * factor));
-        display.add(perspective + "_lefthand", pose(leftRot,
+        display.add(perspective + "_lefthand", pose(leftRotation,
                 new float[]{translation[0] - left.x, translation[1] + left.y, translation[2] + left.z}, scale * factor));
     }
 
-    /** R(scale * hand) - R(scale * factor * grip), in pixels, for the rotation (rx, ry, rz). */
-    private static Vector3f gripShift(float rx, float ry, float rz, float scale, float factor, Vector3f hand, Vector3f grip) {
-        Quaternionf rotation = new Quaternionf().rotationXYZ((float) Math.toRadians(rx), (float) Math.toRadians(ry),
-                (float) Math.toRadians(rz));
-        Vector3f from = rotation.transform(new Vector3f(hand).mul(scale));
-        Vector3f to = rotation.transform(new Vector3f(grip).mul(scale * factor));
-        return from.sub(to);
+    /** How far the grip moves away from the hand when the sprite grows, in pixels. */
+    private static Vector3f gripShift(float x, float y, float z, float scale, float factor, Vector3f grip) {
+        Quaternionf rotation = new Quaternionf().rotationXYZ((float) Math.toRadians(x), (float) Math.toRadians(y), (float) Math.toRadians(z));
+        Vector3f before = rotation.transform(new Vector3f(grip).mul(scale));
+        Vector3f after = rotation.transform(new Vector3f(grip).mul(scale * factor));
+        return before.sub(after);
     }
 
     private static JsonObject pose(float[] rotation, float[] translation, float scale) {
@@ -790,95 +551,80 @@ public class ModBlockStateProvider implements DataProvider {
 
     private static JsonArray array(float[] values) {
         JsonArray array = new JsonArray();
-        for (float v : values) {
-            array.add(Math.round(v * 1000.0F) / 1000.0F);
+        for (float value : values) {
+            array.add(Math.round(value * 1000.0F) / 1000.0F);
         }
         return array;
     }
 
-    private void addItemWithParent(Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name, String parent) {
+    // ---------------------------------------------------------------- JSON building blocks
 
-        Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
-        String itemModelId = Constants.MOD_ID + ":item/" + name;
-
-        JsonObject model = new JsonObject();
-        model.addProperty("parent", parent);
-        JsonObject textures = new JsonObject();
-        textures.addProperty("layer0", Constants.MOD_ID + ":item/" + name);
-        model.add("textures", textures);
-        models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/" + name), model);
-        items.put(id, itemDefinition(itemModelId));
+    private static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(Constants.MOD_ID, path);
     }
 
-    /** Drawn by the chromacore:celestine_shield special renderer, in the vanilla shield's poses. */
-    private void addCelestineShield(Map<Identifier, JsonElement> items) {
-        items.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "celestine_shield"), JsonParser.parseString("""
-                {
-                  "model": {
-                    "type": "minecraft:condition",
-                    "property": "minecraft:using_item",
-                    "on_false": {"type": "minecraft:special", "base": "minecraft:item/shield", "model": {"type": "chromacore:celestine_shield"}},
-                    "on_true": {"type": "minecraft:special", "base": "minecraft:item/shield_blocking", "model": {"type": "chromacore:celestine_shield"}},
-                    "transformation": {"left_rotation": [0, 0, 0, 1], "right_rotation": [0, 0, 0, 1], "scale": [1, -1, -1], "translation": [0, 0, 0]}
-                  }
-                }"""));
+    /** The name of a block model or block texture, e.g. chromacore:block/lepidolite. */
+    private static String block(String name) {
+        return Constants.MOD_ID + ":block/" + name;
     }
 
-    private void addBowItem(Map<Identifier, JsonElement> models, Map<Identifier, JsonElement> items, String name) {
+    /** The name of an item model or item texture, e.g. chromacore:item/gravitium. */
+    private static String item(String name) {
+        return Constants.MOD_ID + ":item/" + name;
+    }
 
-        Identifier id = Identifier.fromNamespaceAndPath(Constants.MOD_ID, name);
-        String itemModelId = Constants.MOD_ID + ":item/" + name;
-
-        for (String suffix : new String[] { "", "_pulling_0", "_pulling_1", "_pulling_2" }) {
-            JsonObject model = new JsonObject();
-            model.addProperty("parent", "minecraft:item/bow");
-            JsonObject textures = new JsonObject();
-            textures.addProperty("layer0", Constants.MOD_ID + ":item/" + name + suffix);
-            model.add("textures", textures);
-            models.put(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/" + name + suffix), model);
+    /** A model with a parent and textures, given as pairs: slot, texture, slot, texture... */
+    private static JsonObject model(String parent, String... textures) {
+        JsonObject textureMap = new JsonObject();
+        for (int i = 0; i < textures.length; i += 2) {
+            textureMap.addProperty(textures[i], textures[i + 1]);
         }
-
-        items.put(id, JsonParser.parseString(BOW_ITEM_TEMPLATE.formatted(itemModelId)));
-    }
-
-    private JsonObject itemSpriteModel(String textureRef) {
-
-        JsonObject model = new JsonObject();
-        model.addProperty("parent", "minecraft:item/generated");
-        JsonObject textures = new JsonObject();
-        textures.addProperty("layer0", textureRef);
-        model.add("textures", textures);
-        return model;
-    }
-
-    private JsonObject stairsModel(String parent, String textureRef) {
-
         JsonObject model = new JsonObject();
         model.addProperty("parent", parent);
-        JsonObject textures = new JsonObject();
-        textures.addProperty("bottom", textureRef);
-        textures.addProperty("side", textureRef);
-        textures.addProperty("top", textureRef);
-        model.add("textures", textures);
+        model.add("textures", textureMap);
         return model;
     }
 
-    private JsonObject wallModel(String parent, String textureRef) {
-
-        JsonObject model = new JsonObject();
-        model.addProperty("parent", parent);
-        JsonObject textures = new JsonObject();
-        textures.addProperty("wall", textureRef);
-        model.add("textures", textures);
-        return model;
+    /** Stairs and slabs name their bottom, side and top textures separately. */
+    private static JsonObject sidedModel(String parent, String texture) {
+        return model(parent, "bottom", texture, "side", texture, "top", texture);
     }
 
-    private JsonObject itemDefinition(String modelRef) {
+    private static JsonObject spriteModel(String texture) {
+        return model("minecraft:item/generated", "layer0", texture);
+    }
 
-        JsonObject item = new JsonObject();
+    /** One entry of a block state: a model turned by x and y degrees. */
+    private static JsonObject variant(String model, int x, int y) {
+        JsonObject variant = new JsonObject();
+        variant.addProperty("model", model);
+        if (x != 0) {
+            variant.addProperty("x", x);
+        }
+        if (y != 0) {
+            variant.addProperty("y", y);
+        }
+        return variant;
+    }
+
+    private static JsonObject blockState(JsonObject variants) {
+        JsonObject blockState = new JsonObject();
+        blockState.add("variants", variants);
+        return blockState;
+    }
+
+    /** A block state that always shows the same model. */
+    private static JsonObject singleState(String model) {
+        JsonObject variants = new JsonObject();
+        variants.add("", variant(model, 0, 0));
+        return blockState(variants);
+    }
+
+    private static JsonObject itemDefinition(String modelName) {
         JsonObject model = new JsonObject();
         model.addProperty("type", "minecraft:model");
-        model.addProperty("model", modelRef);
+        model.addProperty("model", modelName);
+        JsonObject item = new JsonObject();
         item.add("model", model);
         return item;
     }

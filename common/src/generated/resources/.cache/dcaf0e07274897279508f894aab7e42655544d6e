@@ -1,9 +1,9 @@
-// 26.3	2026-11-25T18:03:15.8242529	Registries for World (chromacore[0]): [chromacore]
+// 26.3	2026-12-25T20:22:27.8596386	Registries for World (chromacore[0]): [chromacore]
 7ebbd69f11a28f189c5bd57add52a75ad64eb152 data/chromacore/worldgen/biome/celestine_caves.json
 1b9190be731ad7d38325fa382f1e15755d188b08 data/chromacore/worldgen/biome/gravitium_valley.json
 3107cc6164c62d9ad767d29a54711f15a5956039 data/chromacore/worldgen/biome/scorching_caves.json
 0284a1bfe56a7cbc8e1859d949413c4af461e544 data/chromacore/worldgen/biome/shimmer_caves.json
-cfec96f1dd3a78dae8a4507efe9b08427ab87ba9 data/chromacore/worldgen/biome/yashar_caves.json
+8eb208eb152d02dc0a237d87266f5fce58029f83 data/chromacore/worldgen/biome/yashar_caves.json
 da9b53dcd2613fffcfd5dcc599956b04dcaa2882 data/chromacore/worldgen/feature/calcite_blob.json
 cfc8be42cc8fb0c9128e9b38589bcd605e1b8595 data/chromacore/worldgen/feature/celestine_cluster.json
 e11d996b95eac74ac748b386de5d9d073f12f882 data/chromacore/worldgen/feature/extra_large_gravitium.json

@@ -10,14 +10,11 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.trique.chromacore.registry.ModEntities;
 import net.trique.chromacore.registry.ModMobEffects;
@@ -31,7 +28,7 @@ import org.jspecify.annotations.Nullable;
  * where the target is now. When it reaches them they get Phoenix (see {@link PhoenixSpellEntity}) in a burst of
  * flame. If the target is gone it fizzles out.
  */
-public class PhoenixBoltEntity extends Entity {
+public class PhoenixBoltEntity extends SpellEntity {
 
     /** Ticks the sigil blooms at the wand's tip before it flies. */
     public static final int HOLD_TICKS = 2;
@@ -39,7 +36,6 @@ public class PhoenixBoltEntity extends Entity {
     private static final double SPEED = 0.8;
     private static final int MIN_FLIGHT = 8;
 
-    private static final EntityDataAccessor<Long> START_TIME = SynchedEntityData.defineId(PhoenixBoltEntity.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Integer> TARGET = SynchedEntityData.defineId(PhoenixBoltEntity.class, EntityDataSerializers.INT);
 
     private @Nullable Entity source;
@@ -49,15 +45,13 @@ public class PhoenixBoltEntity extends Entity {
 
     public PhoenixBoltEntity(EntityType<? extends PhoenixBoltEntity> type, Level level) {
         super(type, level);
-        this.noPhysics = true;
-        this.setNoGravity(true);
     }
 
     /** Sends a sigil from {@code from} to {@code target}; {@code source} is who gives the effect. */
     public static PhoenixBoltEntity launch(ServerLevel level, Vec3 from, LivingEntity target, @Nullable Entity source) {
         PhoenixBoltEntity bolt = new PhoenixBoltEntity(ModEntities.PHOENIX_BOLT.get(), level);
         bolt.snapTo(from.x, from.y, from.z, level.getRandom().nextFloat() * 360.0F, 0.0F);
-        bolt.entityData.set(START_TIME, level.getGameTime());
+        bolt.startSpell();
         bolt.entityData.set(TARGET, target.getId());
         bolt.source = source;
         bolt.start = from;
@@ -68,16 +62,8 @@ public class PhoenixBoltEntity extends Entity {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(START_TIME, -1L);
+        super.defineSynchedData(builder);
         builder.define(TARGET, -1);
-    }
-
-    public float getBoltAge(float partialTicks) {
-        long start = this.entityData.get(START_TIME);
-        if (start < 0L) {
-            return this.tickCount + partialTicks;
-        }
-        return (float) (this.level().getGameTime() - start) + partialTicks;
     }
 
     private @Nullable LivingEntity target() {
@@ -89,7 +75,7 @@ public class PhoenixBoltEntity extends Entity {
     }
 
     public boolean hasReachedHalfway() {
-        return this.flightProgress(this.getBoltAge(0.0F)) >= 0.5F;
+        return this.flightProgress(this.getSpellAge(0.0F)) >= 0.5F;
     }
 
     private float flightProgress(float age) {
@@ -107,7 +93,7 @@ public class PhoenixBoltEntity extends Entity {
                 this.discard();
                 return;
             }
-            float age = this.getBoltAge(0.0F);
+            float age = this.getSpellAge(0.0F);
             if (age < HOLD_TICKS) {
                 return;
             }
@@ -127,7 +113,7 @@ public class PhoenixBoltEntity extends Entity {
 
     private void arrive(ServerLevel level, LivingEntity target, Vec3 at) {
         target.addEffect(new MobEffectInstance(ModMobEffects.holder(ModMobEffects.PHOENIX),
-                PhoenixSpellTimeline.EFFECT_TICKS, 0, false, true, true), this.source);
+                PhoenixSpellEntity.EFFECT_TICKS, 0, false, true, true), this.source);
         level.playSound(null, at.x, at.y, at.z, ModSounds.PHOENIX_SPELL_REBIRTH.get(), SoundSource.PLAYERS, 0.7F, 1.25F);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.8F, 1.4F);
         burst(level, target);
@@ -147,7 +133,7 @@ public class PhoenixBoltEntity extends Entity {
                     Math.cos(a), 0.15, Math.sin(a), 0.12);
         }
         for (int i = 0; i < 24; i++) {
-            int color = PhoenixSpellEntity.PALETTE[2 + random.nextInt(PhoenixSpellEntity.PALETTE.length - 2)];
+            int color = brightColor(PhoenixSpellEntity.PALETTE, random);
             level.sendParticles(new DustParticleOptions(color, 1.4F + random.nextFloat()),
                     x + (random.nextDouble() - 0.5) * w, y + random.nextDouble() * target.getBbHeight(),
                     z + (random.nextDouble() - 0.5) * w, 1, 0.0, 0.05, 0.0, 0.0);
@@ -164,7 +150,7 @@ public class PhoenixBoltEntity extends Entity {
             Vec3 p = from.lerp(to, random.nextDouble());
             level.addParticle(ParticleTypes.FLAME, p.x, p.y, p.z,
                     (random.nextDouble() - 0.5) * 0.04, (random.nextDouble() - 0.5) * 0.04, (random.nextDouble() - 0.5) * 0.04);
-            int color = PhoenixSpellEntity.PALETTE[2 + random.nextInt(PhoenixSpellEntity.PALETTE.length - 2)];
+            int color = brightColor(PhoenixSpellEntity.PALETTE, random);
             level.addParticle(new DustParticleOptions(color, 1.0F + random.nextFloat() * 0.6F), p.x, p.y, p.z, 0.0, 0.0, 0.0);
         }
         if (random.nextFloat() < 0.3F) {
@@ -173,30 +159,7 @@ public class PhoenixBoltEntity extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
-        return false;
-    }
-
-    @Override
-    public boolean isPickable() {
-        return false;
-    }
-
-    @Override
-    public boolean shouldBeSaved() {
-        return false;
-    }
-
-    @Override
     public boolean shouldRenderAtSqrDistance(double distanceSqr) {
         return distanceSqr < 128.0 * 128.0;
-    }
-
-    @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-    }
-
-    @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
     }
 }

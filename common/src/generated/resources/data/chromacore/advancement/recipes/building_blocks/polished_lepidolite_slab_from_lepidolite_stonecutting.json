@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_lepidolite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "chromacore:lepidolite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "chromacore:polished_lepidolite_slab_from_lepidolite_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_lepidolite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "chromacore:polished_lepidolite_slab_from_lepidolite_stonecutting"
+    ]
+  }
+}

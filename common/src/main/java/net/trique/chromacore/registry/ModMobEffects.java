@@ -1,19 +1,18 @@
 package net.trique.chromacore.registry;
 
-import net.trique.chromacore.Constants;
-import net.trique.chromacore.effect.CalmShimmerMobEffect;
-import net.trique.chromacore.effect.PhoenixEffect;
-import net.trique.chromacore.effect.ShimmerMobEffect;
-import net.trique.chromacore.platform.Services;
+import java.util.function.Supplier;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-
-import java.util.function.Supplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.trique.chromacore.Constants;
+import net.trique.chromacore.effect.CalmShimmerMobEffect;
+import net.trique.chromacore.effect.PhoenixMobEffect;
+import net.trique.chromacore.effect.ShimmerMobEffect;
+import net.trique.chromacore.platform.Services;
 
 public class ModMobEffects {
 
@@ -56,9 +55,7 @@ public class ModMobEffects {
                             Identifier.fromNamespaceAndPath(Constants.MOD_ID, "effect.calm_shimmer.attack_damage"),
                             9.0, AttributeModifier.Operation.ADD_VALUE));
 
-
-    public static final Supplier<MobEffect> PHOENIX = Services.REGISTRY.registerMobEffect("phoenix", PhoenixEffect::new);
-
+    public static final Supplier<MobEffect> PHOENIX = Services.REGISTRY.registerMobEffect("phoenix", PhoenixMobEffect::new);
 
     public static Holder<MobEffect> holder(Supplier<MobEffect> effect) {
         return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect.get());

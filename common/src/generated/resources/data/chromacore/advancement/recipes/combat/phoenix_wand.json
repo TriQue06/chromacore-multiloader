@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_phoenixtone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "chromacore:phoenixtone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "chromacore:phoenix_wand"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_phoenixtone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "chromacore:phoenix_wand"
+    ]
+  }
+}

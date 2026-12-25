@@ -1,5 +1,8 @@
 package net.trique.chromacore.effect;
 
+import java.util.Collections;
+import java.util.Map;
+import java.util.WeakHashMap;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
@@ -7,13 +10,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.trique.chromacore.Constants;
-
-import java.util.Collections;
-import java.util.Map;
-import java.util.WeakHashMap;
 
 /**
  * Shimmer ("Işıltı"): the synergy of shimmerbloom dust and the purple cave mushroom.
@@ -42,12 +39,6 @@ public class ShimmerMobEffect extends MobEffect {
 
     public ShimmerMobEffect(MobEffectCategory category, int color) {
         super(category, color);
-    }
-
-    /** Attribute modifiers are synced to every tracking client, so this works client-side for any entity. */
-    public static boolean isShimmering(LivingEntity entity) {
-        AttributeInstance scale = entity.getAttribute(Attributes.SCALE);
-        return scale != null && scale.hasModifier(SCALE_ID);
     }
 
     @Override

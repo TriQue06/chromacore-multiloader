@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "chromacore:gravitium",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "  G",
+    " G ",
+    "S  "
+  ],
+  "result": {
+    "id": "chromacore:shadowstep_dagger"
+  }
+}

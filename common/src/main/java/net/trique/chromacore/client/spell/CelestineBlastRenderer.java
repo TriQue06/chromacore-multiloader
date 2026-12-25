@@ -1,20 +1,17 @@
 package net.trique.chromacore.client.spell;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
-import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.ARGB;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
-import net.trique.chromacore.Constants;
 import net.trique.chromacore.entity.CelestineBlastEntity;
+import net.trique.chromacore.util.Easing;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -31,9 +28,9 @@ import org.joml.Vector3f;
  */
 public class CelestineBlastRenderer extends EntityRenderer<CelestineBlastEntity, CelestineBlastRenderer.State> {
 
-    private static final RenderType CIRCLE = RenderTypes.text(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/entity/celestine_spell/circle.png"));
-    private static final RenderType RUNES = RenderTypes.text(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/entity/celestine_spell/runes.png"));
-    private static final RenderType RING = RenderTypes.text(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "textures/entity/celestine_orb/shockwave.png"));
+    private static final RenderType CIRCLE = SpellPlanes.type("celestine_spell/circle");
+    private static final RenderType RUNES = SpellPlanes.type("celestine_spell/runes");
+    private static final RenderType RING = SpellPlanes.type("celestine_orb/shockwave");
 
     private static final int FLASH_COLOR = 0xD8F6FF;
     private static final int WAVE_TINT = 0xCFEFFF;
@@ -53,7 +50,7 @@ public class CelestineBlastRenderer extends EntityRenderer<CelestineBlastEntity,
         // ---- flash core
         if (t < 8.0F) {
             float f = t / 8.0F;
-            float radius = 0.6F + 2.9F * easeOutCubic(Math.min(1.0F, t / 3.0F));
+            float radius = 0.6F + 2.9F * Easing.outCubic(Math.min(1.0F, t / 3.0F));
             float bright = 1.0F - f * f;
             Quaternionf spin = new Quaternionf().rotateY(state.seed + t * 0.4F).rotateX(0.6F);
             RenderType energy = RenderTypes.energySwirl(CelestineOrbRenderer.SWIRL_TEXTURE, (t * 0.07F) % 1.0F, (t * 0.05F) % 1.0F);
@@ -68,7 +65,7 @@ public class CelestineBlastRenderer extends EntityRenderer<CelestineBlastEntity,
         // ---- shockwave sphere
         if (t < 13.0F) {
             float b = t / 13.0F;
-            float radius = 1.5F + 9.5F * easeOutCubic(b);
+            float radius = 1.5F + 9.5F * Easing.outCubic(b);
             float fade = (float) Math.pow(1.0F - b, 1.3F);
             Quaternionf spin = new Quaternionf().rotateY(-(state.seed + t * 0.15F));
             collector.submitCustomGeometry(poseStack, CelestineOrbRenderer.SHELL, (pose, buffer) -> CelestineSphere.draw(pose, buffer, radius, spin, cam, 3.0F, 2.0F,
@@ -80,7 +77,7 @@ public class CelestineBlastRenderer extends EntityRenderer<CelestineBlastEntity,
         this.ring(poseStack, collector, t, 3.0F, 18.0F, 1.0F, 20.0F, 0.7F, state.seed + 90.0F);
 
         // ---- the celestine spell
-        this.spell(state, poseStack, collector, t);
+        submitRunes(poseStack, collector, CIRCLE, RUNES, state.seed, t);
         poseStack.popPose();
 
         super.submit(state, poseStack, collector, camera);
@@ -92,51 +89,31 @@ public class CelestineBlastRenderer extends EntityRenderer<CelestineBlastEntity,
         if (b <= 0.0F || b >= 1.0F) {
             return;
         }
-        float size = from + (to - from) * easeOutCubic(b);
+        float size = from + (to - from) * Easing.outCubic(b);
         float alpha = peakAlpha * Math.min(1.0F, b * 8.0F) * (float) Math.pow(1.0F - b, 1.2F);
         // just under the rune circle, so the two never z-fight
-        this.plane(poseStack, collector, RING, -0.04F - start * 0.01F, size, spin + t * 2.0F, alpha);
+        SpellPlanes.submit(poseStack, collector, RING, -0.04F - start * 0.01F, size, spin + t * 2.0F, alpha);
     }
 
-    private void spell(State state, PoseStack poseStack, SubmitNodeCollector collector, float t) {
+    /**
+     * The rune circle blooms in with a fast spin, rune rings appear above and below it, turning against each
+     * other; they spin down, then swell and fade away. The Celestine Shield draws the same in gold.
+     */
+    static void submitRunes(PoseStack poseStack, SubmitNodeCollector collector, RenderType circle, RenderType runes, float seed, float t) {
         // spin: very fast at the blast, slowing down (integral of 34 * e^(-t/12) + 6)
-        float spin = state.seed + 34.0F * 12.0F * (1.0F - (float) Math.exp(-t / 12.0F)) + 6.0F * t;
-        float bloom = easeOutBack(Mth.clamp(t / 7.0F, 0.0F, 1.0F));
+        float spin = seed + 34.0F * 12.0F * (1.0F - (float) Math.exp(-t / 12.0F)) + 6.0F * t;
+        float bloom = Easing.outBack(Mth.clamp(t / 7.0F, 0.0F, 1.0F), 1.7F);
         float out = Mth.clamp((t - 24.0F) / 14.0F, 0.0F, 1.0F);
-        float swell = 1.0F + 0.5F * easeOutCubic(out);
+        float swell = 1.0F + 0.5F * Easing.outCubic(out);
         float alpha = 1.0F - out * out;
         if (alpha <= 0.0F) {
             return;
         }
-        this.plane(poseStack, collector, CIRCLE, 0.0F, 15.0F * bloom * swell, spin, alpha);
-        this.plane(poseStack, collector, RUNES, 0.02F, 10.0F * bloom * swell, -spin * 1.3F, alpha * 0.9F);
-        float rings = easeOutBack(Mth.clamp((t - 3.0F) / 7.0F, 0.0F, 1.0F));
-        this.plane(poseStack, collector, RUNES, 2.6F, 7.5F * rings * swell, -spin * 0.8F + 30.0F, alpha * 0.85F);
-        this.plane(poseStack, collector, RUNES, -2.6F, 7.5F * rings * swell, spin * 0.8F - 30.0F, alpha * 0.85F);
-    }
-
-    private void plane(PoseStack poseStack, SubmitNodeCollector collector, RenderType type, float y, float size, float angle, float alpha) {
-        if (size <= 0.01F || alpha <= 0.02F) {
-            return;
-        }
-        poseStack.pushPose();
-        poseStack.translate(0.0F, y, 0.0F);
-        poseStack.rotateDegrees(Axis.YP, angle);
-        float half = size * 0.5F;
-        int color = ARGB.white(Math.min(1.0F, alpha));
-        collector.submitCustomGeometry(poseStack, type, (pose, buffer) -> CelestineSpellRenderer.plane(pose.pose(), buffer, half, color));
-        poseStack.popPose();
-    }
-
-    private static float easeOutCubic(float x) {
-        float u = 1.0F - x;
-        return 1.0F - u * u * u;
-    }
-
-    private static float easeOutBack(float x) {
-        float c1 = 1.7F;
-        float u = x - 1.0F;
-        return 1.0F + (c1 + 1.0F) * u * u * u + c1 * u * u;
+        SpellPlanes.submit(poseStack, collector, circle, 0.0F, 15.0F * bloom * swell, spin, alpha);
+        SpellPlanes.submit(poseStack, collector, runes, 0.02F, 10.0F * bloom * swell, -spin * 1.3F, alpha * 0.9F);
+        float rings = Easing.outBack(Mth.clamp((t - 3.0F) / 7.0F, 0.0F, 1.0F), 1.7F);
+        SpellPlanes.submit(poseStack, collector, runes, 2.6F, 7.5F * rings * swell, -spin * 0.8F + 30.0F, alpha * 0.85F);
+        SpellPlanes.submit(poseStack, collector, runes, -2.6F, 7.5F * rings * swell, spin * 0.8F - 30.0F, alpha * 0.85F);
     }
 
     @Override
@@ -152,7 +129,7 @@ public class CelestineBlastRenderer extends EntityRenderer<CelestineBlastEntity,
     @Override
     public void extractRenderState(CelestineBlastEntity entity, State state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
-        state.age = entity.getBlastAge(partialTicks);
+        state.age = entity.getSpellAge(partialTicks);
         state.seed = entity.getYRot();
         state.scale = entity.getScale();
     }
