@@ -8,13 +8,13 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.resources.Identifier;
+import net.trique.chromacore.client.EntityLight;
 import net.trique.chromacore.client.ModEntityRenderers;
 import net.trique.chromacore.client.shimmer.ShimmerClientEffects;
 import net.trique.chromacore.client.shimmer.ShimmerOverlay;
 import net.trique.chromacore.client.ShimmerCapsuleRenderer;
 import net.trique.chromacore.client.spell.CelestineFieldOverlay;
 import net.trique.chromacore.client.spell.PhoenixAmbientSound;
-import net.trique.chromacore.client.YasharEyeLight;
 import net.trique.chromacore.client.YasharGaze;
 import net.trique.chromacore.client.YasharSight;
 import net.trique.chromacore.client.YasharVisorRenderer;
@@ -32,7 +32,7 @@ public class ChromacoreClient implements ClientModInitializer {
         // The ore and Gravitium scans share the same rendering on both loaders.
         ClientTickEvents.END_CLIENT_TICK.register(client -> YasharSight.tick());
         ClientTickEvents.END_CLIENT_TICK.register(client -> YasharGaze.tick());
-        ClientTickEvents.END_CLIENT_TICK.register(client -> YasharEyeLight.tick());
+        ClientTickEvents.END_CLIENT_TICK.register(client -> EntityLight.tick());
         LevelRenderEvents.COLLECT_SUBMITS.register(context ->
                 YasharSight.submit(context.levelState(), context.submitNodeCollector(), context.poseStack()));
 

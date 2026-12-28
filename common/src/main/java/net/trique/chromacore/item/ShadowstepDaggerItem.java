@@ -29,8 +29,9 @@ import net.trique.chromacore.entity.YashariumSpellEntity;
 import net.trique.chromacore.registry.ModItems;
 
 /**
- * Shadowstep Dagger. Every hit steps the wielder through the shadows to another side of the target and starts or
- * continues a combo of up to {@link #MAX_COMBO} hits with extra damage and speed. A full combo burns one Gravitium.
+ * Shadowstep Dagger. Every hit burns one Gravitium from the inventory (none in creative), steps the wielder through the
+ * shadows to another side of the target and starts or continues a combo of up to {@link #MAX_COMBO} hits with extra
+ * damage and speed. It has no cooldown; without Gravitium it is an ordinary dagger.
  */
 public class ShadowstepDaggerItem extends Item {
 
@@ -40,7 +41,6 @@ public class ShadowstepDaggerItem extends Item {
 
     private static final int MAX_COMBO = 6;
     private static final int COMBO_ACTIVE_TICKS = 20 * 5;
-    private static final int COOLDOWN_TICKS = 20 * 30;
 
     private static final Identifier MOD_DAMAGE_ID =
             Identifier.fromNamespaceAndPath(Constants.MOD_ID, "onyx_combo_damage");
@@ -67,18 +67,20 @@ public class ShadowstepDaggerItem extends Item {
         if (!(player.level() instanceof ServerLevel level)) {
             return;
         }
-        YashariumSpellEntity.markGhostHit(level, target);
-
         CustomData cd = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
         CompoundTag tag = cd.copyTag();
 
         int combo = tag.getIntOr(TAG_COMBO, 0);
         long now = level.getGameTime();
 
-        if (combo == 0) {
-            if (!ItemFuel.has(player, ModItems.GRAVITIUM.get())) {
-                return;
+        if (!ItemFuel.consume(player, ModItems.GRAVITIUM.get())) {
+            if (combo > 0) {
+                clearCombo(player, stack);
             }
+            return;
+        }
+        YashariumSpellEntity.markGhostHit(level, target);
+        if (combo == 0) {
             addComboModifiers(player);
         }
 
@@ -92,22 +94,17 @@ public class ShadowstepDaggerItem extends Item {
         tag.putLong(TAG_ACTIVE_UNTIL, now + COMBO_ACTIVE_TICKS);
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
 
-        if (combo >= MAX_COMBO) {
-            if (!player.getAbilities().instabuild && ItemFuel.consume(player, ModItems.GRAVITIUM.get())) {
-                player.getCooldowns().addCooldown(stack, COOLDOWN_TICKS);
-            }
+        // out of Gravitium, the next hit must not get the combo's bonus either
+        if (combo >= MAX_COMBO || !ItemFuel.has(player, ModItems.GRAVITIUM.get())) {
             clearCombo(player, stack);
         }
     }
 
-    /** Ends the combo, and starts the cooldown, once it has not been continued in time. */
+    /** Ends the combo once it has not been continued in time. */
     public static void endExpiredCombo(Player player, ItemStack stack) {
         long until = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getLongOr(TAG_ACTIVE_UNTIL, 0L);
         if (until > 0 && player.level().getGameTime() > until) {
             clearCombo(player, stack);
-            if (!player.isCreative()) {
-                player.getCooldowns().addCooldown(stack, COOLDOWN_TICKS);
-            }
         }
     }
 

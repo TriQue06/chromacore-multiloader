@@ -15,13 +15,13 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.trique.chromacore.client.CurioAccessoryRenderer;
+import net.trique.chromacore.client.EntityLight;
 import net.trique.chromacore.client.ModEntityRenderers;
 import net.trique.chromacore.client.shimmer.ShimmerClientEffects;
 import net.trique.chromacore.client.shimmer.ShimmerOverlay;
 import net.trique.chromacore.client.ShimmerCapsuleRenderer;
 import net.trique.chromacore.client.spell.CelestineFieldOverlay;
 import net.trique.chromacore.client.spell.PhoenixAmbientSound;
-import net.trique.chromacore.client.YasharEyeLight;
 import net.trique.chromacore.client.YasharGaze;
 import net.trique.chromacore.client.YasharSight;
 import net.trique.chromacore.client.YasharVisorRenderer;
@@ -71,6 +71,6 @@ public class ChromacoreClient {
         PhoenixAmbientSound.tick(Minecraft.getInstance());
         YasharSight.tick();
         YasharGaze.tick();
-        YasharEyeLight.tick();
+        EntityLight.tick();
     }
 }

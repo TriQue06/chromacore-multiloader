@@ -32,7 +32,7 @@ public class CelestineShieldBurstEntity extends SpellEntity {
     /** Golden shield-burst palette, darkest to brightest. */
     public static final int[] PALETTE = {0x684E1E, 0xD48609, 0xE9B115, 0xFAD64A, 0xFDF55F, 0xFFFECF};
 
-    /** Server: everything already thrown, so each entity is hit only once. */
+    /** Server: everything already thrown, so each entity is hit only once. The caster and its mount start in here. */
     private final Set<Entity> hit = new HashSet<>();
     private boolean burstShown;
 
@@ -45,6 +45,8 @@ public class CelestineShieldBurstEntity extends SpellEntity {
         Vec3 center = bodyCenter(caster);
         burst.snapTo(center.x, center.y, center.z, level.getRandom().nextFloat() * 360.0F, 0.0F);
         burst.startSpell();
+        burst.hit.add(caster);
+        burst.hit.add(caster.getRootVehicle());
         level.addFreshEntity(burst);
 
         // a bright, rising whoomph: the celestine blast pitched up, a deep resonance under it and a beacon zing

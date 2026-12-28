@@ -18,6 +18,7 @@ public class ModSounds {
     public static final Supplier<SoundEvent> CELESTINE_HAMMER_FIRE = register("item.celestine_hammer.fire");
     public static final Supplier<SoundEvent> CELESTINE_ORB_FLY = register("entity.celestine_orb.fly");
     public static final Supplier<SoundEvent> CELESTINE_ORB_EXPLODE = register("entity.celestine_orb.explode");
+    public static final Supplier<SoundEvent> CELESTINE_ORB_RESONATE = register("entity.celestine_orb.resonate");
     public static final Supplier<SoundEvent> CELESTINE_SHIELD_BURST = register("item.celestine_shield.burst");
 
     public static final Supplier<SoundEvent> PHOENIX_WAND_CHANNEL = register("item.phoenix_wand.channel");

@@ -181,6 +181,16 @@
       }
     ]
   },
+  "entity.celestine_orb.resonate": {
+    "subtitle": "subtitles.chromacore.entity.celestine_orb.resonate",
+    "sounds": [
+      {
+        "name": "minecraft:block.bell.resonate",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
   "item.celestine_shield.burst": {
     "subtitle": "subtitles.chromacore.item.celestine_shield.burst",
     "sounds": [

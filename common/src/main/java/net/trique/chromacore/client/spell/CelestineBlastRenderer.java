@@ -1,6 +1,7 @@
 package net.trique.chromacore.client.spell;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
@@ -25,11 +26,15 @@ import org.joml.Vector3f;
  *  0 .. 40  SPELL     the celestine rune circle blooms in with a fast spin, rune rings appear above
  *                     and below, counter-rotating; they spin down, then swell and fade away
  * </pre>
+ *
+ * A resonance blast adds two rings that sweep out steeply tilted, crossing each other, a second shockwave sphere and a
+ * golden rune circle around the blue one.
  */
 public class CelestineBlastRenderer extends EntityRenderer<CelestineBlastEntity, CelestineBlastRenderer.State> {
 
     private static final RenderType CIRCLE = SpellPlanes.type("celestine_spell/circle");
     private static final RenderType RUNES = SpellPlanes.type("celestine_spell/runes");
+    private static final RenderType GOLDEN_CIRCLE = SpellPlanes.type("celestine_spell/yellow_circle");
     private static final RenderType RING = SpellPlanes.type("celestine_orb/shockwave");
 
     private static final int FLASH_COLOR = 0xD8F6FF;
@@ -63,13 +68,14 @@ public class CelestineBlastRenderer extends EntityRenderer<CelestineBlastEntity,
         }
 
         // ---- shockwave sphere
-        if (t < 13.0F) {
-            float b = t / 13.0F;
-            float radius = 1.5F + 9.5F * Easing.outCubic(b);
-            float fade = (float) Math.pow(1.0F - b, 1.3F);
-            Quaternionf spin = new Quaternionf().rotateY(-(state.seed + t * 0.15F));
-            collector.submitCustomGeometry(poseStack, CelestineOrbRenderer.SHELL, (pose, buffer) -> CelestineSphere.draw(pose, buffer, radius, spin, cam, 3.0F, 2.0F,
-                    fr -> CelestineSphere.translucent(WAVE_TINT, fade * (0.05F + 0.95F * fr * fr * fr))));
+        shockwave(poseStack, collector, cam, state.seed, t);
+        if (state.resonant) {
+            shockwave(poseStack, collector, cam, -state.seed, t - 5.0F);
+            this.tiltedRing(poseStack, collector, t, 60.0F, state.seed);
+            this.tiltedRing(poseStack, collector, t, -60.0F, state.seed);
+            float bloom = Easing.outBack(Mth.clamp((t - 2.0F) / 8.0F, 0.0F, 1.0F), 1.7F);
+            float out = Mth.clamp((t - 22.0F) / 14.0F, 0.0F, 1.0F);
+            SpellPlanes.submit(poseStack, collector, GOLDEN_CIRCLE, 0.05F, 22.0F * bloom * (1.0F + 0.4F * out), -state.seed - t * 5.0F, 0.9F * (1.0F - out * out));
         }
 
         // ---- shockwave rings on the horizontal plane
@@ -81,6 +87,27 @@ public class CelestineBlastRenderer extends EntityRenderer<CelestineBlastEntity,
         poseStack.popPose();
 
         super.submit(state, poseStack, collector, camera);
+    }
+
+    /** A glassy sphere racing out, only its rim really visible. */
+    private static void shockwave(PoseStack poseStack, SubmitNodeCollector collector, Vector3f cam, float seed, float t) {
+        if (t < 0.0F || t >= 13.0F) {
+            return;
+        }
+        float b = t / 13.0F;
+        float radius = 1.5F + 9.5F * Easing.outCubic(b);
+        float fade = (float) Math.pow(1.0F - b, 1.3F);
+        Quaternionf spin = new Quaternionf().rotateY(-(seed + t * 0.15F));
+        collector.submitCustomGeometry(poseStack, CelestineOrbRenderer.SHELL, (pose, buffer) -> CelestineSphere.draw(pose, buffer, radius, spin, cam, 3.0F, 2.0F,
+                fr -> CelestineSphere.translucent(WAVE_TINT, fade * (0.05F + 0.95F * fr * fr * fr))));
+    }
+
+    private void tiltedRing(PoseStack poseStack, SubmitNodeCollector collector, float t, float tilt, float seed) {
+        poseStack.pushPose();
+        poseStack.rotateDegrees(Axis.YP, seed);
+        poseStack.rotateDegrees(Axis.XP, tilt);
+        this.ring(poseStack, collector, t, 1.0F, 16.0F, 2.0F, 24.0F, 0.85F, 0.0F);
+        poseStack.popPose();
     }
 
     private void ring(PoseStack poseStack, SubmitNodeCollector collector, float t, float start, float duration,
@@ -129,14 +156,16 @@ public class CelestineBlastRenderer extends EntityRenderer<CelestineBlastEntity,
     @Override
     public void extractRenderState(CelestineBlastEntity entity, State state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
-        state.age = entity.getSpellAge(partialTicks);
+        state.age = entity.getShowAge(partialTicks);
         state.seed = entity.getYRot();
         state.scale = entity.getScale();
+        state.resonant = entity.isResonant();
     }
 
     public static class State extends EntityRenderState {
         public float age;
         public float seed;
         public float scale = 1.0F;
+        public boolean resonant;
     }
 }

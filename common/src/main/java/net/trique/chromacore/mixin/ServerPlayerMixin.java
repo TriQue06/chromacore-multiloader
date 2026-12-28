@@ -23,7 +23,7 @@ public class ServerPlayerMixin {
         ItemCooldowns cooldowns = player.getCooldowns();
         for (Item item : List.of(ModItems.CELESTINE_HAMMER.get(), ModItems.CELESTINE_WAND.get(),
                 ModItems.CELESTINE_SHIELD.get(), ModItems.PHOENIX_WAND.get(),
-                ModItems.GHOST_BOW.get(), ModItems.SHADOWSTEP_DAGGER.get(), ModItems.YASHAR_EYE.get())) {
+                ModItems.GHOST_BOW.get(), ModItems.YASHAR_EYE.get())) {
             ItemStack stack = item.getDefaultInstance();
             if (cooldowns.isOnCooldown(stack)) {
                 cooldowns.removeCooldown(cooldowns.getCooldownGroup(stack));

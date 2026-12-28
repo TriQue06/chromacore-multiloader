@@ -50,6 +50,8 @@ import org.jspecify.annotations.Nullable;
  * Only blocks with a collision box stop it: it passes through grass, bushes, flowers and the like. When it
  * touches a Celestine Spike (vertical or placed sideways), the spike's column answers with an orb of its own, fired from the far tip of the
  * column in the direction that tip points (see {@link #relayFromSpikes}).
+ * <p>
+ * Two orbs that run into each other resonate: both are spent in one explosion three times the size (see {@link #findMeeting}).
  */
 public class CelestineOrbEntity extends Entity {
 
@@ -65,6 +67,11 @@ public class CelestineOrbEntity extends Entity {
     private static final double BLOCK_CONTACT = 1.3;
     private static final double ENTITY_CONTACT = 1.7;
 
+    /** Two spheres meet when their centres are this close, at full size: they visibly overlap a little. */
+    private static final double ORB_CONTACT = 3.4;
+    /** Slower than this (blocks/tick) towards each other is flying side by side, not colliding. */
+    private static final double MIN_CLOSING_SPEED = 0.1;
+
     /** A spike column answers at most once in this many ticks, so two facing columns cannot ping-pong forever. */
     private static final int SPIKE_RELAY_COOLDOWN = 10;
     /** How many spike-to-spike hops one hammer shot may chain through. */
@@ -78,6 +85,9 @@ public class CelestineOrbEntity extends Entity {
     private int age;
     /** How many spike columns this orb's chain has passed through already. */
     private int relays;
+    /** Server: where this orb was before its last move, and the game time of that move. */
+    private Vec3 lastPosition = Vec3.ZERO;
+    private long lastMove = -1L;
 
     public CelestineOrbEntity(EntityType<? extends CelestineOrbEntity> type, Level level) {
         super(type, level);
@@ -122,6 +132,13 @@ public class CelestineOrbEntity extends Entity {
 
         if (this.level() instanceof ServerLevel server) {
             Vec3 hit = this.findImpact(server, from, to);
+            Meeting meeting = this.findMeeting(server, from, velocity);
+            if (meeting != null && (hit == null || meeting.time * velocity.length() <= hit.distanceTo(from))) {
+                CelestineBlastEntity.resonate(server, meeting.at);
+                meeting.other.discard();
+                this.discard();
+                return;
+            }
             if (hit != null) {
                 this.explode(server, hit);
                 return;
@@ -130,12 +147,55 @@ public class CelestineOrbEntity extends Entity {
                 this.explode(server, from);
                 return;
             }
+            this.lastPosition = from;
+            this.lastMove = server.getGameTime();
         } else {
             this.trailParticles(from, velocity);
         }
 
         this.setPos(to);
         this.setDeltaMovement(velocity.x, velocity.y - GRAVITY, velocity.z);
+    }
+
+    /** Two orbs touching: the other one, when during this tick (0..1), and the point halfway between them. */
+    private record Meeting(CelestineOrbEntity other, double time, Vec3 at) {
+    }
+
+    /**
+     * The first orb this one runs into during this tick, or null. Two orbs flying at each other close in by more than
+     * three blocks per tick, so their whole paths are compared and not just where they end up.
+     */
+    private @Nullable Meeting findMeeting(ServerLevel level, Vec3 from, Vec3 velocity) {
+        Meeting first = null;
+        AABB area = new AABB(from, from.add(velocity)).inflate(ORB_CONTACT + SPEED * 2.0);
+        for (CelestineOrbEntity other : level.getEntitiesOfClass(CelestineOrbEntity.class, area, e -> e != this && e.isAlive())) {
+            // the other orb's path during this same tick, whether it has moved already or not
+            boolean moved = other.lastMove == level.getGameTime();
+            Vec3 otherFrom = moved ? other.lastPosition : other.position();
+            Vec3 otherVelocity = moved ? other.position().subtract(other.lastPosition) : other.getDeltaMovement();
+            double reach = ORB_CONTACT * 0.5 * (growth(this.age) + growth(other.age));
+            double time = meetingTime(otherFrom.subtract(from), otherVelocity.subtract(velocity), reach);
+            if (time <= 1.0 && (first == null || time < first.time)) {
+                Vec3 here = from.add(velocity.scale(time));
+                first = new Meeting(other, time, here.lerp(otherFrom.add(otherVelocity.scale(time)), 0.5));
+            }
+        }
+        return first;
+    }
+
+    /** When something at {@code offset} moving by {@code motion} per tick comes within {@code reach}, or infinity. */
+    private static double meetingTime(Vec3 offset, Vec3 motion, double reach) {
+        double speedSqr = motion.lengthSqr();
+        double approach = -offset.dot(motion);
+        if (approach <= 0.0 || speedSqr < MIN_CLOSING_SPEED * MIN_CLOSING_SPEED) {
+            return Double.POSITIVE_INFINITY;
+        }
+        double gap = offset.lengthSqr() - reach * reach;
+        if (gap <= 0.0) {
+            return 0.0;
+        }
+        double root = approach * approach - speedSqr * gap;
+        return root < 0.0 ? Double.POSITIVE_INFINITY : (approach - Math.sqrt(root)) / speedSqr;
     }
 
     private double blockReach() {

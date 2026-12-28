@@ -34,7 +34,7 @@ import net.trique.chromacore.util.HandPosition;
  * Celestine Hammer, a weapon with two uses. Both are paid in Celestine Shards from the inventory (none in creative).
  * <ul>
  *   <li>Right click (hold): the hammer is drawn back like a bow and gathers power for {@link #CHARGE_TICKS} ticks
- *   (one second) with a rising charge sound and celestine light drawn into its head; the moment it is full it
+ *   (a second and a half) with a rising charge sound and celestine light drawn into its head; the moment it is full it
  *   fires itself, launching a big celestine orb straight where the wielder is looking. Letting go before that
  *   cancels the shot. One shard per orb; without a shard it does not start.</li>
  *   <li>Left click: a {@link #ATTACK_DAMAGE}-damage melee hit. Every enemy hit takes one shard and, if one was
@@ -45,7 +45,9 @@ import net.trique.chromacore.util.HandPosition;
  */
 public class CelestineHammerItem extends Item {
 
-    public static final int CHARGE_TICKS = 20;
+    public static final int CHARGE_TICKS = 30;
+    /** Stretches the 1.1 second charge sound over the whole charge. */
+    private static final float CHARGE_PITCH = 0.75F;
     private static final int COOLDOWN_TICKS = 40;
     /** Melee damage shown on the tooltip (the player's base 1 plus 4). */
     public static final float ATTACK_DAMAGE = 5.0F;
@@ -90,7 +92,7 @@ public class CelestineHammerItem extends Item {
         player.startUsingItem(hand);
         if (!level.isClientSide()) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                    ModSounds.CELESTINE_HAMMER_CHARGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
+                    ModSounds.CELESTINE_HAMMER_CHARGE.get(), SoundSource.PLAYERS, 1.0F, CHARGE_PITCH);
         }
         return InteractionResult.CONSUME;
     }
