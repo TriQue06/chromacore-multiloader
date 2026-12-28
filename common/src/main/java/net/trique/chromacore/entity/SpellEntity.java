@@ -37,7 +37,13 @@ public abstract class SpellEntity extends Entity {
 
     /** Starts the spell now. Call it before the entity is added to the level. */
     protected void startSpell() {
-        this.entityData.set(START_TIME, this.level().getGameTime());
+        this.startSpell(0);
+    }
+
+    /** Starts the spell as if it had begun {@code age} ticks ago. */
+    protected void startSpell(int age) {
+        // never below zero, which means "not started"
+        this.entityData.set(START_TIME, Math.max(0L, this.level().getGameTime() - age));
     }
 
     /** Ticks since the spell began (with the partial tick for smooth rendering). */

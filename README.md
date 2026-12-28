@@ -4,7 +4,9 @@ Chromacore is a Minecraft mod that adds new cave biomes, blocks, items, spells a
 
 - **Minecraft:** 26.3
 - **Loaders:** Fabric and NeoForge (one shared codebase)
-- **Requires:** [TerraBlender](https://modrinth.com/mod/terrablender) on both loaders, plus Fabric API on Fabric
+- **Requires on both loaders:** [TerraBlender](https://modrinth.com/mod/terrablender) and [GeckoLib](https://modrinth.com/mod/geckolib)
+- **Requires on Fabric:** [Fabric API](https://modrinth.com/mod/fabric-api) and [Trinkets Updated](https://modrinth.com/mod/trinkets-updated)
+- **Requires on NeoForge:** [Curios](https://modrinth.com/mod/curios)
 - **Java:** 25
 
 ## Project layout

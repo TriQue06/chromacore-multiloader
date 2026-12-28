@@ -17,6 +17,7 @@ public class ModDataGenerators {
                 .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
                 .add(Registries.BIOME, ModBiomes::bootstrap)
                 .lootTable(new LootTableProvider.SubProviderEntry(ModBlockLootSubProvider::new, LootContextParamSets.BLOCK))
+                .lootTable(new LootTableProvider.SubProviderEntry(ModEntityLootSubProvider::new, LootContextParamSets.ENTITY))
                 .recipe(ModRecipeProvider::new);
     }
 

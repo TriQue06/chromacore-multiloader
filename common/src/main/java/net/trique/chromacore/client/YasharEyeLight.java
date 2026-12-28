@@ -8,7 +8,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.trique.chromacore.entity.YasharEyeEntity;
+import net.trique.chromacore.entity.YasharMesmerizeEntity;
 
 /**
  * The light Yashar Eyes shed around them. The game only lets blocks give light, so this is added while the world is
@@ -41,6 +43,9 @@ public final class YasharEyeLight {
         for (Entity entity : mc.level.entitiesForRendering()) {
             if (entity instanceof YasharEyeEntity eye && eye.isAlive() && eye.closerThan(mc.player, RANGE)) {
                 now.add(BlockPos.containing(eye.getBoundingBox().getCenter()));
+            } else if (entity instanceof YasharMesmerizeEntity eye && eye.getHost() != null && eye.closerThan(mc.player, RANGE)) {
+                LivingEntity host = eye.getHost();
+                now.add(BlockPos.containing(host.position().add(0.0, YasharMesmerizeEntity.lightHeight(host, eye.getSpellAge(0.0F)), 0.0)));
             }
         }
         Set<BlockPos> before = lights;

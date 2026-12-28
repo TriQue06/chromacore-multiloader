@@ -22,6 +22,7 @@ import net.trique.chromacore.entity.PhoenixRebirthEntity;
 import net.trique.chromacore.entity.PhoenixSpellEntity;
 import net.trique.chromacore.entity.YasharEyeEntity;
 import net.trique.chromacore.entity.YashariumSpellEntity;
+import net.trique.chromacore.entity.YasharMesmerizeEntity;
 import net.trique.chromacore.platform.Services;
 
 public class ModEntities {
@@ -38,7 +39,6 @@ public class ModEntities {
     public static final Supplier<EntityType<YasharEyeEntity>> YASHAR_EYE =
             Services.REGISTRY.registerEntityType("yashar_eye", () ->
                     EntityType.Builder.of(YasharEyeEntity::new, MobCategory.AMBIENT)
-                            .noLootTable()
                             .sized(1.5F, 1.5F)
                             .eyeHeight(0.75F)
                             .clientTrackingRange(5)
@@ -49,6 +49,9 @@ public class ModEntities {
 
     public static final Supplier<EntityType<YashariumSpellEntity>> YASHARIUM_SPELL =
             registerSpell("yasharium_spell", YashariumSpellEntity::new, 0.5F, 0.5F, 8, 20);
+
+    public static final Supplier<EntityType<YasharMesmerizeEntity>> YASHAR_MESMERIZE =
+            registerSpell("yashar_mesmerize", YasharMesmerizeEntity::new, 0.2F, 0.2F, 8, 1);
 
     public static final Supplier<EntityType<GravitiumBurstEntity>> GRAVITIUM_BURST =
             registerSpell("gravitium_burst", GravitiumBurstEntity::new, 0.5F, 0.5F, 8, 20);

@@ -26,6 +26,7 @@ public final class ModEntityRenderers {
     public static void register(Registrar registrar) {
         registrar.register(ModEntities.GHOST_ARROW.get(), GhostArrowEntityRenderer::new);
         registrar.register(ModEntities.YASHAR_EYE.get(), YasharEyeRenderer::new);
+        registrar.register(ModEntities.YASHAR_MESMERIZE.get(), YasharMesmerizeRenderer::new);
         registrar.register(ModEntities.CELESTINE_SPELL.get(), CelestineSpellRenderer::new);
         registrar.register(ModEntities.GRAVITIUM_BURST.get(), GravitiumBurstRenderer::new);
         registrar.register(ModEntities.CELESTINE_ORB.get(), CelestineOrbRenderer::new);

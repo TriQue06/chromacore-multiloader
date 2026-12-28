@@ -1,4 +1,4 @@
-// 26.3	2026-12-25T19:55:39.4997524	Registries for Reloadable (chromacore[0]): [chromacore]
+// 26.3	2026-12-28T11:01:41.3953919	Registries for Reloadable (chromacore[0]): [chromacore]
 83fddcbd4c2d31080b2a5f81a5134ca5efd33139 data/chromacore/advancement/recipes/building_blocks/celestine_block.json
 2082ecfe09e1ba2f853515e900d2c5f81e0d7e65 data/chromacore/advancement/recipes/building_blocks/celestine_block_from_shards.json
 a273afa585a1584577733eb6e4e9f8f574f57b05 data/chromacore/advancement/recipes/building_blocks/chiseled_lepidolite.json
@@ -93,6 +93,7 @@ aaacea7681232a7fcc3579b49d93a208f9a65472 data/chromacore/advancement/recipes/mis
 351ddb0aa903d7aebdad5538dfe1248ec8d663c0 data/chromacore/advancement/recipes/misc/yasharium_from_blasting_yasharium_ore.json
 5fd77e9319782478bcf801818ebb0873b1b6f02b data/chromacore/advancement/recipes/misc/yasharium_from_block.json
 7c59a3fb9ff0661503f46386d4c82d92af5b15f3 data/chromacore/advancement/recipes/misc/yasharium_from_smelting_yasharium_ore.json
+66eaa66b288831d4bfe14297b6046d4773a7784c data/chromacore/advancement/recipes/misc/yashar_eye.json
 c722cbc5a96a692dfc0f58be406087414f3ff4f8 data/chromacore/advancement/recipes/tools/shimmer_capsule.json
 916cca38bd256985334ef4c37d47504ece313f0d data/chromacore/advancement/recipes/tools/yashar_visor.json
 857e7ab5fdca78e2153412a6205827b93bbb5209 data/chromacore/loot_table/blocks/celestine_block.json
@@ -147,6 +148,7 @@ ae039053904ba064035b29dacaa8547cc253dd32 data/chromacore/loot_table/blocks/yasha
 661ded10eaa14935be5f70daaff171608484379a data/chromacore/loot_table/blocks/yasharium_block.json
 9666269b0eba28d2ed8cb7da2ede2c2ae7366ec7 data/chromacore/loot_table/blocks/yasharium_lichen.json
 ed656faa64621c87cee85fd507fd1a335f6d8088 data/chromacore/loot_table/blocks/yasharium_ore.json
+c04693282e7d0a52e505592b9e55f47e1fb0db20 data/chromacore/loot_table/entities/yashar_eye.json
 db21434ba2179223d9c12f4288462cc2e85b4f02 data/chromacore/recipe/celestine_block.json
 6d44ac46c2dde2f97db4572515c8ac65c39fb9b4 data/chromacore/recipe/celestine_block_from_shards.json
 55e62e627f983528e95525f85af9a9baaceb1884 data/chromacore/recipe/celestine_hammer.json
@@ -242,4 +244,5 @@ a025b940ff66a0e4c42b6923c1fcbbffb34ea8eb data/chromacore/recipe/yasharium_block_
 a49558f532b5c881e77e55c5d3c993eb316e8d87 data/chromacore/recipe/yasharium_from_blasting_yasharium_ore.json
 17cf805876b5c6edc855f07b5dc338b0187300ae data/chromacore/recipe/yasharium_from_block.json
 5d59e16348b9d8be9283c152fe9ad8692c982583 data/chromacore/recipe/yasharium_from_smelting_yasharium_ore.json
+835ab0631ae7b6624bd0c34a2c891e853345f0ad data/chromacore/recipe/yashar_eye.json
 75d9341433db8654f76d41c44f35abb130999b2e data/chromacore/recipe/yashar_visor.json

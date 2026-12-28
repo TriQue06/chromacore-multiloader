@@ -121,6 +121,15 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_gravitium_block", has(ModItems.GRAVITIUM_BLOCK.get()))
                 .save(output, "chromacore:gravitium_from_block");
 
+        shaped(RecipeCategory.MISC, ModItems.YASHAR_EYE.get())
+                .define('E', Items.ENDER_EYE)
+                .define('Y', ModItems.YASHARIUM.get())
+                .pattern(" Y ")
+                .pattern("YEY")
+                .pattern(" Y ")
+                .unlockedBy("has_yasharium", has(ModItems.YASHARIUM.get()))
+                .save(output);
+
         shaped(RecipeCategory.TOOLS, ModItems.YASHAR_VISOR.get())
                 .define('I', Items.IRON_INGOT)
                 .define('Y', ModItems.YASHARIUM.get())

@@ -19,7 +19,7 @@ import net.trique.chromacore.registry.ModSounds;
 /**
  * Phoenix ("Anka"), given by the Phoenix Wand spell. The spot where it is received becomes a backup
  * point. While it lasts a small phoenix spell keeps turning around the bearer (see
- * {@link PhoenixAuraEntity}), and a lethal hit is cancelled: the bearer is brought back to the backup
+ * {@link PhoenixAuraEntity}), and a lethal hit (but not /kill) is cancelled: the bearer is brought back to the backup
  * point with the health they had there, a big flame cross spins up and explodes around them
  * ({@link PhoenixRebirthEntity}), and the effect is used up.
  */

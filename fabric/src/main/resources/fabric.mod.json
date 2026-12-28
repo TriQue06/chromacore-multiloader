@@ -7,6 +7,11 @@
     "authors": [
         "${mod_author}"
     ],
+    "contact": {
+        "homepage": "${homepage_url}",
+        "sources": "${homepage_url}",
+        "issues": "${issues_url}"
+    },
     "license": "${license}",
     "icon": "${mod_id}.png",
     "environment": "*",

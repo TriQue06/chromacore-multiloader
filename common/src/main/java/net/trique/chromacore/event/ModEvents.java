@@ -1,5 +1,7 @@
 package net.trique.chromacore.event;
 
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -13,8 +15,9 @@ public final class ModEvents {
     }
 
     /** Called before damage is dealt. Returns true if the hit must be cancelled. */
-    public static boolean onIncomingDamage(LivingEntity target, float amount) {
-        return !target.level().isClientSide() && amount >= target.getHealth() && PhoenixMobEffect.tryRevive(target);
+    public static boolean onIncomingDamage(LivingEntity target, DamageSource source, float amount) {
+        // /kill always kills, Phoenix or not
+        return !target.level().isClientSide() && !source.is(DamageTypes.GENERIC_KILL) && amount >= target.getHealth() && PhoenixMobEffect.tryRevive(target);
     }
 
     /** Called every tick for every player. */

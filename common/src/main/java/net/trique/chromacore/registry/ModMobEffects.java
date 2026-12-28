@@ -12,6 +12,7 @@ import net.trique.chromacore.Constants;
 import net.trique.chromacore.effect.CalmShimmerMobEffect;
 import net.trique.chromacore.effect.PhoenixMobEffect;
 import net.trique.chromacore.effect.ShimmerMobEffect;
+import net.trique.chromacore.effect.YasharMesmerizeMobEffect;
 import net.trique.chromacore.platform.Services;
 
 public class ModMobEffects {
@@ -56,6 +57,9 @@ public class ModMobEffects {
                             9.0, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Supplier<MobEffect> PHOENIX = Services.REGISTRY.registerMobEffect("phoenix", PhoenixMobEffect::new);
+
+    public static final Supplier<MobEffect> YASHAR_MESMERIZE =
+            Services.REGISTRY.registerMobEffect("yashar_mesmerize", YasharMesmerizeMobEffect::new);
 
     public static Holder<MobEffect> holder(Supplier<MobEffect> effect) {
         return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect.get());

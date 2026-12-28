@@ -44,6 +44,7 @@ public class ModCreativeTabs {
                     ModItems.YASHARIUM,
                     ModItems.YASHARIUM_BLOCK,
                     ModItems.YASHARIUM_LICHEN,
+                    ModItems.YASHAR_EYE,
                     ModItems.YASHAR_EYE_SPAWN_EGG,
 
                     ModItems.CELESTINE_BLOCK,

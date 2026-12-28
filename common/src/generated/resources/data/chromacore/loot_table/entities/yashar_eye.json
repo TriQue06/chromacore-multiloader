@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "chromacore:yashar_eye"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "chromacore:entities/yashar_eye"
+}

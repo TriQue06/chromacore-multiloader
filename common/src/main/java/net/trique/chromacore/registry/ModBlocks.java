@@ -175,7 +175,7 @@ public class ModBlocks {
                 .instabreak()
                 .sound(SoundType.GRASS)
                 .pushReaction(PushReaction.POPPED)
-                .lightLevel(state -> 1);
+                .lightLevel(state -> 2);
     }
 
     private static BlockBehaviour.Properties celestineBlockProperties(String id) {

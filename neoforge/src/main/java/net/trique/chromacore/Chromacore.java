@@ -45,7 +45,7 @@ public class Chromacore {
     }
 
     private static void onIncomingDamage(LivingIncomingDamageEvent event) {
-        if (ModEvents.onIncomingDamage(event.getEntity(), event.getAmount())) {
+        if (ModEvents.onIncomingDamage(event.getEntity(), event.getSource(), event.getAmount())) {
             event.setAmount(0.0F);
         }
     }

@@ -35,6 +35,8 @@ jar {
 }
 
 processResources {
+    // bookkeeping of the data generator
+    exclude ".cache"
     var expandProps = [
             'version'                      : version,
             'group'                        : project.group, //Else we target the task's group.
@@ -51,6 +53,8 @@ processResources {
             'neoforge_loader_version_range': neoforge_loader_version_range,
             'terrablender_version'         : terrablender_version,
             'credits'                      : credits,
+            'homepage_url'                 : homepage_url,
+            'issues_url'                   : issues_url,
             'java_version'                 : java_version
     ]
 

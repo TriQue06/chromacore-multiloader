@@ -383,7 +383,7 @@ public final class YasharSight {
     }
 
     /** The colour of the glow around a Yashar Eye, the same drifting green as the frames. */
-    static int glowColor(int entityId, float time) {
+    public static int glowColor(int entityId, float time) {
         return shimmer(entityId * 31, time, COLORS);
     }
 

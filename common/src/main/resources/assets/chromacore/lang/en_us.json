@@ -60,6 +60,7 @@
   "effect.chromacore.calm_shimmer": "Calm Shimmer",
   "effect.chromacore.phoenix": "Phoenix",
   "effect.chromacore.shimmer": "Shimmer",
+  "effect.chromacore.yashar_mesmerize": "Yashar Mesmerize",
   "entity.chromacore.celestine_blast": "Celestine Blast",
   "entity.chromacore.celestine_field": "Celestine Field",
   "entity.chromacore.celestine_orb": "Celestine Orb",
@@ -73,6 +74,7 @@
   "entity.chromacore.phoenix_rebirth": "Phoenix Rebirth",
   "entity.chromacore.phoenix_spell": "Phoenix Spell",
   "entity.chromacore.yashar_eye": "Yashar Eye",
+  "entity.chromacore.yashar_mesmerize": "Yashar Eye",
   "entity.chromacore.yasharium_spell": "Yasharium Spell",
   "item.chromacore.celestine_hammer": "Celestine Hammer",
   "item.chromacore.celestine_shard": "Celestine Shard",
@@ -87,6 +89,7 @@
   "item.chromacore.shimmer": "Shimmer",
   "item.chromacore.shimmer_capsule": "Shimmer Capsule",
   "item.chromacore.shimmer_dust": "Shimmer Dust",
+  "item.chromacore.yashar_eye": "Yashar Eye",
   "item.chromacore.yashar_eye_spawn_egg": "Yashar Eye Spawn Egg",
   "item.chromacore.yashar_visor": "Yashar Visor",
   "item.chromacore.yasharium": "Yasharium",
@@ -114,5 +117,7 @@
   "subtitles.chromacore.spell.phoenix.music": "Spell music plays",
   "subtitles.chromacore.spell.phoenix.rebirth": "Phoenix cries",
   "subtitles.chromacore.spell.yasharium.burst": "Yasharium spell bursts",
-  "trinkets.slot.offhand.capsule": "Capsule"
+  "trinkets.slot.offhand.capsule": "Capsule",
+  "neoforge.screen.mods.info.description.chromacore": "Four new cave biomes and a valley in the End, each with its own crystals, plants and magic: wands that cast spells, wearable accessories, new blocks to build with and the Yashar Eye, a creature that will not let you look away.",
+  "modmenu.descriptionTranslation.chromacore": "Four new cave biomes and a valley in the End, each with its own crystals, plants and magic: wands that cast spells, wearable accessories, new blocks to build with and the Yashar Eye, a creature that will not let you look away."
 }

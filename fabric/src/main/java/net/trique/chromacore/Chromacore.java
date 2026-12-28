@@ -24,7 +24,7 @@ public class Chromacore implements ModInitializer {
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, YasharEyeEntity::checkSpawnRules);
 
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) ->
-                !ModEvents.onIncomingDamage(entity, amount));
+                !ModEvents.onIncomingDamage(entity, source, amount));
 
         ServerTickEvents.END_SERVER_TICK.register(server ->
                 server.getPlayerList().getPlayers().forEach(ModEvents::onPlayerTick));

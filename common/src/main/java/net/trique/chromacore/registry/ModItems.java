@@ -38,6 +38,7 @@ import net.trique.chromacore.item.GhostBowItem;
 import net.trique.chromacore.item.PhoenixWandItem;
 import net.trique.chromacore.item.ShadowstepDaggerItem;
 import net.trique.chromacore.item.ShimmerItem;
+import net.trique.chromacore.item.YasharEyeItem;
 import net.trique.chromacore.platform.Services;
 
 public class ModItems {
@@ -162,6 +163,8 @@ public class ModItems {
 
     public static final Supplier<Item> GHOST_ARROW = registerItem("ghost_arrow", GhostArrowItem::new);
 
+    public static final Supplier<Item> YASHAR_EYE = registerItem("yashar_eye", YasharEyeItem::new,
+            properties -> properties.stacksTo(16).rarity(Rarity.UNCOMMON));
     public static final Supplier<Item> YASHAR_EYE_SPAWN_EGG = registerItem("yashar_eye_spawn_egg", SpawnEggItem::new,
             properties -> properties.spawnEgg(ModEntities.YASHAR_EYE.get()));
 

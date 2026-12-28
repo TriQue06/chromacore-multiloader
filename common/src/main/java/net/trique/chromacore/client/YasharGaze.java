@@ -1,20 +1,29 @@
 package net.trique.chromacore.client;
 
+import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.trique.chromacore.Constants;
 import net.trique.chromacore.entity.YasharEyeEntity;
+import net.trique.chromacore.entity.YasharMesmerizeEntity;
 import org.jspecify.annotations.Nullable;
 
 /**
- * What a Yashar Eye does to the player who looks at it or just past it: the view dives into yasharium and yasharite
+ * What a Yashar Eye, or someone who turned into one with Yashar Mesmerize, does to the player who looks at it or just past it: the view dives into yasharium and yasharite
  * colours, the camera turns heavily, and the eye keeps dragging it back, so whoever stops fighting for a moment stares
  * at it again. Turning far enough away, breaking the line of sight or killing the eye ends it, and the Yashar Visor
  * prevents it. All of it happens on this player's screen; the server knows nothing about it.
@@ -46,7 +55,9 @@ public final class YasharGaze {
 
     /** The eye that holds the player's gaze right now. */
     @Nullable
-    private static YasharEyeEntity eye;
+    private static LivingEntity eye;
+    /** Everyone in sight who bears Yashar Mesmerize. */
+    private static Set<LivingEntity> bearers = Set.of();
     private static float strength;
     private static float lastStrength;
 
@@ -59,10 +70,12 @@ public final class YasharGaze {
         lastStrength = strength;
         if (mc.player == null || mc.level == null) {
             eye = null;
+            bearers = Set.of();
             strength = 0.0F;
             lastStrength = 0.0F;
             return;
         }
+        bearers = findBearers(mc.level);
         if (eye == null || !canCaptivate(mc.player, eye, RELEASE_ANGLE)) {
             eye = findEye(mc.player);
         }
@@ -73,23 +86,43 @@ public final class YasharGaze {
 
     /** The eye closest to where the player looks, if one is close enough to captivate. */
     @Nullable
-    private static YasharEyeEntity findEye(LocalPlayer player) {
-        return player.level()
-                .getEntitiesOfClass(YasharEyeEntity.class, player.getBoundingBox().inflate(RANGE),
-                        candidate -> canCaptivate(player, candidate, CATCH_ANGLE))
-                .stream().min(Comparator.comparingDouble(candidate -> angleTo(player, candidate, 1.0F))).orElse(null);
+    private static LivingEntity findEye(LocalPlayer player) {
+        AABB area = player.getBoundingBox().inflate(RANGE);
+        List<LivingEntity> eyes = new ArrayList<>(player.level().getEntitiesOfClass(YasharEyeEntity.class, area));
+        eyes.addAll(bearers);
+        eyes.remove(player);
+        return eyes.stream()
+                .filter(candidate -> canCaptivate(player, candidate, CATCH_ANGLE))
+                .min(Comparator.comparingDouble(candidate -> angleTo(player, candidate, 1.0F)))
+                .orElse(null);
     }
 
-    private static boolean canCaptivate(LocalPlayer player, YasharEyeEntity eye, double maxAngle) {
+    private static Set<LivingEntity> findBearers(ClientLevel level) {
+        Set<LivingEntity> found = new HashSet<>();
+        for (Entity entity : level.entitiesForRendering()) {
+            if (entity instanceof YasharMesmerizeEntity spell && spell.isMesmerizing() && spell.getHost() != null) {
+                found.add(spell.getHost());
+            }
+        }
+        return found;
+    }
+
+    /** Whether an entity captivates like a Yashar Eye right now, and so glows like one. */
+    public static boolean isBearer(LivingEntity entity) {
+        return bearers.contains(entity);
+    }
+
+    private static boolean canCaptivate(LocalPlayer player, LivingEntity eye, double maxAngle) {
         return eye.isAlive() && !eye.isRemoved() && player.isAlive() && !player.isSpectator()
                 && player.closerThan(eye, RANGE)
                 && angleTo(player, eye, 1.0F) <= maxAngle
                 && !YasharSight.visorWorn.test(player)
-                && player.hasLineOfSight(eye);
+                && player.hasLineOfSight(eye)
+                && (eye instanceof YasharEyeEntity || isBearer(eye));
     }
 
     /** Degrees between where the player looks and the middle of the eye. */
-    private static double angleTo(LocalPlayer player, YasharEyeEntity eye, float partial) {
+    private static double angleTo(LocalPlayer player, LivingEntity eye, float partial) {
         Vec3 toEye = eye.getEyePosition(partial).subtract(player.getEyePosition(partial)).normalize();
         return Math.toDegrees(Math.acos(Mth.clamp(toEye.dot(player.getViewVector(partial)), -1.0, 1.0)));
     }

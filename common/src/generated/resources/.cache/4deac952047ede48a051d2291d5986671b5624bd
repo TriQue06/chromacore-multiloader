@@ -1,4 +1,4 @@
-// 26.3	2026-12-25T20:22:27.8526186	chromacore-global/Chromacore Block States, Models and Item Models
+// 26.3	2026-12-28T11:01:41.3908229	chromacore-global/Chromacore Block States, Models and Item Models
 599b52db459ebc391e90e606da920c37c8f7e33f assets/chromacore/blockstates/celestine_block.json
 ef13f025bb8c077f76363fb138e879157bd7c175 assets/chromacore/blockstates/celestine_spike.json
 0fdde4762e5fb0a9a1d57b62b5eb66dfd01234eb assets/chromacore/blockstates/chiseled_lepidolite.json
@@ -112,6 +112,7 @@ fe1bc3170b406c9d7d1e317a64416520e8db0f6b assets/chromacore/items/yasharite_wall.
 fa13d7efd5523806d80ecdc9223b7328eb254f66 assets/chromacore/items/yasharium_block.json
 90de9d9690efb7d8a03dd98343851eff44c49b6e assets/chromacore/items/yasharium_lichen.json
 cfaf5b0a534652e8788f8b24cf182b76fd02c6ac assets/chromacore/items/yasharium_ore.json
+ac16fde8f7b899d7c57277bc58e7ddb3b54bc1e3 assets/chromacore/items/yashar_eye.json
 cb3666db2a9fe86a023d36397d730e3d2d29c6fa assets/chromacore/items/yashar_eye_spawn_egg.json
 6152edcc46e24bc0e6d7c201f1844740867ec2a4 assets/chromacore/items/yashar_visor.json
 474167ce4e195a213776fdfdeeb7bea194635418 assets/chromacore/models/block/celestine_block.json
@@ -248,5 +249,6 @@ b75887ae1b5a80458059498dbb7098c08a5a41f2 assets/chromacore/models/item/shimmer_2
 7e26d67d96795d845e343e035ffc276e5bec5064 assets/chromacore/models/item/shimmer_dust.json
 762b00acd1c95cee2e4f141273be9cc8a692e577 assets/chromacore/models/item/yasharium.json
 4638d8fb3cf08cab414c7a0c73aeb0df634f937f assets/chromacore/models/item/yasharium_lichen.json
+4d4eca54b2cf0841ccf1bc9a89fed5052e6065ca assets/chromacore/models/item/yashar_eye.json
 a7d2fb546d764a2b6479c6aa8f9fbba415b0a631 assets/chromacore/models/item/yashar_eye_spawn_egg.json
 ac384007e37fda4b9ed73127f1609c65a3dd047c assets/chromacore/models/item/yashar_visor.json

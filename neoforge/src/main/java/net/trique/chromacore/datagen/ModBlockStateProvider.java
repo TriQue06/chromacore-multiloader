@@ -261,7 +261,7 @@ public class ModBlockStateProvider implements DataProvider {
 
     private void addItems() {
         for (String name : List.of("celestine_shard", "ghost_arrow", "gravitium", "phoenixtone",
-                "shimmer_capsule", "shimmer_dust", "yashar_eye_spawn_egg", "yashar_visor", "yasharium")) {
+                "shimmer_capsule", "shimmer_dust", "yashar_eye", "yashar_eye_spawn_egg", "yashar_visor", "yasharium")) {
             this.addSpriteItem(name, item(name));
         }
         this.addShimmer();
