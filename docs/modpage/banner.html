@@ -1,0 +1,284 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script>
+// Draws one picture of the mod page: banner.html?s=<section>&shots=<sections with a file in shots/>&title=1
+// (title: there is one in titles/). Run build.js to render them all.
+const TEX = '../../common/src/main/resources/assets/strangerdepths/textures/';
+const T = 4, W = 300;            // one texture pixel is 4 screen pixels; the banner is 300 of them wide
+const q = new URLSearchParams(location.search);
+
+const SECTIONS = {
+  shimmer:   {title: 'SHIMMER CAVES', face: 'block/purple_mushroom_block', side: '#4a1a63', frame: 'block/polished_lepidolite', glow: '#c63df0',
+              items: ['block/shimmerbloom', 'item/shimmer_dust', 'block/purple_mushroom', 'item/shimmer', 'item/shimmer_capsule'], scene: 'shimmer',
+              view: {light: 1.9, zoom: 1, x: .5, y: .62, slice: .78},
+              gear: [['item/shimmer', 'SHIMMER'], ['item/shimmer_capsule', 'SHIMMER CAPSULE']]},
+  celestine: {title: 'CELESTINE CAVES', face: 'block/celestine_block', side: '#0b3a86', frame: 'block/celestine_block', glow: '#4fbef9',
+              items: ['item/celestine_shard', 'item/celestine_hammer', 'item/celestine_wand'], scene: 'celestine',
+              view: {light: 2.3, zoom: 1, x: .5, y: .5, slice: .6},
+              gear: [['item/celestine_hammer', 'CELESTINE HAMMER'], ['item/celestine_wand', 'CELESTINE WAND'], ['entity/celestine_spell/circle', 'CELESTINE SHIELD']]},
+  yashar:    {title: 'YASHAR CAVES', face: 'block/yasharium_block', side: '#0f4a3c', frame: 'block/polished_yasharite', glow: '#3fe08a',
+              items: ['item/yasharium', 'item/yashar_eye', 'item/yashar_visor'], scene: 'yashar',
+              shift: 170, view: {light: 1.9, zoom: 1.15, x: .4, y: .45, slice: .27},
+              gear: [['item/yashar_eye', 'YASHAR EYE'], ['item/yashar_visor', 'YASHAR VISOR']]},
+  scorching: {title: 'SCORCHING CAVES', face: 'block/phoenixtone_block', side: '#6b1606', frame: 'block/scorchstone', glow: '#ff7a1f',
+              items: ['item/phoenixtone', 'item/phoenix_wand', 'block/scorching_poppy'], scene: 'scorching',
+              view: {light: 1.45, zoom: 1, x: .5, y: .75, slice: .22},
+              gear: [['item/phoenix_wand', 'PHOENIX WAND']]},
+  gravitium: {title: 'GRAVITIUM VALLEY', face: 'block/gravitium_block_top', side: '#1d1233', frame: 'block/gravitium_block_top', glow: '#8f6bd6', bright: 0.34,
+              items: ['item/gravitium', 'item/ghost_bow', 'item/ghost_arrow', 'item/shadowstep_dagger'], scene: 'gravitium',
+              view: {light: 1.5, zoom: 1, x: .5, y: .6, slice: .84},
+              gear: [['item/ghost_bow', 'GHOST BOW'], ['item/shadowstep_dagger', 'SHADOWSTEP DAGGER']]},
+  cover:     {title: 'STRANGER DEPTHS', big: true, side: '#17131f', frame: 'block/gravitium_block_top', glow: '#ffffff', scene: 'cover',
+              faces: ['block/purple_mushroom_block', 'block/celestine_block', 'block/yasharium_block', 'block/phoenixtone_block', 'block/shimmerlight'],
+              items: ['item/shimmer_capsule', 'item/celestine_hammer', 'item/yashar_eye', 'item/phoenix_wand', 'item/ghost_bow']},
+  requirements: {title: 'REQUIREMENTS', face: 'block/shimmerlight', side: '#3a4a86', titleOnly: true},
+};
+const BIOMES = ['shimmer', 'celestine', 'yashar', 'scorching', 'gravitium'];
+
+const FONT = {
+  A: '.##. #..# #### #..# #..#', B: '###. #..# ###. #..# ###.', C: '#### #... #... #... ####', D: '###. #..# #..# #..# ###.',
+  E: '#### #... ###. #... ####', F: '#### #... ###. #... #...', G: '#### #... #.## #..# ####', H: '#..# #..# #### #..# #..#',
+  I: '### .#. .#. .#. ###', L: '#... #... #... #... ####', M: '#...# ##.## #.#.# #...# #...#', N: '#...# ##..# #.#.# #..## #...#',
+  O: '#### #..# #..# #..# ####', P: '#### #..# #### #... #...', Q: '####. #..#. #..#. #.##. #####', R: '###. #..# ###. #..# #..#',
+  S: '#### #... #### ...# ####', T: '##### ..#.. ..#.. ..#.. ..#..', U: '#..# #..# #..# #..# ####', V: '#...# #...# #...# .#.#. ..#..',
+  W: '#...# #...# #.#.# ##.## #...#', X: '#..# #..# .##. #..# #..#',
+  Y: '#...# .#.#. ..#.. ..#.. ..#..', ' ': '. . . . .',
+};
+
+const cache = {};
+const load = p => cache[p] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(p)); i.src = p; });
+const img = {}, shots = {};
+const tex = async (...names) => { for (const n of names) img[n] = await load(TEX + n + '.png'); };
+function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; return [c, g]; }
+function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+function tinted(mask, color) { const [c, g] = canvas(mask.width, mask.height); g.drawImage(mask, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = color; g.fillRect(0, 0, c.width, c.height); return c; }
+/** Draws a screenshot into a box, brightened (caves are dark) and cropped as the section says. */
+function picture(g, shot, view, x, y, w, h, focus = view.x) {
+  const s = Math.max(w / shot.width, h / shot.height) * view.zoom, sw = w / s, sh = h / s;
+  const at = (f, full, part) => Math.max(0, Math.min(full - part, full * f - part / 2));
+  g.save(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.filter = `brightness(${view.light}) saturate(1.1)`;
+  g.drawImage(shot, at(focus, shot.width, sw), at(view.y, shot.height, sh), sw, sh, x, y, w, h); g.restore();
+}
+const tile = name => { const [c, g] = canvas(16, 16); g.drawImage(img[name], 0, 0, 16, 16, 0, 0, 16, 16); return c; };
+
+/** The title in texture pixels: textured letters, lit from above, extruded downwards, with a black outline. */
+function title(sec) {
+  const cell = 4, tall = sec.big ? 8 : 6, gap = 2, depth = sec.big ? 5 : 4, pad = 3;
+  const rows = [...sec.title].map(ch => FONT[ch].split(' '));
+  const w = rows.reduce((a, r) => a + r[0].length * cell + gap, -gap), h = 5 * tall;
+  const [face, f] = canvas(w, h);
+  let x = 0;
+  rows.forEach((r, n) => {
+    const faceName = sec.faces ? sec.faces[Math.floor(n * sec.faces.length / rows.length)] : sec.face;
+    const fill = f.createPattern(tile(faceName), 'repeat');
+    r.forEach((line, j) => [...line].forEach((on, i) => {
+      if (on !== '#') return;
+      f.fillStyle = fill; f.fillRect(x + i * cell, j * tall, cell, tall);
+    }));
+    r.forEach((line, j) => [...line].forEach((on, i) => {
+      if (on !== '#') return;
+      const at = (a, b) => (r[b] || '')[a] === '#', px = x + i * cell, py = j * tall;
+      f.fillStyle = 'rgba(255,255,255,.62)'; if (!at(i, j - 1)) f.fillRect(px, py, cell, 1);
+      f.fillStyle = 'rgba(255,255,255,.28)'; if (!at(i - 1, j)) f.fillRect(px, py, 1, tall);
+      f.fillStyle = 'rgba(0,0,0,.30)'; if (!at(i, j + 1)) f.fillRect(px, py + tall - 1, cell, 1);
+      if (!at(i + 1, j)) f.fillRect(px + cell - 1, py, 1, tall);
+    }));
+    x += r[0].length * cell + gap;
+  });
+  const mask = tinted(face, '#fff');
+  f.globalCompositeOperation = 'source-atop';
+  if (sec.bright) { f.fillStyle = `rgba(190,150,255,${sec.bright})`; f.fillRect(0, 0, w, h); }
+  const shade = f.createLinearGradient(0, 0, 0, h);
+  shade.addColorStop(0, 'rgba(255,255,255,.30)'); shade.addColorStop(.5, 'rgba(255,255,255,0)'); shade.addColorStop(1, 'rgba(0,0,0,.12)');
+  f.fillStyle = shade; f.fillRect(0, 0, w, h);
+
+  const [out, o] = canvas(w + pad * 2, h + depth + pad * 2);
+  const black = tinted(mask, '#0b0810');
+  for (let d = 0; d <= depth; d++) for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) if (Math.abs(a) + Math.abs(b) < 4) o.drawImage(black, pad + a, pad + d + b);
+  // the extruded side keeps the colour of the letter above it
+  for (let d = depth; d > 0; d--) {
+    const [s, g] = canvas(w, h);
+    g.drawImage(face, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = sec.faces ? .72 : .85; g.fillStyle = sec.side; g.fillRect(0, 0, w, h);
+    g.globalAlpha = .35 + d / depth * .3; g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    o.drawImage(s, pad, pad + d);
+  }
+  o.drawImage(face, pad, pad);
+  return out;
+}
+
+/** Stands in for a missing screenshot: a cave cut open from the side, built from the biome's own blocks. */
+function scene(id, w, h) {
+  const B = 48, cols = Math.ceil(w / B), rowsN = Math.ceil(h / B) + 1;
+  const [c, g] = canvas(w, h);
+  if (id === 'cover') {
+    const slant = 90, step = (w + slant) / 5;
+    BIOMES.forEach((b, n) => {
+      const x = n * step - slant;
+      g.save(); g.beginPath(); g.moveTo(x + slant, 0); g.lineTo(x + slant + step, 0); g.lineTo(x + step, h); g.lineTo(x, h); g.closePath(); g.clip();
+      if (shots[b]) picture(g, shots[b], {...SECTIONS[b].view, zoom: 1}, x, 0, step + slant, h, SECTIONS[b].view.slice);
+      else { const s = scene(b, w, h); g.drawImage(s, x + step / 2 + slant / 2 - w / 2, 0); if (n === 0 || n === 4) g.drawImage(s, 0, 0); }
+      g.restore();
+      if (n) { g.strokeStyle = '#0b0810'; g.lineWidth = 10; g.beginPath(); g.moveTo(x + slant, 0); g.lineTo(x, h); g.stroke(); }
+    });
+    return c;
+  }
+  const P = {
+    shimmer:   {sky: ['#2a1140', '#6a2f93'], rock: 'block/lepidolite', seed: 7},
+    celestine: {sky: ['#081a3a', '#1f5fa8'], rock: 'block/celestine_block', seed: 21},
+    yashar:    {sky: ['#04211d', '#136a50'], rock: 'block/yasharite', seed: 5},
+    scorching: {sky: ['#260704', '#8f2a0a'], rock: 'block/scorchstone', seed: 12},
+    gravitium: {sky: ['#0a0713', '#3a2a63'], rock: 'block/gravitium_block', seed: 9},
+  }[id];
+  const r = rng(P.seed), put = (n, x, y, s = 1) => g.drawImage(img[n], 0, 0, 16, 16, x, y, B * s, B * s);
+  const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, P.sky[0]); sky.addColorStop(.62, P.sky[1]); sky.addColorStop(1, P.sky[0]);
+  g.fillStyle = sky; g.fillRect(0, 0, w, h);
+  // two darker cave walls behind, then the front one
+  const heights = (lo, hi) => { let v = lo + r() * (hi - lo); return Array.from({length: cols + 1}, () => { v += (r() - .5) * 2.6; v = Math.max(lo, Math.min(hi, v)); return Math.round(v); }); };
+  const valley = id === 'gravitium';
+  for (const [layer, dark] of [[0, .72], [1, .48], [2, .08]]) {
+    const floor = heights(layer === 2 ? 2 : 4 - layer, layer === 2 ? 4 : 6 - layer), roof = heights(layer === 2 ? 1 : 3 - layer, layer === 2 ? 3 : 5 - layer);
+    const [l, k] = canvas(w, h);
+    const lay = (n, x, y) => k.drawImage(img[n], 0, 0, 16, 16, x, y, B, B);
+    for (let i = 0; i <= cols; i++) {
+      const top = h - floor[i] * B, x = i * B;
+      for (let y = top; y < h; y += B) lay(P.rock, x, y);
+      if (!valley) for (let j = 0; j < roof[i]; j++) lay(P.rock, x, j * B);
+      const roofY = valley ? 0 : roof[i] * B, p = r();
+      if (id === 'shimmer') {
+        if (p < .3) lay('block/shimmerbloom', x, top - B); else if (p < .45) lay('block/purple_mushroom', x, top - B); else if (p < .5) lay('block/shimmerlight', x, top);
+        if (r() < .4) { const n = 1 + Math.floor(r() * 3); for (let j = 0; j < n; j++) lay(j === n - 1 ? 'block/gleaming_vines' : 'block/gleaming_vines_plant', x, roofY + j * B); }
+        if (layer === 2 && (i === 5 || i === 11 || i === 18)) { // a giant mushroom
+          for (let j = 1; j <= 4; j++) lay('block/purple_mushroom_stem', x, top - j * B);
+          for (let a = -2; a <= 2; a++) lay('block/purple_mushroom_block', x + a * B, top - 5 * B);
+          for (let a = -1; a <= 1; a++) lay('block/purple_mushroom_block', x + a * B, top - 6 * B);
+        }
+      } else if (id === 'celestine') {
+        const spike = (dir, len, y0) => { for (let j = 0; j < len; j++) lay('block/celestine_spike_' + dir + '_' + (j === len - 1 ? 'tip' : j === len - 2 ? 'frustum' : j === 0 ? 'base' : 'middle'), x, dir === 'up' ? y0 - (j + 1) * B : y0 + j * B); };
+        if (r() < .5) spike('up', 1 + Math.floor(r() * 4), top);
+        if (r() < .55) spike('down', 1 + Math.floor(r() * 4), roofY);
+      } else if (id === 'yashar') {
+        for (let y = top + B; y < h; y += B) if (r() < .22) lay('block/yasharium_ore', x, y);
+        if (r() < .35) lay('block/yasharium_ore', x, top);
+        if (r() < .45) lay('block/yasharium_ore', x, roofY - B);
+        if (r() < .3) lay('block/yasharium_lichen', x, top - B);
+        if (r() < .3) lay('block/yasharium_lichen', x, roofY);
+      } else if (id === 'scorching') {
+        for (let y = top; y < h; y += B) if (r() < .16) lay('block/phoenixtone_ore', x, y);
+        if (p < .22) lay('block/scorching_poppy', x, top - B); else if (p < .5) lay('block/scorching_shrub', x, top - B);
+        if (r() < .4) { const n = 1 + Math.floor(r() * 3); for (let j = 0; j < n; j++) lay(j === n - 1 ? 'block/scorching_vines' : 'block/scorching_vines_plant', x, roofY + j * B); }
+      } else {
+        lay('block/gravitium_block_top', x, top);
+        if (p < .5) lay('block/gravitium_cluster', x, top - B);
+      }
+    }
+    if (dark) { k.globalCompositeOperation = 'source-atop'; k.globalAlpha = dark; k.fillStyle = P.sky[0]; k.fillRect(0, 0, w, h); }
+    if (valley && layer < 2) for (let n = 0; n < 60; n++) { g.fillStyle = `rgba(200,170,255,${.2 + r() * .6})`; const s = 3 * (1 + Math.floor(r() * 2)); g.fillRect(Math.round(r() * w / 3) * 3, Math.round(r() * h * .6 / 3) * 3, s, s); }
+    g.drawImage(l, 0, 0);
+  }
+  if (id === 'yashar') { put('item/yashar_eye', w * .45, h * .42, 2.5); put('item/yashar_eye', w * .72, h * .38, 1.5); }
+  return c;
+}
+
+(async () => {
+  const id = q.get('s'), sec = SECTIONS[id], own = q.get('title') && await load('titles/' + id + '.png');
+  for (const f of (q.get('shots') || '').split(',').filter(Boolean)) shots[f.split('.')[0]] = await load('shots/' + f);
+  const shot = shots[id];
+  await tex('block/lepidolite', 'block/shimmerbloom', 'block/purple_mushroom', 'block/shimmerlight', 'block/gleaming_vines', 'block/gleaming_vines_plant',
+    'block/purple_mushroom_stem', 'block/purple_mushroom_block', 'block/celestine_block', ...['up', 'down'].flatMap(d => ['tip', 'frustum', 'middle', 'base'].map(p => `block/celestine_spike_${d}_${p}`)),
+    'block/yasharite', 'block/yasharium_ore', 'block/yasharium_lichen', 'item/yashar_eye', 'block/scorchstone', 'block/phoenixtone_ore', 'block/scorching_poppy',
+    'block/scorching_shrub', 'block/scorching_vines', 'block/scorching_vines_plant', 'block/gravitium_block', 'block/gravitium_block_top', 'block/gravitium_cluster');
+  await tex(...(sec.faces || [sec.face]), ...(sec.items || []), ...(sec.gear || []).map(i => i[0]), ...(sec.frame ? [sec.frame] : []));
+  const name = title(sec), c = document.getElementById('c');
+  if (sec.titleOnly) {
+    c.width = W * T; c.height = name.height * T; const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+    g.drawImage(name, Math.floor((W - name.width) / 2) * T, 0, name.width * T, name.height * T); return done(c);
+  }
+  // everything below is in texture pixels, except the picture itself
+  const top = own ? 18 : Math.round(name.height * .55), row = sec.gear ? 0 : 1, F = {x: 4, y: top, w: 292, h: sec.big ? 164 : 146}, edge = 7, slot = 22;
+  const H = F.y + F.h + (row ? Math.round(slot * .55) : 4) + 2;
+  c.width = W * T; c.height = H * T;
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+  const [o, k] = canvas(W, H);
+  const step = (x, y, w, h, n, color) => { k.fillStyle = color; for (let i = 0; i <= n; i++) k.fillRect(x + n - i, y + i, w - 2 * (n - i), h - 2 * i); };
+  step(F.x, F.y, F.w, F.h, 3, '#0b0810');
+  step(F.x + 1, F.y + 1, F.w - 2, F.h - 2, 3, k.createPattern(tile(sec.frame), 'repeat'));
+  k.fillStyle = 'rgba(255,255,255,.22)'; k.fillRect(F.x + 4, F.y + 1, F.w - 8, 1); k.fillStyle = 'rgba(0,0,0,.35)'; k.fillRect(F.x + 4, F.y + F.h - 2, F.w - 8, 1);
+  k.fillStyle = '#0b0810'; k.fillRect(F.x + edge - 1, F.y + edge - 1, F.w - 2 * edge + 2, F.h - 2 * edge + 2);
+  g.drawImage(o, 0, 0, W * T, H * T);
+  const px = (F.x + edge) * T, py = (F.y + edge) * T, pw = (F.w - 2 * edge) * T, ph = (F.h - 2 * edge) * T;
+  if (shot) picture(g, shot, sec.view || {light: 1, zoom: 1, x: .5, y: .5}, px, py, pw, ph);
+  else g.drawImage(scene(sec.scene, pw, ph), px, py);
+  const v = g.createLinearGradient(0, py, 0, py + ph); v.addColorStop(0, 'rgba(8,4,14,.55)'); v.addColorStop(.28, 'rgba(8,4,14,0)'); v.addColorStop(.8, 'rgba(8,4,14,0)'); v.addColorStop(1, 'rgba(8,4,14,.5)');
+  g.fillStyle = v; g.fillRect(px, py, pw, ph);
+
+  if (sec.gear) gear(g, sec, px, py, pw, ph);
+  const [t, m] = canvas(W, H);
+  if (sec.gear) plates(m, sec, F);
+  if (!own) m.drawImage(name, Math.floor((W - name.width) / 2), 0);
+  const n = sec.items.length, gap = 3, x0 = Math.floor((W - n * slot - (n - 1) * gap) / 2), sy = H - slot - 1;
+  if (row) sec.items.forEach((it, i) => {
+    const x = x0 + i * (slot + gap);
+    m.fillStyle = '#0b0810'; m.fillRect(x, sy, slot, slot);
+    m.fillStyle = '#2b2436'; m.fillRect(x + 1, sy + 1, slot - 2, slot - 2);
+    m.globalAlpha = .3; m.fillStyle = sec.glow; m.fillRect(x + 1, sy + 1, slot - 2, slot - 2); m.globalAlpha = 1;
+    m.fillStyle = 'rgba(0,0,0,.4)'; m.fillRect(x + 1, sy + 1, slot - 2, 1); m.fillRect(x + 1, sy + 1, 1, slot - 2);
+    m.fillStyle = 'rgba(255,255,255,.3)'; m.fillRect(x + 1, sy + slot - 2, slot - 2, 1); m.fillRect(x + slot - 2, sy + 1, 1, slot - 2);
+    m.drawImage(img[it], 0, 0, 16, 16, x + 3, sy + 3, 16, 16);
+  });
+  g.drawImage(t, 0, 0, W * T, H * T);
+  if (own) {
+    const w = Math.min(1130, 148 * own.width / own.height), h = w * own.height / own.width;
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(own, (W * T - w) / 2, 74 - h / 2 + 4, w, h);
+  }
+  done(c);
+})();
+
+/** A small one-colour text in the title's letters, one texture pixel per dot. */
+function words(g, text, cx, y, color) {
+  const rows = [...text].map(ch => FONT[ch].split(' ')), w = rows.reduce((a, r) => a + r[0].length + 1, -1);
+  let x = Math.round(cx - w / 2);
+  for (const r of rows) { r.forEach((line, j) => [...line].forEach((on, i) => { if (on === '#') { g.fillStyle = color; g.fillRect(x + i, y + j, 1, 1); } })); x += r[0].length + 1; }
+}
+
+/** Where the middle of the section's n-th item is, in screen pixels. */
+const gearX = (sec, n) => W * T / 2 + (n - (sec.gear.length - 1) / 2) * 372 + (sec.shift || 0);
+
+/** The section's special items, floating big and glowing in front of the biome. */
+function gear(g, sec, px, py, pw, ph) {
+  g.save(); g.beginPath(); g.rect(px, py, pw, ph); g.clip();
+  const low = g.createLinearGradient(0, py + ph * .45, 0, py + ph); low.addColorStop(0, 'rgba(8,4,14,0)'); low.addColorStop(1, 'rgba(8,4,14,.72)');
+  g.fillStyle = low; g.fillRect(px, py, pw, ph);
+  const r = rng(sec.title.length * 977), size = 192, cy = py + ph - 138;
+  sec.gear.forEach(([name], n) => {
+    const cx = gearX(sec, n), p = img[name], small = name.startsWith('entity/') ? p.width : 16;
+    g.globalCompositeOperation = 'lighter';
+    const halo = g.createRadialGradient(cx, cy, 8, cx, cy, 175); halo.addColorStop(0, sec.glow + 'b0'); halo.addColorStop(.45, sec.glow + '50'); halo.addColorStop(1, sec.glow + '00');
+    g.fillStyle = halo; g.fillRect(cx - 175, cy - 175, 350, 350);
+    for (let k = 0; k < 22; k++) { // sparks around it
+      const a = r() * 6.283, d = 95 + r() * 75, z = r() < .3 ? 8 : 4;
+      g.globalAlpha = .35 + r() * .6; g.fillStyle = k % 3 ? sec.glow : '#ffffff'; g.fillRect(Math.round((cx + Math.cos(a) * d) / 4) * 4, Math.round((cy + Math.sin(a) * d) / 4) * 4, z, z);
+    }
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    const [q1, a] = canvas(small, small); a.drawImage(p, 0, 0, small, small, 0, 0, small, small);
+    const x = Math.round(cx - size / 2), y = Math.round(cy - size / 2), light = tinted(q1, '#ffffff'), dark = tinted(q1, '#0b0810');
+    if (small === 16) for (const [im, w] of [[light, 8], [dark, 4]]) for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-.7, -.7], [.7, -.7], [-.7, .7], [.7, .7]]) g.drawImage(im, x + dx * w, y + dy * w, size, size);
+    else g.drawImage(q1, x, y, size, size);
+    g.drawImage(q1, x, y, size, size);
+  });
+  g.restore();
+}
+
+/** The items' name plates, sitting on the lower edge of the frame. */
+function plates(m, sec, F) {
+  sec.gear.forEach(([, label], n) => {
+    const cx = Math.round(gearX(sec, n) / T), w = [...label].reduce((a, ch) => a + FONT[ch].split(' ')[0].length + 1, -1) + 10, h = 13, x = Math.round(cx - w / 2), y = F.y + F.h - 9;
+    const box = (d, color) => { m.fillStyle = color; m.fillRect(x + d + 1, y + d, w - 2 * d - 2, h - 2 * d); m.fillRect(x + d, y + d + 1, w - 2 * d, h - 2 * d - 2); };
+    box(0, '#0b0810'); box(1, sec.glow); box(2, '#17111f');
+    words(m, label, cx, y + 4, '#ffffff');
+  });
+}
+
+function done(c) { document.title = c.width + 'x' + c.height; }
+</script>

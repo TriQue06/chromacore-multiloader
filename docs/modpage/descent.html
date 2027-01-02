@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stranger Depths: the descent</title>
+<style>
+  html,body{margin:0;background:#07050c}
+  #fit{margin:0 auto;overflow:hidden;position:relative}
+  #stage{position:relative;width:1200px;transform-origin:0 0}
+  #stage>*{position:absolute;left:0;top:0;display:block}
+  canvas{image-rendering:pixelated}
+</style>
+<div id="fit"><div id="stage" role="img" aria-label="A cut through the world: Shimmer, Celestine, Yashar and Scorching Caves, and Gravitium Valley in the End, with the special items of each at work"></div></div>
+<!--ASSETS-->
+<script>
+// The mod page as one cut through the world. Everything is laid out in texture pixels; one is 4 screen pixels.
+// ?still=1 shows every chamber at its most telling moment instead of moving (for a picture).
+const T = 4, W = 300, INK = '#0b0810', STILL = new URLSearchParams(location.search).has('still');
+const TEX = '../../common/src/main/resources/assets/strangerdepths/textures/', ASSETS = window.ASSETS || {};
+const img = {};
+const load = (key, src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(img[key] = i); i.onerror = () => no(new Error(src)); i.src = ASSETS[key] || src; });
+function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; return [c, g]; }
+function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), R = Math.round, ease = v => 1 - (1 - clamp(v)) ** 3;
+const tints = {};
+function tint(name, color) { return tints[name + color] ||= (() => { const s = img[name], [c, g] = canvas(s.width, s.height); g.drawImage(s, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = color; g.fillRect(0, 0, c.width, c.height); return c; })(); }
+
+const FONT = {
+  A: '.##. #..# #### #..# #..#', B: '###. #..# ###. #..# ###.', C: '#### #... #... #... ####', D: '###. #..# #..# #..# ###.', E: '#### #... ###. #... ####',
+  G: '#### #... #.## #..# ####', H: '#..# #..# #### #..# #..#', I: '### .#. .#. .#. ###', L: '#... #... #... #... ####', M: '#...# ##.## #.#.# #...# #...#',
+  N: '#...# ##..# #.#.# #..## #...#', O: '#### #..# #..# #..# ####', P: '#### #..# #### #... #...', R: '###. #..# ###. #..# #..#', S: '#### #... #### ...# ####',
+  T: '##### ..#.. ..#.. ..#.. ..#..', U: '#..# #..# #..# #..# ####', V: '#...# #...# #...# .#.#. ..#..', W: '#...# #...# #.#.# ##.## #...#', X: '#..# #..# .##. #..# #..#',
+  Y: '#...# .#.#. ..#.. ..#.. ..#..', ' ': '.. .. .. .. ..',
+};
+const glyphs = s => [...s].map(ch => FONT[ch].split(' ')), textW = s => glyphs(s).reduce((a, r) => a + r[0].length + 1, -1);
+function words(g, s, x, y, color) { g.fillStyle = color; for (const r of glyphs(s)) { r.forEach((l, j) => [...l].forEach((on, i) => on === '#' && g.fillRect(x + i, y + j, 1, 1))); x += r[0].length + 1; } }
+
+/* ---------- small actors ---------- */
+const PAL = {
+  hero:   {hair: '#5a3620', skin: '#d9a074', eye: '#3b62c9', top: '#e9e4f2', arm: '#c9c1dc', leg: '#4a4170', shoe: '#2a2440'},
+  friend: {hair: '#c77a2c', skin: '#e8b98d', eye: '#2f7d55', top: '#4ea37c', arm: '#3b8564', leg: '#5a4632', shoe: '#33271c'},
+  zombie: {hair: '#3f6b34', skin: '#5f9a4c', eye: '#12160f', top: '#2f9aa0', arm: '#5f9a4c', leg: '#3c3a86', shoe: '#2a2a55'},
+  ender:  {hair: '#15101c', skin: '#1d1626', eye: '#e07bff', top: '#1a1322', arm: '#15101c', leg: '#1a1322', shoe: '#120d18'},
+};
+/** A 20 pixel tall figure with its feet at (x, y), looking right. */
+function actor(g, kind, x, y, o = {}) {
+  const p = PAL[kind], s = o.size || 1, [c, k] = canvas(24, 26), b = (col, a, d, w, h) => { k.fillStyle = col; k.fillRect(a + 7, d + 3, w, h); };
+  const long = kind === 'ender' ? 1 : 0, step = o.walk == null ? 0 : R(Math.sin(o.walk * 9) * 1.4);
+  b(p.leg, 3 - step, 13, 2, 6); b(p.shoe, 3 - step, 18, 2, 2); b(p.leg, 5 + step, 13, 2, 6); b(p.shoe, 5 + step, 18, 2, 2);
+  b(p.top, 3, 6, 4, 7);
+  b(p.skin, 2, 0, 6, 6); b(p.hair, 2, 0, 6, 2); b(p.hair, 2, 2, 1, 2); b('#fff', 5, 3, 1, 1); b(p.eye, 6, 3, 1, 1);
+  if (long) b(p.eye, 5, 3, 3, 1);
+  if (o.arm || kind === 'zombie') { b(p.arm, 4, 7, 7, 2); b(p.skin, 10, 7, 1, 2); } else { b(p.arm, 4, 7, 2, 5); b(p.skin, 4, 11, 2, 1); }
+  if (o.visor) { b('#1c1c20', 2, 2, 7, 3); b('#5dffa0', 5, 3, 4, 1); }
+  let pic = c;
+  if (o.tint) { k.globalCompositeOperation = 'source-atop'; k.fillStyle = o.tint; k.fillRect(0, 0, 24, 26); }
+  const [e, q] = canvas(26, 28); // dark outline, so they read on any rock
+  const [d, z] = canvas(24, 26); z.drawImage(c, 0, 0); z.globalCompositeOperation = 'source-in'; z.fillStyle = o.line || (long ? '#7a52a8' : INK); z.fillRect(0, 0, 24, 26);
+  for (const [a, f] of [[0, 1], [2, 1], [1, 0], [1, 2]]) q.drawImage(d, a, f);
+  q.drawImage(pic, 1, 1);
+  g.save(); g.globalAlpha = o.alpha ?? 1; g.translate(R(x), R(y)); if (o.turn) { g.translate(0, -3); g.rotate(o.turn); g.translate(0, 3); }
+  g.scale((o.flip ? -1 : 1) * s, s * (long ? 1.25 : 1)); g.drawImage(e, -13, -24); g.restore();
+}
+/** An item in a hand: its handle end (lower left of the texture) at (x, y). */
+function held(g, name, x, y, flip, size = 14, turn = 0) { g.save(); g.translate(R(x), R(y)); if (flip) g.scale(-1, 1); if (turn) g.rotate(turn); g.drawImage(img[name], 0, 0, 16, 16, -2, -size + 2, size, size); g.restore(); }
+const put = (g, name, x, y, s = 16) => g.drawImage(img[name], 0, 0, 16, 16, R(x), R(y), s, s);
+function mid(g, name, x, y, s, a = 1, turn = 0) { if (a <= 0 || s <= 0) return; const i = img[name]; g.save(); g.globalAlpha *= clamp(a); g.translate(R(x), R(y)); g.rotate(turn); g.drawImage(i, 0, 0, i.width, i.height, -s / 2, -s / 2, s, s); g.restore(); }
+/** A one pixel circle; `fill` lays a light inside. */
+function ring(g, x, y, r, color, a = 1, fill = 0) {
+  if (r < 1 || a <= 0) return; g.save(); g.fillStyle = color;
+  if (fill) { g.globalAlpha = a * fill; for (let j = -R(r); j <= r; j++) { const w = Math.floor(Math.sqrt(Math.max(0, r * r - j * j))); g.fillRect(R(x) - w, R(y) + j, 2 * w, 1); } }
+  g.globalAlpha = clamp(a); const n = Math.ceil(r * 7); for (let i = 0; i < n; i++) g.fillRect(R(x + Math.cos(i / n * 6.283) * r), R(y + Math.sin(i / n * 6.283) * r), 1, 1); g.restore();
+}
+function halo(g, x, y, r, color, a = 1) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = clamp(a); const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, color); q.addColorStop(1, color + '00'); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
+function sparks(g, x, y, r, n, colors, a = 1, seed = 3, turn = 0) { const q = rng(seed); g.save(); for (let i = 0; i < n; i++) { const t = q() * 6.283 + turn, d = r * (.45 + q() * .6), s = q() < .25 ? 2 : 1; g.globalAlpha = clamp(a * (.5 + q() * .5)); g.fillStyle = colors[i % colors.length]; g.fillRect(R(x + Math.cos(t) * d), R(y + Math.sin(t) * d), s, s); } g.restore(); }
+function heart(g, x, y, a) { g.save(); g.globalAlpha = clamp(a); g.fillStyle = '#ff4d6a'; ['.#.#.', '#####', '#####', '.###.', '..#..'].forEach((l, j) => [...l].forEach((c, i) => c === '#' && g.fillRect(R(x) + i, R(y) + j, 1, 1))); g.fillStyle = '#ffc2cc'; g.fillRect(R(x) + 1, R(y) + 1, 1, 1); g.restore(); }
+function outline(g, x, y, w, h, color) { g.fillStyle = color; g.fillRect(x, y, w, 1); g.fillRect(x, y + h - 1, w, 1); g.fillRect(x, y, 1, h); g.fillRect(x + w - 1, y, 1, h); }
+function thrown(g, kind, x, y, t, dir, o = {}) { actor(g, kind, x + dir * 34 * t, y - 46 * t * (1.15 - t), {...o, turn: dir * t * 2.2, alpha: clamp(2.6 - 2.4 * t)}); }
+
+/* ---------- what each thing does, played in a little chamber (g, width, floor, time) ---------- */
+const PLAY = {
+  shimmer(g, w, f, t) {
+    const big = t < 1 ? 1 : t < 1.6 ? [1, 1.5, 1, 2][Math.floor((t - 1) / .15) % 4] : t > 4.5 ? 1 : 2, on = t >= 1 && t <= 4.5, hit = clamp((t - 2.5) / 1.1);
+    if (on) { halo(g, 30, f - 20, 34, '#c63df0', .55); for (let i = 0; i < 8; i++) { const a = (t * .5 + i / 8) % 1; g.save(); g.globalAlpha = .9 * (1 - a); g.drawImage(img['entity/shimmer/glyphs'], (i % 4) * 16, i < 4 ? 0 : 16, 16, 16, R(8 + (i * 23) % 44), R(f - 8 - a * 42), 8, 8); g.restore(); } }
+    actor(g, 'hero', 30, f, {size: big, arm: t > 2.35 && t < 2.9 || t < 1}); if (t < 1) put(g, 'item/shimmer', 37, f - 20, 12);
+    if (hit <= 0) actor(g, 'zombie', 74 - clamp((t - .8) / 1.6) * 12, f, {flip: true, walk: t}); else if (hit < 1) { thrown(g, 'zombie', 62, f, hit, 1, {flip: true}); sparks(g, 58, f - 18, 4 + hit * 16, 14, ['#fff', '#f08bff'], 1 - hit); }
+  },
+  capsule(g, w, f, t) {
+    const k = Math.floor(t * 1.2) % 4; halo(g, 70, f - 20, 34, '#c63df0', .5);
+    g.fillStyle = '#0b0810'; g.fillRect(5, f - 32, 20, 20); g.fillStyle = '#8b7f9c'; g.fillRect(6, f - 31, 18, 18); g.fillStyle = '#4a3d5c'; g.fillRect(7, f - 30, 16, 16);
+    put(g, ['item/shimmer', 'item/shimmer_0', 'item/shimmer_1', 'item/shimmer_2'][k], 7, f - 30);
+    for (let i = 0; i < 9; i++) { const a = (t * .55 + i / 9) % 1, x = 24 + a * 42; g.fillStyle = i % 2 ? '#ff9bff' : '#c63df0'; g.fillRect(R(x), R(f - 22 + Math.sin(a * 9 + i) * 3), 2, 2); }
+    mid(g, 'item/shimmer_capsule', 43, f - 22 + R(Math.sin(t * 2.5)), 22); actor(g, 'hero', 73, f, {size: 2});
+  },
+  bloom(g, w, f, t) {
+    const s = clamp((t - 1) / 2.6), now = t > 1 && t < 1.5; put(g, now ? 'block/shimmerbloom_sneeze' : 'block/shimmerbloom', 12, f - 16 + (t > .7 && t < 1 ? 1 : 0)); put(g, now ? 'block/shimmerbloom_fan_sneeze' : 'block/shimmerbloom_fan', 0, f - 16);
+    if (s > 0 && s < 1) { const q = rng(8); for (let i = 0; i < 46; i++) { const sp = .4 + q() * .7, a = (q() - .5) * 1.1 - .25; g.globalAlpha = clamp(1.3 - s * 1.2); g.fillStyle = ['#fff', '#bcd4ff', '#86a9ff'][i % 3]; const z = i % 4 ? 1 : 2; g.fillRect(R(24 + Math.cos(a) * ease(s) * 66 * sp), R(f - 10 + Math.sin(a) * ease(s) * 50 * sp), z, z); } g.globalAlpha = 1; }
+    if (t > 1.5) halo(g, 66, f - 10, 24, '#7fa4ff', .6 * clamp(4.6 - t)); actor(g, 'hero', 66, f, {flip: true});
+    if (t > 1.6) for (let i = 0; i < 3; i++) heart(g, 54 + i * 9, f - 24 - ((t - 1.6) * 7 + i * 5) % 20, 1.2 - ((t - 1.6) * 7 + i * 5) % 20 / 20);
+  },
+  hammer(g, w, f, t) {
+    const a = clamp((t - .7) / 1), b = clamp((t - 1.7) / 1.5), y = f - 15, c = w / 2;
+    if (b > 0 && b < 1) { g.globalAlpha = clamp(.8 - b * 2.4); g.fillStyle = '#dff4ff'; g.fillRect(0, 0, w, f + 12); g.globalAlpha = 1; halo(g, c, y, 52, '#4fbef9', 1.1 - b); for (const [d, s] of [[0, 1], [.15, .8], [.3, .55]]) ring(g, c, y, ease(b - d) * 50 * s, d ? '#4fbef9' : '#e9fbff', 1.25 - b, d ? 0 : .22); sparks(g, c, y, 8 + ease(b) * 42, 46, ['#fff', '#8fe0ff', '#2f8cf0'], 1.3 - b); }
+    actor(g, 'hero', 9, f, {arm: 1}); held(g, 'item/celestine_hammer', 13, f - 12, false); actor(g, 'friend', w - 9, f, {arm: 1, flip: 1}); held(g, 'item/celestine_hammer', w - 13, f - 12, true);
+    if (t < 1.72) for (const s of [-1, 1]) { const x = c + s * (1 - a) * 24, r = 3 + clamp(t / .7) * 2; halo(g, x, y, 15, '#4fbef9', .9); ring(g, x, y, r, '#8fe0ff', 1, .9); g.fillStyle = '#fff'; g.fillRect(R(x) - 1, y - 1, 3, 3); sparks(g, x + s * 6, y, 6, 6, ['#8fe0ff'], a, R(t * 12)); }
+  },
+  wand(g, w, f, t) {
+    const o = ease((t - .5) / .6), b = clamp((t - 3.4) / .9), r = 34 * o + b * 14, c = w / 2, up = ease((t - .6) / 1.6);
+    if (o > 0 && b < 1) { halo(g, c, f - 14, r + 6, '#2f8cf0', .6 * (1 - b)); ring(g, c, f - 14, r, '#8fe0ff', 1 - b, .13); ring(g, c, f - 14, r - 2, '#2f8cf0', .7 * (1 - b)); mid(g, 'entity/celestine_spell/circle', c, f - 14, r * 1.5, .5 * (1 - b), t * .5); }
+    actor(g, 'hero', c - 3, f, {arm: 1}); held(g, 'item/celestine_wand', c + 2, f - 12);
+    const bob = n => R(Math.sin(t * 2 + n) * 2);
+    if (b <= 0) { actor(g, 'zombie', c - 23, f - up * 17 + bob(0) * up, {turn: -.5 * up}); actor(g, 'zombie', c + 27, f - up * 13 + bob(2) * up, {flip: 1, turn: .6 * up}); }
+    else { thrown(g, 'zombie', c - 23, f - 17, b, -1); thrown(g, 'zombie', c + 27, f - 13, b, 1, {flip: 1}); sparks(g, c, f - 14, r, 30, ['#fff', '#8fe0ff'], 1 - b); }
+    for (let i = 0; i < 9; i++) { const a = (t * .4 + i / 9) % 1; g.globalAlpha = o * (1 - a) * (1 - b); g.fillStyle = '#8fe0ff'; g.fillRect(R(c - 28 + i * 7), R(f - a * 34), 1, 2); } g.globalAlpha = 1;
+  },
+  shield(g, w, f, t) {
+    const b = clamp((t - 1.5) / 1.3), x = 26; actor(g, 'hero', x, f, {arm: 1}); mid(g, 'entity/celestine_spell/circle', x + 13, f - 11, 24, 1, t * .4);
+    if (b > 0 && b < 1) { halo(g, x + 12, f - 11, 46, '#ffc63d', 1 - b); mid(g, 'entity/celestine_spell/yellow_circle', x + 13, f - 11, 24 + ease(b) * 74, 1.15 - b, b); ring(g, x + 13, f - 11, ease(b) * 52, '#fff1b0', 1 - b); sparks(g, x + 13, f - 11, 8 + ease(b) * 44, 30, ['#fff', '#ffd75e', '#ff9f2e'], 1.1 - b); }
+    if (b <= 0) actor(g, 'zombie', 92 - clamp(t / 1.5) * 34, f, {flip: 1, walk: t}); else if (b < 1) thrown(g, 'zombie', 60, f, b, 1, {flip: 1});
+  },
+  eye(g, w, f, t) {
+    const away = t % 2.6 > 1.5 && t % 2.6 < 1.95, y = f - 27 + R(Math.sin(t * 1.6) * 2), x = 66; halo(g, x, y, 32, '#3fe08a', .7);
+    for (let i = 0; i < 3; i++) { const a = (t * .45 + i / 3) % 1; ring(g, x, y, 32 - a * 18, '#3fe08a', a * .8); }
+    for (let i = 0; i < 12; i++) { const a = (i / 12 + t * .25) % 1; g.fillStyle = a > .6 ? '#d4ffd9' : '#3fe08a'; g.fillRect(R(20 + a * 34), R(f - 16 + (y - f + 16) * a), 2, 1); }
+    mid(g, 'item/yashar_eye', x, y, 32); actor(g, 'hero', 15, f, {flip: away}); mid(g, 'mob_effect/yashar_mesmerize', 15, f - 30, 12, away ? .3 : .6 + .4 * Math.sin(t * 5));
+  },
+  visor(g, w, f, t) {
+    const x0 = 30, a = ease(((t % 4) - .4) / 1.4) * (t % 4 > 3.5 ? 1 - (t % 4 - 3.5) * 2 : 1), lim = x0 + a * (w - x0);
+    for (let y = f - 48; y < f; y += 16) for (let x = x0; x < w; x += 16) put(g, 'block/yasharite', x, y);
+    g.save(); g.beginPath(); g.rect(x0, 0, R(lim - x0), f); g.clip(); g.fillStyle = 'rgba(8,30,24,.72)'; g.fillRect(x0, 0, w, f);
+    for (const [x, y] of [[36, f - 46], [52, f - 46], [70, f - 18]]) { put(g, 'block/yasharium_ore', x, y); outline(g, x - 1, y - 1, 18, 18, '#8dffb8'); }
+    halo(g, 49, f - 8, 16, '#ffb13d', .5); g.fillStyle = INK; g.fillRect(40, f - 14, 18, 14); g.fillStyle = '#a86a24'; g.fillRect(41, f - 13, 16, 4); g.fillStyle = '#8a531a'; g.fillRect(41, f - 8, 16, 7); g.fillStyle = '#f2e6c0'; g.fillRect(48, f - 10, 2, 4); outline(g, 39, f - 15, 20, 16, '#ffd75e');
+    actor(g, 'zombie', 80, f - 20, {flip: 1, line: '#ff5a4d'}); g.restore();
+    g.save(); g.globalAlpha = .2; g.fillStyle = '#5dffa0'; g.beginPath(); g.moveTo(17, f - 17); g.lineTo(lim, f - 50 * a - 8); g.lineTo(lim, f - 8 * (1 - a) + 0); g.fill(); g.restore(); g.fillStyle = '#d4ffd9'; if (a > .02 && a < .99) g.fillRect(R(lim), 0, 1, f);
+    actor(g, 'hero', 13, f, {visor: 1});
+  },
+  ore(g, w, f, t) {
+    const b = clamp((t - 1.3) / 1.8), c = w / 2, y0 = f - 24, spots = [[5, f - 46], [5, f - 16], [69, f - 46], [69, f - 16], [21, f - 32 - 14], [53, f - 46]];
+    for (let y = f - 48; y < f; y += 16) for (let x = -3; x < w; x += 16) put(g, 'block/yasharite', x, y);
+    g.fillStyle = 'rgba(4,14,12,.5)'; g.fillRect(0, 0, w, f);
+    for (const [x, y] of spots) { const d = Math.hypot(x + 8 - c, y + 8 - y0), lit = ease(b) * 62 > d; g.globalAlpha = lit ? 1 : .22; put(g, 'block/yasharium_ore', x, y); g.globalAlpha = 1; if (lit) { halo(g, x + 8, y + 8, 14, '#3fe08a', .7); outline(g, x - 1, y - 1, 18, 18, '#d4ffd9'); } }
+    if (t < 1.3) { put(g, 'block/yasharium_ore', c - 8 + (t > .8 ? R(Math.sin(t * 60)) : 0), y0 - 8); if (t > .5) { g.fillStyle = INK; for (const [a, d, l] of [[2, 3, 5], [6, 4, 1], [6, 5, 5], [9, 9, 4], [4, 9, 3], [4, 10, 1]]) g.fillRect(c - 8 + a, y0 - 8 + d, l, 1); } }
+    else { mid(g, 'entity/yasharium_spell/circle', c, y0, 14 + ease(b) * 74, 1.2 - b, b); ring(g, c, y0, ease(b) * 62, '#d4ffd9', 1.1 - b); halo(g, c, y0, 26, '#3fe08a', 1 - b); mid(g, 'item/yasharium', c, y0 + R(Math.sin(t * 3)), 16); }
+  },
+  phoenix(g, w, f, t) {
+    const c = w * .47, fall = clamp((t - 1.1) / .5), up = clamp((t - 1.9) / 1.2), lit = t > 1.7 ? clamp(5 - t) : 0;
+    actor(g, 'hero', 22, f, {arm: 1}); held(g, 'item/phoenix_wand', 26, f - 12); halo(g, 37, f - 22, 12, '#ff7a1f', .8);
+    if (lit) { halo(g, c, f - 14, 48, '#ff7a1f', lit * .9); g.save(); g.translate(c, f - 1); g.scale(1, .32); mid(g, 'entity/phoenix_spell/circle', 0, 0, 62 * ease((t - 1.7) / .4), lit, t); g.restore();
+      const q = rng(5); for (let i = 0; i < 54; i++) { const a = (t * (.7 + q() * .7) + q()) % 1, x = c + (q() - .5) * 50 * (1 - a * .55), z = a < .5 ? 3 : 2; g.globalAlpha = lit * (1 - a); g.fillStyle = a < .25 ? '#fff0b0' : a < .5 ? '#ffb52e' : a < .75 ? '#ff6a14' : '#a52a08'; g.fillRect(R(x), R(f - a * 46), z, z); } g.globalAlpha = 1;
+      for (const s of [-1, 1]) for (let i = 0; i < 9; i++) for (let j = 0; j < 9 - i; j++) { g.globalAlpha = lit * up * .9; g.fillStyle = j < 2 ? '#fff0b0' : j < 5 ? '#ffae2b' : '#f0560f'; g.fillRect(R(c + s * (5 + i * 3) - 1), R(f - 20 - ease(up) * 8 - i * 1.6 + j * 2 + Math.sin(t * 6) * i * .5), 3, 2); } g.globalAlpha = 1; }
+    if (t < 1.9) actor(g, 'friend', c, f, {turn: -1.5 * fall, tint: fall > 0 && fall < 1 ? 'rgba(255,40,30,.55)' : ''}); else actor(g, 'friend', c, f - Math.sin(up * 3.14) * 4 - 8 * ease(up) * lit, {line: '#ffe08a', turn: -1.5 * (1 - ease(up))});
+    if (t > 2.3) for (let i = 0; i < 3; i++) heart(g, c - 9 + i * 7, f - 42 - Math.sin(t * 3 + i) * 2, lit);
+    if (up <= 0) actor(g, 'zombie', w - 24 - clamp(t) * 30, f, {flip: 1, walk: t < 1 ? t : 0}); else if (up < 1) thrown(g, 'zombie', w - 54, f, up, 1, {flip: 1, tint: 'rgba(255,120,20,.5)'});
+  },
+  boom(g, w, f, t) {
+    const b = clamp((t - 1.6) / 1.2), x = 88, y = f - 10, hitting = t < 1.6;
+    for (const [a, d] of [[104, 16], [120, 16], [120, 32], [104, 32], [120, 48]]) put(g, 'block/scorchstone', a, f - d); put(g, 'block/phoenixtone_ore', 104, f - 32);
+    if (hitting) { const hot = t > 1 && Math.floor(t * 12) % 2; put(g, 'block/phoenixtone_ore', 80, f - 16); halo(g, x, y, 18, '#ff7a1f', .4 + t * .3); if (hot) { g.fillStyle = 'rgba(255,255,255,.65)'; g.fillRect(80, f - 16, 16, 16); }
+      actor(g, 'hero', 62, f, {arm: 1}); const s = Math.abs(Math.sin(t * 6)) * .9; g.save(); g.translate(69, f - 11); g.rotate(s); g.fillStyle = INK; g.fillRect(-1, -14, 4, 15); g.fillRect(-7, -16, 16, 5); g.fillStyle = '#8a5a2b'; g.fillRect(0, -13, 2, 13); g.fillStyle = '#dfe6ee'; g.fillRect(-6, -15, 14, 3); g.restore(); }
+    else { const q = rng(4); if (b < 1) { halo(g, x, y, 54, '#ff9a2e', 1.2 - b); for (let i = 0; i < 40; i++) { const a = q() * 6.283, d = ease(b) * (10 + q() * 34), z = R((1 - b) * (4 + q() * 9)); g.globalAlpha = clamp(1.3 - b); g.fillStyle = ['#fff6cf', '#ffc34a', '#ff7a1f', '#c23a0a', '#4a3a3a'][Math.min(4, Math.floor(q() * 3 + b * 3))]; g.fillRect(R(x + Math.cos(a) * d - z / 2), R(y + Math.sin(a) * d * .9 - z / 2), z, z); } g.globalAlpha = 1; thrown(g, 'hero', 62, f, b, -1, {tint: 'rgba(255,120,30,.35)'}); }
+      for (let i = 0; i < 3; i++) { const a = ease((t - 1.7) / .8); put(g, 'item/phoenixtone', x - 6 + (i - 1) * 14 * a, f - 12 - Math.sin(a * 3.14) * 22 + R(Math.sin(t * 3 + i)), 12); } }
+  },
+  bow(g, w, f, t) {
+    const a = clamp((t - 1) / .9), x = 20 + a * 50, hit = clamp((t - 1.8) / 1), y = f - 11;
+    if (hit <= 0) actor(g, 'ender', 76, f, {flip: 1}); else if (hit < 1) { thrown(g, 'ender', 76, f, hit, 1, {flip: 1, tint: 'rgba(255,50,60,.4)'}); sparks(g, 74, y - 3, 4 + hit * 16, 18, ['#fff', '#c9a6ff'], 1 - hit); }
+    g.drawImage(endstone(16, 48), 38, f - 48); g.fillStyle = INK; g.fillRect(37, f - 48, 1, 48); g.fillRect(54, f - 48, 1, 48);
+    actor(g, 'hero', 11, f, {arm: 1}); g.save(); g.translate(19, y + 1); g.rotate(.785); const b = t < .3 || t > 1 ? 'item/ghost_bow' : t < .6 ? 'item/ghost_bow_pulling_0' : 'item/ghost_bow_pulling_2'; g.drawImage(img[b], -8, -8, 16, 16); g.restore();
+    if (a > 0 && hit <= .15) { for (let i = 1; i < 7; i++) { g.globalAlpha = .55 - i * .08; g.fillStyle = '#c9a6ff'; g.fillRect(R(x - i * 7), y - (i % 2), 6, 1); } g.globalAlpha = 1; halo(g, x, y, 13, '#8f5fe0', .55); g.save(); g.translate(R(x), y); g.rotate(.785); g.drawImage(img['item/ghost_arrow'], -8, -8, 16, 16); g.restore(); for (const e of [38, 54]) if (Math.abs(x - e) < 12) ring(g, e, y, Math.abs(x - e), '#d9c2ff', .9); }
+  },
+  dagger(g, w, f, t) {
+    const P = [[-22, 0, 0], [21, 0, 1], [-15, -19, 0], [17, -17, 1]], n = Math.floor(t / .8) % 4, k = (t % .8) / .8, c = w / 2;
+    halo(g, c, f - 14, 36, '#8f6bd6', .6);
+    P.forEach(([x, y, l], i) => { const old = (n - i + 4) % 4; if (!old) return; actor(g, 'hero', c + x, f + y, {flip: l, arm: 1, tint: 'rgba(143,107,214,.85)', alpha: .62 - old * .13, line: '#c9a6ff'}); });
+    actor(g, 'ender', c, f, {flip: P[n][2] === 0, tint: k < .35 ? 'rgba(255,50,60,.45)' : ''});
+    const [x, y, l] = P[n]; mid(g, 'entity/gravitium_spell/burst', c + x, f + y - 10, 12 + k * 26, 1 - k, k); actor(g, 'hero', c + x, f + y, {flip: l, arm: 1}); held(g, 'item/shadowstep_dagger', c + x + (l ? -7 : 7), f + y - 11, l, 13, .5);
+    if (k < .5) { g.fillStyle = '#fff'; for (let i = -6; i <= 6; i++) g.fillRect(c + i, R(f - 14 + i * (l ? -.8 : .8)), 2, 1); }
+  },
+  cluster(g, w, f, t) {
+    const b = clamp((t - 1.1) / .9), c = w / 2, S = [[-24, 0, 0], [24, 0, 1], [37, -24, 1]], E = [[-35, -23, 0], [-17, 0, 1], [25, 0, 1]];
+    g.drawImage(endstone(22, 7), 0, f - 23); g.drawImage(endstone(22, 7), w - 22, f - 24);
+    if (b <= 0) { halo(g, c, f - 7, 20, '#8f6bd6', .6); put(g, 'block/gravitium_cluster', c - 8 + (t > .7 ? R(Math.sin(t * 60)) : 0), f - 16); } else { halo(g, c, f - 9, 46, '#8f6bd6', 1 - b); mid(g, 'entity/gravitium_spell/burst', c, f - 11, 14 + ease(b) * 76, 1.2 - b, b); sparks(g, c, f - 10, 6 + ease(b) * 36, 34, ['#fff', '#c9a6ff', '#6b46b8'], 1.2 - b); put(g, 'item/gravitium', c - 6, f - 13 + R(Math.sin(t * 3)), 12); }
+    ['hero', 'zombie', 'friend'].forEach((k, i) => { const [x, y, l] = S[i], [u, v, m] = E[i]; if (b < .25) actor(g, k, c + x, f + y, {flip: l}); else { if (b < 1) { actor(g, k, c + x, f + y, {flip: l, tint: '#8f6bd6', alpha: .5 * (1 - b)}); for (let j = 0; j < 12; j++) { g.globalAlpha = 1 - b; g.fillStyle = '#c9a6ff'; g.fillRect(R(c + x + (u - x) * j / 12), R(f + y - 10 + (v - y) * j / 12 - Math.sin(j / 12 * 3.14) * 12), 1, 1); } g.globalAlpha = 1; } actor(g, k, c + u, f + v, {flip: m}); mid(g, 'entity/gravitium_spell/burst', c + u, f + v - 10, 26, 1 - b); } });
+  },
+};
+
+const SECTIONS = [
+  {id: 'shimmer', rock: 'block/lepidolite', rare: ['block/shimmerlight', .03], glow: '#d85cff', dust: '#ffa8ff', light: 1.75, y: .55, titleW: 1060,
+    roof: 'vines', vine: 'block/gleaming_vines', floor: ['block/shimmerbloom', 'block/purple_mushroom', 'block/shimmerbloom_fan'],
+    play: [['shimmer', 'SHIMMER', 'item/shimmer', 5, 2.75], ['capsule', 'SHIMMER CAPSULE', 'item/shimmer_capsule', 20 / 3, .6], ['bloom', 'SHIMMERBLOOM', 'block/shimmerbloom', 5, 1.95]]},
+  {id: 'celestine', rock: 'block/celestine_block', dim: .2, glow: '#4fbef9', dust: '#bdeeff', light: 2.5, y: .5, titleW: 1060, roof: 'spikes', floor: 'spikes',
+    play: [['hammer', 'CELESTINE HAMMER', 'item/celestine_hammer', 4, 2.25], ['wand', 'CELESTINE WAND', 'item/celestine_wand', 4.6, 2.5], ['shield', 'CELESTINE SHIELD', 'entity/celestine_spell/circle', 3.6, 1.95]]},
+  {id: 'yashar', rock: 'block/yasharite', rare: ['block/yasharium_ore', .07], glow: '#3fe08a', dust: '#9dffc4', light: 2.1, y: .42, titleW: 980, roof: 'lichen', floor: ['block/yasharium_lichen'],
+    play: [['eye', 'YASHAR EYE', 'item/yashar_eye', 5.2, .7], ['visor', 'YASHAR VISOR', 'item/yashar_visor', 4, 2.6], ['ore', 'YASHARIUM ORE', 'item/yasharium', 4.2, 2.1]]},
+  {id: 'scorching', rock: 'block/scorchstone', rare: ['block/phoenixtone_ore', .06], glow: '#ff7a1f', dust: '#ffc35c', light: 1.5, y: .62, titleW: 1080, roof: 'vines', vine: 'block/scorching_vines', floor: ['block/scorching_poppy', 'block/scorching_shrub', 'block/scorching_shrub'],
+    play: [['phoenix', 'PHOENIX WAND', 'item/phoenix_wand', 5.4, 2.75], ['boom', 'PHOENIXTONE ORE', 'item/phoenixtone', 4.6, 1.9]]},
+  {id: 'gravitium', rock: 'end', glow: '#a983f0', dust: '#d9c2ff', light: 1.5, y: .52, titleW: 1060, open: true, floor: ['block/gravitium_cluster'],
+    play: [['bow', 'GHOST BOW', 'item/ghost_bow', 3.6, 1.42], ['dagger', 'SHADOWSTEP DAGGER', 'item/shadowstep_dagger', 3.2, 1], ['cluster', 'GRAVITIUM CLUSTER', 'item/gravitium', 4.4, 1.45]]},
+];
+const TOP = 196, GROUND = 140, STEP = 252, VOID = 84, PHOTO = 138, ROOM = 62;
+SECTIONS.forEach((s, i) => s.at = TOP + i * STEP + (s.open ? VOID : 0));
+const H = SECTIONS[4].at + STEP;
+
+/** Speckled stand-ins for the few vanilla blocks in the picture. */
+function speck(w, h, colors, seed, run = 3) { const [c, g] = canvas(w, h), r = rng(seed); g.fillStyle = colors[0]; g.fillRect(0, 0, w, h); for (let i = 0; i < w * h / 5; i++) { g.fillStyle = colors[1 + Math.floor(r() * (colors.length - 1))]; g.fillRect(Math.floor(r() * w), Math.floor(r() * h), 1 + Math.floor(r() * run), 1); } return c; }
+const stones = {}; const endstone = (w, h) => stones[w + 'x' + h] ||= speck(w, h, ['#b9c682', '#a8b672', '#c9d596', '#98a664'], w * 31 + h, 3);
+
+const BLOCKS = {};
+function rocks(g) {
+  const r = rng(77), dirt = speck(16, 16, ['#79553a', '#5f4029', '#8f6748', '#6b4a31'], 3, 2), grey = speck(16, 16, ['#77777c', '#68686d', '#87878c', '#707076'], 5, 5), deep = speck(16, 16, ['#47474f', '#3a3a42', '#55555e'], 9, 5), bed = speck(16, 16, ['#4a4a4a', '#1f1f1f', '#8a8a8a', '#333'], 12, 5), end = endstone(16, 16); BLOCKS.bed = bed;
+  const ground = GROUND;
+  for (let y = ground; y < H; y += 16) for (let x = 0; x < W + 16; x += 16) {
+    const wob = y + (r() - .5) * 44; let t;
+    if (y < ground + 32) t = dirt; else if (wob < TOP - 6) t = grey;
+    else {
+      const s = SECTIONS.find((s, i) => wob < (SECTIONS[i + 1]?.at ?? 1e9) - (SECTIONS[i + 1]?.open ? VOID : 0) + 2);
+      const voidAt = SECTIONS[4].at - VOID;
+      if (y >= voidAt - 8) { if (y < voidAt + 8) t = bed; else if (y < SECTIONS[4].at + PHOTO - 40) continue; else t = end; }
+      else if (s.open) t = bed; else t = s.rare && r() < s.rare[1] ? img[s.rare[0]] : img[s.rock];
+    }
+    g.drawImage(t, 0, 0, 16, 16, x, y, 16, 16);
+  }
+  for (let x = 0; x < W; x++) { const d = 3 + Math.floor(r() * 3); g.fillStyle = '#4f9a3c'; g.fillRect(x, ground, 1, d); g.fillStyle = r() < .5 ? '#6fc04f' : '#5fae45'; g.fillRect(x, ground, 1, 2); }
+  return ground;
+}
+
+/** A cave mouth: for every column where the rock ends above and begins again below. */
+function mouth(s, n) {
+  const r = rng(40 + n * 13), up = [], down = []; let a = 8, b = 8;
+  for (let x = 0; x < W; x += 4) { if (r() < .45) a = clamp(a + (r() < .5 ? -4 : 4), 0, 20); if (r() < .45) b = clamp(b + (r() < .5 ? -4 : 4), 0, 16); const e = Math.max(0, 14 - x, x - W + 18); for (let i = 0; i < 4; i++) { up.push(s.open ? 0 : a + e); down.push(PHOTO - b - e * .6 | 0); } }
+  return {up, down};
+}
+
+async function build() {
+  const names = new Set(['entity/shimmer/glyphs', 'block/shimmerbloom_sneeze', 'block/shimmerbloom_fan_sneeze', 'item/shimmer_0', 'item/shimmer_1', 'item/shimmer_2', 'entity/celestine_spell/yellow_circle', 'mob_effect/yashar_mesmerize', 'block/yasharium_ore',
+    'entity/yasharium_spell/circle', 'entity/phoenix_spell/circle', 'block/phoenixtone_ore', 'block/phoenixtone_block', 'block/purple_mushroom_block', 'block/yasharium_block', 'item/ghost_bow_pulling_0', 'item/ghost_bow_pulling_2', 'item/ghost_arrow', 'entity/gravitium_spell/burst',
+    'block/gravitium_block', 'block/gravitium_block_top', 'block/gleaming_vines_plant', 'block/scorching_vines_plant', ...['up', 'down'].flatMap(d => ['tip', 'frustum', 'middle', 'base'].map(p => `block/celestine_spike_${d}_${p}`))]);
+  for (const s of SECTIONS) { if (s.rock !== 'end') names.add(s.rock); if (s.rare) names.add(s.rare[0]); if (s.vine) names.add(s.vine); if (Array.isArray(s.floor)) s.floor.forEach(f => names.add(f)); s.play.forEach(p => names.add(p[2])); }
+  await Promise.all([...[...names].map(n => load(n, TEX + n + '.png')), ...SECTIONS.flatMap(s => [load('shot:' + s.id, 'shots/' + s.id + '.png'), load('title:' + s.id, 'titles/' + s.id + '.png')])]);
+
+  const stage = document.getElementById('stage'), [base, B] = canvas(W * T, H * T), [low, g] = canvas(W, H); stage.style.height = H * T + 'px'; stage.append(base);
+  const add = (c, x, y, w, h) => { c.style.cssText = `left:${x * T}px;top:${y * T}px;width:${w * T}px;height:${h * T}px`; stage.append(c); return c; };
+
+  /* sky, ground, rock */
+  const sky = g.createLinearGradient(0, 0, 0, GROUND + 3); sky.addColorStop(0, '#0c0a24'); sky.addColorStop(.5, '#3a2160'); sky.addColorStop(.82, '#a8456f'); sky.addColorStop(1, '#f39a5c'); g.fillStyle = sky;
+  for (let y = 0; y < GROUND + 3; y += 1) { g.fillRect(0, y, W, 1); }
+  const r = rng(12); for (let i = 0; i < 90; i++) { g.globalAlpha = .3 + r() * .7; g.fillStyle = '#fff'; g.fillRect(Math.floor(r() * W), Math.floor(r() * r() * 80), 1, 1); } g.globalAlpha = 1;
+  for (const [col, base0, amp, k] of [['#5c2c62', GROUND - 24, 9, .03], ['#331b45', GROUND - 13, 7, .05]]) { g.fillStyle = col; for (let x = 0; x < W; x += 4) { const y = R((base0 + Math.sin(x * k) * amp + Math.sin(x * k * 2.7 + 2) * amp * .5) / 4) * 4; g.fillRect(x, y, 4, GROUND + 8 - y); } }
+  const ground = rocks(g);
+  const v0 = SECTIONS[4].at - VOID;
+  const sh = g.createLinearGradient(0, 0, W, 0); sh.addColorStop(0, 'rgba(5,3,10,.6)'); sh.addColorStop(.18, 'rgba(5,3,10,.25)'); sh.addColorStop(.82, 'rgba(5,3,10,.25)'); sh.addColorStop(1, 'rgba(5,3,10,.6)'); g.fillStyle = sh; g.fillRect(0, ground + 20, W, v0 - ground - 12);
+  for (const s of SECTIONS) { const y = s.at + PHOTO, q = g.createLinearGradient(0, y - 10, 0, y + STEP - PHOTO); q.addColorStop(0, 'rgba(5,3,10,.55)'); q.addColorStop(.4, `rgba(5,3,10,${s.dim ?? .1})`); q.addColorStop(1, 'rgba(5,3,10,.25)'); g.fillStyle = q; g.fillRect(0, y - 10, W, STEP - PHOTO + 10); }
+
+  /* the void between bedrock and the End */
+  const vd = g.createLinearGradient(0, v0, 0, v0 + VOID + 30); vd.addColorStop(0, '#030206'); vd.addColorStop(1, '#171026'); g.fillStyle = vd; g.fillRect(0, v0 - 8, W, VOID + 62);
+  for (let x = 0; x < W; x += 4) { const d = 12 + Math.floor(r() * r() * 6) * 4, b = BLOCKS.bed; for (let y = 0; y < d; y += 4) g.drawImage(b, x % 16, y % 16, 4, 4, x, v0 - 8 + y, 4, 4); g.fillStyle = 'rgba(5,3,10,.35)'; g.fillRect(x, v0 - 8, 4, d); g.fillStyle = INK; g.fillRect(x, v0 - 9 + d, 4, 1); }
+  for (let i = 0; i < 150; i++) { g.globalAlpha = .25 + r() * .7; g.fillStyle = ['#fff', '#c9a6ff', '#7de0c8'][i % 3]; const z = r() < .12 ? 2 : 1; g.fillRect(Math.floor(r() * W), R(v0 + 26 + r() * (VOID - 18)), z, z); } g.globalAlpha = 1;
+
+  /* the shaft from the grass into the first cave */
+  const sx = 222, sw = 30; for (let y = ground; y < TOP + 30; y += 4) { const a = sx + R(r()) * 4, b = sx + sw - R(r()) * 4; g.fillStyle = INK; g.fillRect(a - 1, y, b - a + 2, 4); const k = (y - ground) / (TOP + 30 - ground); g.fillStyle = `rgb(${R(60 + 60 * k)},${R(34 - 10 * k)},${R(70 + 50 * k)})`; g.fillRect(a, y, b - a, 4); }
+  B.drawImage(low, 0, 0, W * T, H * T);
+
+  /* caves */
+  const top = canvas(W, H), o = top[1], dusts = [];
+  SECTIONS.forEach((s, n) => {
+    const m = mouth(s, n), [mask, k] = canvas(W, PHOTO), [edge, e] = canvas(W, PHOTO + 2), shot = img['shot:' + s.id];
+    for (let x = 0; x < W; x++) { k.fillStyle = '#fff'; k.fillRect(x, m.up[x], 1, m.down[x] - m.up[x]); for (const d of [-1, 0, 1]) { const c = clamp(x + d, 0, W - 1); e.fillStyle = INK; e.fillRect(x, m.up[c] - (s.open ? 0 : 1), 1, m.down[c] - m.up[c] + 2); } }
+    B.drawImage(edge, 0, s.at * T, W * T, (PHOTO + 2) * T);
+    const [pic, p] = canvas(W * T, PHOTO * T); p.imageSmoothingEnabled = true; p.imageSmoothingQuality = 'high'; p.filter = `brightness(${s.light}) saturate(1.15) contrast(1.04)`;
+    const ph = shot.width * PHOTO / W; p.drawImage(shot, 0, (shot.height - ph) * s.y, shot.width, ph, 0, 0, W * T, PHOTO * T); p.filter = 'none';
+    const vg = p.createLinearGradient(0, 0, 0, PHOTO * T); vg.addColorStop(0, s.open ? 'rgba(23,16,38,1)' : 'rgba(5,3,10,.72)'); vg.addColorStop(s.open ? .22 : .32, 'rgba(5,3,10,0)'); vg.addColorStop(.8, 'rgba(5,3,10,0)'); vg.addColorStop(1, 'rgba(5,3,10,.5)'); p.fillStyle = vg; p.fillRect(0, 0, W * T, PHOTO * T);
+    p.globalCompositeOperation = 'destination-in'; p.imageSmoothingEnabled = false; p.drawImage(mask, 0, 0, W * T, PHOTO * T); B.drawImage(pic, 0, s.at * T);
+    dusts.push([add(canvas(W, PHOTO)[0], 0, s.at, W, PHOTO), s, m]);
+    /* what grows on the edge of the opening */
+    const q = rng(90 + n * 7), at = (name, x, y) => o.drawImage(img[name], 0, 0, 16, 16, x, y, 16, 16);
+    for (let x = 2; x < W - 16; x += 16) {
+      const u = s.at + Math.min(...m.up.slice(x + 4, x + 12)) - 1, d = s.at + Math.max(...m.down.slice(x + 4, x + 12)) + 1, side = Math.abs(x + 8 - W / 2) / (W / 2);
+      if (s.roof === 'vines' && q() < .2 + side * .6) { const l = 2 + Math.floor(q() * (1 + side * 3)); for (let j = 0; j < l; j++) at(s.vine + (j < l - 1 ? '_plant' : ''), x, u + j * 16); }
+      if (s.roof === 'lichen') { if (q() < .5) at('block/yasharium_lichen', x, u - 2); if (q() < .35) at('block/yasharium_lichen', x, u + 12); }
+      const spike = (dir, y, l) => { for (let j = 0; j < l; j++) at(`block/celestine_spike_${dir}_` + (j === l - 1 ? 'tip' : j === l - 2 ? 'frustum' : j ? 'middle' : 'base'), x, dir === 'up' ? y - 16 * (j + 1) : y + 16 * j); };
+      if (s.roof === 'spikes' && q() < .3 + side * .6) spike('down', u, 2 + Math.floor(q() * (1 + side * 2.5)));
+      if (s.floor === 'spikes') { if (q() < .35 + side * .5) spike('up', d, 1 + Math.floor(q() * (1.3 + side * 2))); }
+      else if (q() < .6) at(s.floor[Math.floor(q() * s.floor.length)], x, d - 16);
+    }
+    /* chambers */
+    const c = s.play.length, gap = 7, w = Math.floor((W - 14 - gap * (c - 1)) / c), y = s.at + PHOTO + 22;
+    s.play.forEach(([id, label, icon, len, still], i) => {
+      const x = 7 + i * (w + gap); g.clearRect(0, 0, 0, 0);
+      const box = (d, col) => { B.fillStyle = col; B.fillRect((x - d) * T, (y - d + 2) * T, (w + 2 * d) * T, (ROOM + 2 * d - 4) * T); B.fillRect((x - d + 2) * T, (y - d) * T, (w + 2 * d - 4) * T, (ROOM + 2 * d) * T); };
+      box(3, INK); box(2, s.glow); box(1, INK);
+      const el = add(canvas(w, ROOM)[0], x, y, w, ROOM), back = canvas(w, ROOM), f = ROOM - 12, z = back[1], rock = s.open ? 'block/gravitium_block' : s.rock;
+      for (let b = f % 16 - 16; b < f; b += 16) for (let a = 0; a < w; a += 16) z.drawImage(img[rock], 0, 0, 16, 16, a, b, 16, 16);
+      z.fillStyle = 'rgba(8,5,14,.72)'; z.fillRect(0, 0, w, ROOM); halo(z, w / 2, f, w * .6, s.glow, .28);
+      for (let a = 0; a < w; a += 16) z.drawImage(s.open ? endstone(16, 16) : img[s.rock], 0, 0, 16, 16, a, f, 16, 16);
+      z.fillStyle = 'rgba(255,255,255,.3)'; z.fillRect(0, f, w, 1); z.fillStyle = 'rgba(5,3,10,.35)'; z.fillRect(0, f + 3, w, 12);
+      const corner = s => { s.clearRect(0, 0, 2, 1); s.clearRect(0, 0, 1, 2); s.clearRect(w - 2, 0, 2, 1); s.clearRect(w - 1, 0, 1, 2); };
+      const cx = el.getContext('2d'); cx.imageSmoothingEnabled = false;
+      rooms.push({el, len, draw(t) { cx.clearRect(0, 0, w, ROOM); cx.drawImage(back[0], 0, 0); PLAY[id](cx, w, f, t); cx.globalAlpha = 1; corner(cx); }, still, shift: i * 1.1});
+      /* the item and its name on the lower edge */
+      const tw = textW(label), pw = tw + 10, px = R(x + w / 2 - pw / 2), py = y + ROOM - 6;
+      const plate = (d, col) => { o.fillStyle = col; o.fillRect(px + d + 1, py + d, pw - 2 * d - 2, 15 - 2 * d); o.fillRect(px + d, py + d + 1, pw - 2 * d, 13 - 2 * d); };
+      plate(0, INK); plate(1, s.glow); plate(2, '#17111f'); words(o, label, px + 5, py + 5, '#fff');
+      const ix = R(x + w / 2) - 8, iy = y - 15, src = img[icon], sz = Math.min(src.width, 32);
+      const slot = (d, col) => { o.fillStyle = col; o.fillRect(ix - 4 + d + 1, iy - 4 + d, 22 - 2 * d, 24 - 2 * d); o.fillRect(ix - 4 + d, iy - 4 + d + 1, 24 - 2 * d, 22 - 2 * d); };
+      slot(0, INK); slot(1, s.glow); slot(2, '#241b31'); halo(o, ix + 8, iy + 8, 10, s.glow, .6);
+      for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) o.drawImage(tint(icon, INK), 0, 0, sz, sz, ix + dx, iy + dy, 16, 16);
+      o.drawImage(src, 0, 0, sz, sz, ix, iy, 16, 16);
+    });
+  });
+  add(top[0], 0, 0, W, H);
+
+  /* the falling explorer, the watcher at the edge, the name */
+  const fall = add(canvas(W, TOP + 60)[0], 0, 0, W, TOP + 60).getContext('2d'); fall.imageSmoothingEnabled = false;
+  const scene = t => { fall.clearRect(0, 0, W, TOP + 60); actor(fall, 'friend', 212, ground, {}); const a = STILL ? .55 : (t * .28) % 1, y = ground - 14 + a * a * 86; fall.save(); fall.globalAlpha = 1; fall.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i < 5; i++) fall.fillRect(230 + i * 4, R(y - 34 - (i * 7) % 11), 1, 7); fall.restore(); if (a < .97) actor(fall, 'hero', 238, y, {turn: .35 + a * .5, arm: 1, flip: 1}); };
+  add(logo(), 6, 6, 288, 112);
+  SECTIONS.forEach(s => { const i = img['title:' + s.id], w = s.titleW, h = w * i.height / i.width; i.style.cssText = `left:${(W * T - w) / 2}px;top:${s.at * T - h / 2 + 18}px;width:${w}px;height:${h}px`; i.alt = s.id; stage.append(i); });
+
+  const dust = ([c, s, m], t) => { const d = c.getContext('2d'), q = rng(s.at); d.clearRect(0, 0, W, PHOTO); for (let i = 0; i < 46; i++) { const sp = .03 + q() * .05, rise = s.id !== 'celestine' ? -1 : 1, a = (q() + t * sp) % 1, x = R(q() * W + Math.sin(t * .7 + i) * 5), y = R((rise < 0 ? 1 - a : a) * PHOTO); if (x < 0 || x >= W || y < m.up[x] + 1 || y > m.down[x] - 2) { q(); continue; } d.globalAlpha = Math.sin(a * 3.14) * .9; d.fillStyle = i % 4 ? s.dust : '#fff'; const z = q() < .25 ? 2 : 1; d.fillRect(x, y, z, z); } };
+  const fit = () => { const k = Math.min(1, document.documentElement.clientWidth / 1200), f = document.getElementById('fit'); stage.style.transform = `scale(${k})`; f.style.width = 1200 * k + 'px'; f.style.height = H * T * k + 'px'; };
+  fit(); addEventListener('resize', fit);
+  const still = () => { rooms.forEach(r => r.draw(r.still)); dusts.forEach(d => dust(d, 3)); scene(0); };
+  still(); document.title += ''; if (STILL || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const near = e => { const b = e.getBoundingClientRect(); return b.bottom > -50 && b.top < innerHeight + 50; }; let last = 0;
+  requestAnimationFrame(function tick(ms) { requestAnimationFrame(tick); if (ms - last < 40) return; last = ms; const t = ms / 1000; for (const r of rooms) if (near(r.el)) r.draw((t + r.shift) % r.len); for (const d of dusts) if (near(d[0])) dust(d, t); if (near(fall.canvas)) scene(t); });
+}
+const rooms = [];
+
+/** STRANGER DEPTHS in the five gems of the mod. */
+function logo() {
+  const faces = ['block/purple_mushroom_block', 'block/celestine_block', 'block/yasharium_block', 'block/phoenixtone_block', 'block/gravitium_block_top'], side = ['#5a1470', '#0b2f86', '#0c4a34', '#6b1d06', '#22143d'];
+  const [c, g] = canvas(288, 112), cw = 7, ch = 8, gap = 4, depth = 7;
+  const cells = []; let count = 0; ['STRANGER', 'DEPTHS'].forEach((word, row) => { const L = glyphs(word), y0 = 6 + row * 53; let x = R((288 - L.reduce((a, r) => a + r[0].length * cw + gap, -gap)) / 2);
+  L.forEach(r => { const n = Math.floor(count++ * 5 / 14); r.forEach((l, j) => [...l].forEach((on, i) => on === '#' && cells.push([x + i * cw, y0 + j * ch, n, (r[j - 1] || '')[i] !== '#', (r[j + 1] || '')[i] !== '#', l[i - 1] !== '#', l[i + 1] !== '#', j]))); x += r[0].length * cw + gap; }); });
+  g.fillStyle = INK; for (const [a, b] of cells) { g.fillRect(a - 2, b - 1, cw + 4, ch + depth + 2); g.fillRect(a - 1, b - 2, cw + 2, ch + depth + 4); }
+  for (const [a, b, n] of cells) { g.fillStyle = side[n]; g.fillRect(a, b + depth, cw, ch); } for (const [a, b, n, , bot] of cells) if (bot) { g.fillStyle = side[n]; g.fillRect(a, b + ch, cw, depth); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(a, b + ch + depth - 2, cw, 2); }
+  for (const [a, b, n, t, bot, l, r, j] of cells) {
+    g.save(); g.beginPath(); g.rect(a, b, cw, ch); g.clip(); for (let u = Math.floor(a / 16) * 16; u < a + cw; u += 16) for (let v = Math.floor(b / 16) * 16; v < b + ch; v += 16) g.drawImage(img[faces[n]], 0, 0, 16, 16, u, v, 16, 16); g.restore();
+    const k = 1 - j / 5; g.fillStyle = `rgba(255,255,255,${(n === 4 ? .22 : .06) + .3 * k * k})`; g.fillRect(a, b, cw, ch);
+    g.fillStyle = 'rgba(255,255,255,.75)'; if (t) g.fillRect(a, b, cw, 1); g.fillStyle = 'rgba(255,255,255,.3)'; if (l) g.fillRect(a, b, 1, ch); g.fillStyle = 'rgba(0,0,0,.35)'; if (bot) g.fillRect(a, b + ch - 1, cw, 1); if (r) g.fillRect(a + cw - 1, b, 1, ch);
+  }
+  return c;
+}
+build().catch(e => { document.body.textContent = 'Could not draw the page: ' + e.message; document.body.style.color = '#fff'; });
+</script>
+</html>

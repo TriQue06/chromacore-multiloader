@@ -13,7 +13,6 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour.OffsetType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.WallBlock;
@@ -41,6 +40,10 @@ import net.trique.strangerdepths.platform.Services;
 import net.trique.strangerdepths.worldgen.ModConfiguredFeatures;
 
 public class ModBlocks {
+
+    /** Light of both Celestine Spikes, and of the Celestine Block. */
+    private static final int CELESTINE_LIGHT = 4;
+    private static final int CELESTINE_BLOCK_LIGHT = 2;
 
     public static final Supplier<Block> LEPIDOLITE = register("lepidolite", () -> new Block(stoneProperties("lepidolite", MapColor.COLOR_PURPLE)));
     public static final Supplier<Block> POLISHED_LEPIDOLITE = register("polished_lepidolite", () -> new Block(copyProperties("polished_lepidolite", LEPIDOLITE)));
@@ -183,7 +186,8 @@ public class ModBlocks {
                 .instrument(NoteBlockInstrument.BASEDRUM)
                 .sound(SoundType.AMETHYST_CLUSTER)
                 .requiresCorrectToolForDrops()
-                .strength(1.5f, 1.0f);
+                .strength(1.5f, 1.0f)
+                .lightLevel(state -> CELESTINE_BLOCK_LIGHT);
     }
 
     /** Shared by the standing and the sideways spike. */
@@ -197,7 +201,7 @@ public class ModBlocks {
                 .dynamicShape()
                 .pushReaction(PushReaction.POPPED)
                 .isRedstoneConductor((state, level, pos) -> false)
-                .lightLevel(state -> 3);
+                .lightLevel(state -> CELESTINE_LIGHT);
     }
 
     private static BlockBehaviour.Properties gravitiumClusterProperties(String id) {
