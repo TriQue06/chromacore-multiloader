@@ -7,7 +7,7 @@
     },
     "on_true": {
       "type": "minecraft:model",
-      "model": "strangerdepths:item/celestine_hammer_pulling"
+      "model": "strangerdepths:item/celestine_hammer_charging"
     },
     "property": "minecraft:using_item"
   }

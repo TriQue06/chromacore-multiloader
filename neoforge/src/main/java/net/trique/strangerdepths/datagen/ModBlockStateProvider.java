@@ -147,7 +147,9 @@ public class ModBlockStateProvider implements DataProvider {
     private static final float FIRST_PERSON_SCALE = 1.25F;
     /** The pixel the hand closes on, from the texture centre (x right, y up): low on the shaft of the sprites. */
     private static final Vector3f WAND_GRIP = new Vector3f(-5.0F, -5.0F, 0.0F);
-    private static final Vector3f HAMMER_GRIP = new Vector3f(-3.0F, -3.0F, 0.0F);
+    private static final Vector3f HAMMER_GRIP = new Vector3f(-3.5F, -3.5F, 0.0F);
+    /** The same for the wielder's own view of the charging hammer. */
+    private static final Vector3f HAMMER_CHARGE_GRIP = new Vector3f(-3.0F, -3.0F, 0.0F);
 
     private static final String CLUSTER_TEMPLATE = """
             {
@@ -482,39 +484,53 @@ public class ModBlockStateProvider implements DataProvider {
         this.items.put(id(name), itemDefinition(item(name)));
     }
 
-    /** Held like a sword, and like a drawn bow only while right click is held to charge an orb. */
+    /** Held like a sword. Others see the fist closed on the blue pixel of its shaft; HammerCharge moves it while it charges. */
     private void addCelestineHammer() {
-        this.models.put(id("item/celestine_hammer"), bigHandheldModel(item("celestine_hammer")));
-        this.models.put(id("item/celestine_hammer_pulling"), bigBowModel(item("celestine_hammer")));
+        this.models.put(id("item/celestine_hammer"), hammerModel(WAND_GRIP));
+        this.models.put(id("item/celestine_hammer_charging"), hammerModel(HAMMER_CHARGE_GRIP));
         this.items.put(id("celestine_hammer"), JsonParser.parseString("""
                 {
                   "model": {
                     "type": "minecraft:condition",
                     "property": "minecraft:using_item",
                     "on_false": {"type": "minecraft:model", "model": "strangerdepths:item/celestine_hammer"},
-                    "on_true": {"type": "minecraft:model", "model": "strangerdepths:item/celestine_hammer_pulling"}
+                    "on_true": {"type": "minecraft:model", "model": "strangerdepths:item/celestine_hammer_charging"}
                   }
                 }"""));
+    }
+
+    private static JsonObject hammerModel(Vector3f firstPersonGrip) {
+        JsonObject display = new JsonObject();
+        addGripPose(display, "thirdperson", 55, new Vector3f(0.0F, -2.0F, 1.0F), 1.275F, HAMMER_GRIP);
+        addBigFirstPersonPose(display, firstPersonGrip);
+        JsonObject model = model("minecraft:item/handheld", "layer0", item("celestine_hammer"));
+        model.add("display", display);
+        return model;
+    }
+
+    private static void addBigFirstPersonPose(JsonObject display, Vector3f grip) {
+        addScaledPose(display, "firstperson", new float[]{0, -90, 25}, new float[]{0, 90, -25}, new float[]{1.13F, 3.2F, 1.13F}, 0.68F, FIRST_PERSON_SCALE, grip);
     }
 
     /** minecraft:item/handheld with its hand poses scaled up. */
     private static JsonObject bigHandheldModel(String texture) {
         JsonObject display = new JsonObject();
         addScaledPose(display, "thirdperson", new float[]{0, -90, 55}, new float[]{0, 90, -55}, new float[]{0, 4, 0.5F}, 0.85F, THIRD_PERSON_SCALE, WAND_GRIP);
-        addScaledPose(display, "firstperson", new float[]{0, -90, 25}, new float[]{0, 90, -25}, new float[]{1.13F, 3.2F, 1.13F}, 0.68F, FIRST_PERSON_SCALE, WAND_GRIP);
+        addBigFirstPersonPose(display, WAND_GRIP);
         JsonObject model = model("minecraft:item/handheld", "layer0", texture);
         model.add("display", display);
         return model;
     }
 
-    /** minecraft:item/bow with its hand poses scaled up. */
-    private static JsonObject bigBowModel(String texture) {
-        JsonObject display = new JsonObject();
-        addScaledPose(display, "thirdperson", new float[]{-80, 260, -40}, new float[]{-80, -280, 40}, new float[]{-1, -2, 2.5F}, 0.9F, THIRD_PERSON_SCALE, HAMMER_GRIP);
-        addScaledPose(display, "firstperson", new float[]{0, -90, 25}, new float[]{0, 90, -25}, new float[]{1.13F, 3.2F, 1.13F}, 0.68F, FIRST_PERSON_SCALE, HAMMER_GRIP);
-        JsonObject model = model("minecraft:item/bow", "layer0", texture);
-        model.add("display", display);
-        return model;
+    /** Right and left hand poses, turned like minecraft:item/handheld, that put the pixel {@code grip} exactly at {@code hand}. */
+    private static void addGripPose(JsonObject display, String perspective, float tilt, Vector3f hand, float scale, Vector3f grip) {
+        Vector3f fromCentre = new Quaternionf().rotationXYZ(0.0F, (float) Math.toRadians(-90.0F), (float) Math.toRadians(tilt))
+                .transform(new Vector3f(grip).mul(scale));
+        // the game mirrors the left hand's Y and Z rotation and X translation
+        display.add(perspective + "_righthand", pose(new float[]{0, -90, tilt},
+                new float[]{hand.x - fromCentre.x, hand.y - fromCentre.y, hand.z - fromCentre.z}, scale));
+        display.add(perspective + "_lefthand", pose(new float[]{0, 90, -tilt},
+                new float[]{hand.x + fromCentre.x, hand.y - fromCentre.y, hand.z - fromCentre.z}, scale));
     }
 
     /**

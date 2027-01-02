@@ -23,17 +23,17 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.trique.strangerdepths.client.HammerView;
 import net.trique.strangerdepths.entity.CelestineBlastEntity;
 import net.trique.strangerdepths.entity.CelestineOrbEntity;
 import net.trique.strangerdepths.entity.CelestineSpellEntity;
 import net.trique.strangerdepths.registry.ModItems;
 import net.trique.strangerdepths.registry.ModSounds;
-import net.trique.strangerdepths.util.HandPosition;
 
 /**
  * Celestine Hammer, a weapon with two uses. Both are paid in Celestine Shards from the inventory (none in creative).
  * <ul>
- *   <li>Right click (hold): the hammer is drawn back like a bow and gathers power for {@link #CHARGE_TICKS} ticks
+ *   <li>Right click (hold): the hammer is raised over the shoulder with both hands and gathers power for {@link #CHARGE_TICKS} ticks
  *   (a second and a half) with a rising charge sound and celestine light drawn into its head; the moment it is full it
  *   fires itself, launching a big celestine orb straight where the wielder is looking. Letting go before that
  *   cancels the shot. One shard per orb; without a shard it does not start.</li>
@@ -41,7 +41,7 @@ import net.trique.strangerdepths.util.HandPosition;
  *   paid, quakes around itself like a small orb blast centred on it, at a quarter of the orb's scale.
  *   The wielder is never thrown by their own quake.</li>
  * </ul>
- * An orb or a melee hit wears it by one point. Held like a sword; only while charging is it held like a drawn bow (see the item model).
+ * An orb or a melee hit wears it by one point. Held like a sword; {@link HammerCharge} moves it while it charges.
  */
 public class CelestineHammerItem extends Item {
 
@@ -104,8 +104,8 @@ public class CelestineHammerItem extends Item {
 
     @Override
     public ItemUseAnimation getUseAnimation(ItemStack stack) {
-        // drawn back towards the wielder, like a bow being pulled
-        return ItemUseAnimation.BOW;
+        // none of the game's own: HammerCharge raises it
+        return ItemUseAnimation.NONE;
     }
 
     @Override
@@ -136,10 +136,10 @@ public class CelestineHammerItem extends Item {
         return stack;
     }
 
-    /** Celestine light drawn in towards the drawn-back hammer head, faster as the charge fills. */
+    /** Celestine light drawn in towards the raised hammer head, faster as the charge fills. */
     private void chargeParticles(Level level, LivingEntity user, int ticksUsing) {
         RandomSource random = user.getRandom();
-        Vec3 head = HandPosition.fromEyes(user, 0.75, 0.2 * HandPosition.side(user, user.getUsedItemHand()), -0.1);
+        Vec3 head = HammerView.head(user, user.getUsedItemHand());
         float charge = (float) ticksUsing / CHARGE_TICKS;
         int count = 2 + Math.round(charge * 4);
         for (int i = 0; i < count; i++) {

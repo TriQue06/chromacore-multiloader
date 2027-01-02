@@ -1,4 +1,4 @@
-// 26.3	2027-01-02T13:01:17.9799464	strangerdepths-global/Stranger Depths Block States, Models and Item Models
+// 26.3	2027-01-02T13:27:13.596866	strangerdepths-global/Stranger Depths Block States, Models and Item Models
 1c476362973937e97ec49421634f6f63e7e4c103 assets/strangerdepths/blockstates/celestine_block.json
 955333a08ab00583f11f71fb77b25bb2967d96ba assets/strangerdepths/blockstates/celestine_spike.json
 ed7dd0c0339537b1318c26a801a90100443349f8 assets/strangerdepths/blockstates/chiseled_lepidolite.json
@@ -51,7 +51,7 @@ c7e9d41816c3611564e540563a5ba8326c0836a6 assets/strangerdepths/blockstates/yasha
 607992420efaca0a9b9886b092a9a888a4125181 assets/strangerdepths/blockstates/yasharium_block.json
 d4fb17fb7ab8bc9cf8e3f513884e5b6e696ce39f assets/strangerdepths/blockstates/yasharium_ore.json
 63c6b3f5e522e77af301601f4a0e5311b9177f03 assets/strangerdepths/items/celestine_block.json
-ea1b794aaa7978a59fc17f528c914ba5d703835f assets/strangerdepths/items/celestine_hammer.json
+57859fea298bab5e0ca939cf3281fd034d443293 assets/strangerdepths/items/celestine_hammer.json
 625c232c817a1bd5105710b74f2f8c75f08a850c assets/strangerdepths/items/celestine_shard.json
 2450085666a67a4dad7d069d274a88d33e246ea3 assets/strangerdepths/items/celestine_shield.json
 da79470eec6e2f5e371d74040865d88a635d1987 assets/strangerdepths/items/celestine_spike.json
@@ -220,8 +220,8 @@ f42ce799011cba07b24a5c5b63dd05f594d7682c assets/strangerdepths/models/block/yash
 799fbf913eea417899a5f1734bd858c9f79c9024 assets/strangerdepths/models/block/yasharite_wall_side_tall.json
 c8857074f5304a8e4e2255e367acb7dfb65e4f7d assets/strangerdepths/models/block/yasharium_block.json
 92ee4f74c16a8e37c5d8589e68e74ddc4e3be89a assets/strangerdepths/models/block/yasharium_ore.json
-22aff290a235b8b5cd3251bbb3d737f6f92d645e assets/strangerdepths/models/item/celestine_hammer.json
-a48a22cc8db3f2693084e7a731fda9c3a73bc55c assets/strangerdepths/models/item/celestine_hammer_pulling.json
+1e310375d34654ab71f4cb58cb7cb5b388d6b3ae assets/strangerdepths/models/item/celestine_hammer.json
+c1c8a51a461aaa3d8291e5ddab045da4c20ac366 assets/strangerdepths/models/item/celestine_hammer_charging.json
 b1d18395da66f14af1b42eb06e1373ca8d3869e1 assets/strangerdepths/models/item/celestine_shard.json
 010fad34ef441b677ef5953ef57754916438a703 assets/strangerdepths/models/item/celestine_spike.json
 3bbd63a5d176e6e3bd90d45efc0cbcca41f52ed9 assets/strangerdepths/models/item/celestine_wand.json
