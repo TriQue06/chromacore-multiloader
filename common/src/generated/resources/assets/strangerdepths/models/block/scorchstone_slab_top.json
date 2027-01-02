@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "strangerdepths:block/scorchstone",
+    "side": "strangerdepths:block/scorchstone",
+    "top": "strangerdepths:block/scorchstone"
+  }
+}

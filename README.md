@@ -1,6 +1,6 @@
-# Chromacore
+# Stranger Depths
 
-Chromacore is a Minecraft mod that adds new cave biomes, blocks, items, spells and more.
+Stranger Depths is a Minecraft mod that adds new cave biomes, blocks, items, spells and more.
 
 - **Minecraft:** 26.3
 - **Loaders:** Fabric and NeoForge (one shared codebase)

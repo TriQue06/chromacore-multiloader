@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "strangerdepths:block/lepidolite_slab"
+    },
+    "type=double": {
+      "model": "strangerdepths:block/lepidolite"
+    },
+    "type=top": {
+      "model": "strangerdepths:block/lepidolite_slab_top"
+    }
+  }
+}

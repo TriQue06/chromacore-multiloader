@@ -1,0 +1,14 @@
+{
+  "type": "strangerdepths:yasharium_ore",
+  "discard_chance_on_air_exposure": 0.0,
+  "size": 9,
+  "targets": [
+    {
+      "state": "strangerdepths:yasharium_ore",
+      "target": {
+        "block": "strangerdepths:yasharite",
+        "predicate_type": "minecraft:block_match"
+      }
+    }
+  ]
+}

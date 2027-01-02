@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "strangerdepths:block/gravitium_cluster",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "strangerdepths:block/gravitium_cluster",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "strangerdepths:block/gravitium_cluster",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "strangerdepths:block/gravitium_cluster",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "strangerdepths:block/gravitium_cluster"
+    },
+    "facing=west": {
+      "model": "strangerdepths:block/gravitium_cluster",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

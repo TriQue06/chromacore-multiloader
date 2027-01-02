@@ -1,11 +1,11 @@
 {
   "values": [
-    "chromacore:lepidolite_wall",
-    "chromacore:polished_lepidolite_wall",
-    "chromacore:lepidolite_brick_wall",
-    "chromacore:yasharite_wall",
-    "chromacore:polished_yasharite_wall",
-    "chromacore:yasharite_brick_wall",
-    "chromacore:scorchstone_wall"
+    "strangerdepths:lepidolite_wall",
+    "strangerdepths:polished_lepidolite_wall",
+    "strangerdepths:lepidolite_brick_wall",
+    "strangerdepths:yasharite_wall",
+    "strangerdepths:polished_yasharite_wall",
+    "strangerdepths:yasharite_brick_wall",
+    "strangerdepths:scorchstone_wall"
   ]
 }

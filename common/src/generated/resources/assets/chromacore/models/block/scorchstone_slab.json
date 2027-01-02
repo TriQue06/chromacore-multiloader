@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chromacore:block/scorchstone",
-    "side": "chromacore:block/scorchstone",
-    "top": "chromacore:block/scorchstone"
-  }
-}

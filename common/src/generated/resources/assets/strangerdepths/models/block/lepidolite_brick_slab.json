@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "strangerdepths:block/lepidolite_bricks",
+    "side": "strangerdepths:block/lepidolite_bricks",
+    "top": "strangerdepths:block/lepidolite_bricks"
+  }
+}

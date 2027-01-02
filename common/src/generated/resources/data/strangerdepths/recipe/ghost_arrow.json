@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:arrow",
+    "strangerdepths:gravitium"
+  ],
+  "result": {
+    "id": "strangerdepths:ghost_arrow"
+  }
+}

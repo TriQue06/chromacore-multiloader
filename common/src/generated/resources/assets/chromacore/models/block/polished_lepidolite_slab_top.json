@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chromacore:block/polished_lepidolite",
-    "side": "chromacore:block/polished_lepidolite",
-    "top": "chromacore:block/polished_lepidolite"
-  }
-}

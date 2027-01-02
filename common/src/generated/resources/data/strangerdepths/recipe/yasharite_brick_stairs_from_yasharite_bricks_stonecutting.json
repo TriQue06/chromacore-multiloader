@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "strangerdepths:yasharite_bricks",
+  "result": {
+    "id": "strangerdepths:yasharite_brick_stairs"
+  }
+}

@@ -17,13 +17,13 @@
     "environment": "*",
     "entrypoints": {
         "main": [
-            "net.trique.chromacore.Chromacore"
+            "net.trique.strangerdepths.StrangerDepths"
         ],
         "client": [
-            "net.trique.chromacore.ChromacoreClient"
+            "net.trique.strangerdepths.StrangerDepthsClient"
         ],
         "terrablender": [
-            "net.trique.chromacore.ChromacoreTerraBlender"
+            "net.trique.strangerdepths.StrangerDepthsTerraBlender"
         ]
     },
     "mixins": [

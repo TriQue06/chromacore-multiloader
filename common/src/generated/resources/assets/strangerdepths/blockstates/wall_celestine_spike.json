@@ -1,0 +1,99 @@
+{
+  "variants": {
+    "facing=east,thickness=base": {
+      "model": "strangerdepths:block/celestine_spike_up_base",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,thickness=frustum": {
+      "model": "strangerdepths:block/celestine_spike_up_frustum",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,thickness=middle": {
+      "model": "strangerdepths:block/celestine_spike_up_middle",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,thickness=tip": {
+      "model": "strangerdepths:block/celestine_spike_up_tip",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,thickness=tip_merge": {
+      "model": "strangerdepths:block/celestine_spike_up_tip_merge",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,thickness=base": {
+      "model": "strangerdepths:block/celestine_spike_up_base",
+      "x": 90
+    },
+    "facing=north,thickness=frustum": {
+      "model": "strangerdepths:block/celestine_spike_up_frustum",
+      "x": 90
+    },
+    "facing=north,thickness=middle": {
+      "model": "strangerdepths:block/celestine_spike_up_middle",
+      "x": 90
+    },
+    "facing=north,thickness=tip": {
+      "model": "strangerdepths:block/celestine_spike_up_tip",
+      "x": 90
+    },
+    "facing=north,thickness=tip_merge": {
+      "model": "strangerdepths:block/celestine_spike_up_tip_merge",
+      "x": 90
+    },
+    "facing=south,thickness=base": {
+      "model": "strangerdepths:block/celestine_spike_up_base",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,thickness=frustum": {
+      "model": "strangerdepths:block/celestine_spike_up_frustum",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,thickness=middle": {
+      "model": "strangerdepths:block/celestine_spike_up_middle",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,thickness=tip": {
+      "model": "strangerdepths:block/celestine_spike_up_tip",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,thickness=tip_merge": {
+      "model": "strangerdepths:block/celestine_spike_up_tip_merge",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,thickness=base": {
+      "model": "strangerdepths:block/celestine_spike_up_base",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,thickness=frustum": {
+      "model": "strangerdepths:block/celestine_spike_up_frustum",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,thickness=middle": {
+      "model": "strangerdepths:block/celestine_spike_up_middle",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,thickness=tip": {
+      "model": "strangerdepths:block/celestine_spike_up_tip",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,thickness=tip_merge": {
+      "model": "strangerdepths:block/celestine_spike_up_tip_merge",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

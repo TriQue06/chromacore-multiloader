@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "strangerdepths:lepidolite_bricks",
+  "result": {
+    "id": "strangerdepths:lepidolite_brick_wall"
+  }
+}

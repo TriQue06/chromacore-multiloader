@@ -1,0 +1,24 @@
+// 26.3	2027-01-02T13:01:18.0188083	strangerdepths-global/Tags for minecraft:block mod id strangerdepths
+45c1ba4b5add6971097c5d99dcf81a52ef54732a data/c/tags/block/ores.json
+5a8181dd352eae9d3507bd026ccf4ed79e80833d data/minecraft/tags/block/climbable.json
+36d630c67bb771a54f35f3247124cc71adc2cb99 data/minecraft/tags/block/crystal_sound_blocks.json
+480bda0f2f7602e0b3c4c5ff59f5ebf484a6dc2c data/minecraft/tags/block/inside_step_sound_blocks.json
+28c67865df3b229805edc0976d8ff755894f524f data/minecraft/tags/block/mineable/axe.json
+652dafd12e2ea4ce5e1d59ddf06ac42fe47b23d1 data/minecraft/tags/block/mineable/hoe.json
+f63bd93e83ad5b7a0fa6396cce1e06a0ed984f09 data/minecraft/tags/block/mineable/pickaxe.json
+03f673eb81ff9bd77f2ef5f89e089dce46467996 data/minecraft/tags/block/needs_iron_tool.json
+0c636d92a59c3f3aa54c651ce5be170f636d2bb7 data/minecraft/tags/block/needs_stone_tool.json
+45c1ba4b5add6971097c5d99dcf81a52ef54732a data/minecraft/tags/block/ores.json
+adf543e14bb9d70f918d1001a38d8b3712f6d584 data/minecraft/tags/block/replaceable.json
+480bda0f2f7602e0b3c4c5ff59f5ebf484a6dc2c data/minecraft/tags/block/replaceable_by_mushrooms.json
+480bda0f2f7602e0b3c4c5ff59f5ebf484a6dc2c data/minecraft/tags/block/replaceable_by_trees.json
+480bda0f2f7602e0b3c4c5ff59f5ebf484a6dc2c data/minecraft/tags/block/shears_minor_breaking_speed.json
+b3967cd5f074fde8457b65238fe3504243c27b9f data/minecraft/tags/block/slabs.json
+d141d31e461765adf92f3ffd311babdd17ddc724 data/minecraft/tags/block/small_flowers.json
+203b7a69073beec896dcd2b6355f8834f4dece52 data/minecraft/tags/block/speleothems.json
+34dc1fa169267eb64488333c5a85b634796fb576 data/minecraft/tags/block/stairs.json
+bdd4952911cb4e4dd783d602c27bf2e983f1c014 data/minecraft/tags/block/stone_ore_replaceables.json
+480bda0f2f7602e0b3c4c5ff59f5ebf484a6dc2c data/minecraft/tags/block/sword_efficient.json
+0bccefbc9ce505859c1e5a48eb3a4d02c25f5d7e data/minecraft/tags/block/walls.json
+480bda0f2f7602e0b3c4c5ff59f5ebf484a6dc2c data/minecraft/tags/block/washed_away_by_fluids.json
+914c33ee9067487baad9622b014a5cf43d0f3c5e data/strangerdepths/tags/block/yashar_visor_highlighted.json

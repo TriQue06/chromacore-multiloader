@@ -1,11 +1,11 @@
 {
   "values": [
-    "chromacore:lepidolite_slab",
-    "chromacore:polished_lepidolite_slab",
-    "chromacore:lepidolite_brick_slab",
-    "chromacore:yasharite_slab",
-    "chromacore:polished_yasharite_slab",
-    "chromacore:yasharite_brick_slab",
-    "chromacore:scorchstone_slab"
+    "strangerdepths:lepidolite_slab",
+    "strangerdepths:polished_lepidolite_slab",
+    "strangerdepths:lepidolite_brick_slab",
+    "strangerdepths:yasharite_slab",
+    "strangerdepths:polished_yasharite_slab",
+    "strangerdepths:yasharite_brick_slab",
+    "strangerdepths:scorchstone_slab"
   ]
 }

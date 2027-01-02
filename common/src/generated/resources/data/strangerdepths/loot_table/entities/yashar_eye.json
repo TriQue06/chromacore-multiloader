@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "strangerdepths:yashar_eye"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "strangerdepths:entities/yashar_eye"
+}

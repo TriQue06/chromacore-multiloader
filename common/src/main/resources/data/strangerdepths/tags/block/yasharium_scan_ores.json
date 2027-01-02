@@ -1,0 +1,7 @@
+{
+  "values": [
+    { "id": "#c:ores", "required": false },
+    "strangerdepths:yasharium_ore",
+    "strangerdepths:phoenixtone_ore"
+  ]
+}

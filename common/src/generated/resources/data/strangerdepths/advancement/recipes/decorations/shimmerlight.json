@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_shimmer_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "strangerdepths:shimmer_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "strangerdepths:shimmerlight"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_shimmer_dust"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "strangerdepths:shimmerlight"
+    ]
+  }
+}

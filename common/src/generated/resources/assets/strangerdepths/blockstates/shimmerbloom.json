@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "sneezing=false": {
+      "model": "strangerdepths:block/shimmerbloom"
+    },
+    "sneezing=true": {
+      "model": "strangerdepths:block/shimmerbloom_sneeze"
+    }
+  }
+}

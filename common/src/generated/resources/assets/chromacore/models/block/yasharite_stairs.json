@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chromacore:block/yasharite",
-    "side": "chromacore:block/yasharite",
-    "top": "chromacore:block/yasharite"
-  }
-}

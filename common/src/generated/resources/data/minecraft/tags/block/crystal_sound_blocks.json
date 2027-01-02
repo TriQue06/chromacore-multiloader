@@ -1,6 +1,6 @@
 {
   "values": [
-    "chromacore:gravitium_block",
-    "chromacore:gravitium_cluster"
+    "strangerdepths:gravitium_block",
+    "strangerdepths:gravitium_cluster"
   ]
 }

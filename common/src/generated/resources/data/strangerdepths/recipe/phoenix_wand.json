@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "strangerdepths:phoenixtone",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " P",
+    "S "
+  ],
+  "result": {
+    "id": "strangerdepths:phoenix_wand"
+  }
+}

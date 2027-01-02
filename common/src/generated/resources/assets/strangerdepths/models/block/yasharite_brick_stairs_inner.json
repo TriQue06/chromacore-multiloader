@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "strangerdepths:block/yasharite_bricks",
+    "side": "strangerdepths:block/yasharite_bricks",
+    "top": "strangerdepths:block/yasharite_bricks"
+  }
+}

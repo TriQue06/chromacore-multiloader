@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "strangerdepths:celestine_spike"
+  ],
+  "result": {
+    "id": "strangerdepths:celestine_shard"
+  }
+}

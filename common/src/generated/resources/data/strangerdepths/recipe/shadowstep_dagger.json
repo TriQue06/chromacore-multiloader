@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "strangerdepths:gravitium",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "  G",
+    " G ",
+    "S  "
+  ],
+  "result": {
+    "id": "strangerdepths:shadowstep_dagger"
+  }
+}

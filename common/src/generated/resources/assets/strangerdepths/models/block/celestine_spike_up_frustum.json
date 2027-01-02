@@ -1,0 +1,6 @@
+{
+  "parent": "strangerdepths:block/celestine_spike_template",
+  "textures": {
+    "cross": "strangerdepths:block/celestine_spike_up_frustum"
+  }
+}

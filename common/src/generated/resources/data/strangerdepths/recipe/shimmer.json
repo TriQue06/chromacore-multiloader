@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "strangerdepths:purple_mushroom",
+    "strangerdepths:shimmer_dust"
+  ],
+  "result": {
+    "id": "strangerdepths:shimmer"
+  }
+}

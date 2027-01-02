@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "strangerdepths:block/scorchstone_slab"
+    },
+    "type=double": {
+      "model": "strangerdepths:block/scorchstone"
+    },
+    "type=top": {
+      "model": "strangerdepths:block/scorchstone_slab_top"
+    }
+  }
+}

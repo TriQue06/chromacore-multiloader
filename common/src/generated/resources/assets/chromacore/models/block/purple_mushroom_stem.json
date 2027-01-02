@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/template_single_face",
-  "textures": {
-    "texture": "chromacore:block/purple_mushroom_stem"
-  }
-}

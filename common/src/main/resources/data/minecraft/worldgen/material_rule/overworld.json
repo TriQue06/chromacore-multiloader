@@ -2,9 +2,9 @@
   "type": "minecraft:sequence",
   "sequence": [
     "minecraft:bedrock_floor",
-    "chromacore:shimmer_caves",
-    "chromacore:scorching_caves",
-    "chromacore:yashar_caves",
+    "strangerdepths:shimmer_caves",
+    "strangerdepths:scorching_caves",
+    "strangerdepths:yashar_caves",
     "minecraft:overworld/copper_ore_vein",
     "minecraft:overworld/iron_ore_vein",
     {

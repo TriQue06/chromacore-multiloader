@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "strangerdepths:scorchstone",
+  "result": {
+    "id": "strangerdepths:scorchstone_wall"
+  }
+}

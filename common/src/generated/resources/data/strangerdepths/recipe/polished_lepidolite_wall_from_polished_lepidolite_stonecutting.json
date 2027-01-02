@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "strangerdepths:polished_lepidolite",
+  "result": {
+    "id": "strangerdepths:polished_lepidolite_wall"
+  }
+}

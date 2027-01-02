@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "strangerdepths:celestine_shard",
+    "I": "minecraft:iron_ingot",
+    "W": "strangerdepths:celestine_wand"
+  },
+  "pattern": [
+    "IC",
+    "WI"
+  ],
+  "result": {
+    "id": "strangerdepths:celestine_hammer"
+  }
+}

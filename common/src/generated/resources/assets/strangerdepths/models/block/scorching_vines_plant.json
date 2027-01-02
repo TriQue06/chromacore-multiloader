@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "strangerdepths:block/scorching_vines_plant"
+  }
+}

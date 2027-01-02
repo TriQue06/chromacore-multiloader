@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "chromacore:item/yashar_eye_spawn_egg"
-  }
-}

@@ -1,7 +1,7 @@
 {
   "values": [
-    "chromacore:phoenixtone_ore",
-    "chromacore:phoenixtone_block",
-    "chromacore:yasharium_block"
+    "strangerdepths:phoenixtone_ore",
+    "strangerdepths:phoenixtone_block",
+    "strangerdepths:yasharium_block"
   ]
 }

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chromacore:block/yasharite_bricks",
-    "side": "chromacore:block/yasharite_bricks",
-    "top": "chromacore:block/yasharite_bricks"
-  }
-}

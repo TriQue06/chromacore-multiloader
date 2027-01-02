@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "strangerdepths:yasharite",
+  "result": {
+    "id": "strangerdepths:polished_yasharite"
+  }
+}

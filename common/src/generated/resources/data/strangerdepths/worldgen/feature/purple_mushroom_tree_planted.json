@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:huge_fungus",
+  "decor_state": "strangerdepths:shimmerlight",
+  "hat_state": "strangerdepths:purple_mushroom_block",
+  "planted": true,
+  "replaceable_blocks": {
+    "type": "minecraft:matching_blocks",
+    "blocks": [
+      "strangerdepths:shimmerbloom",
+      "strangerdepths:shimmerbloom_fan",
+      "strangerdepths:purple_mushroom"
+    ]
+  },
+  "stem_state": "strangerdepths:purple_mushroom_stem",
+  "valid_base_block": "strangerdepths:lepidolite"
+}

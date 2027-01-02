@@ -1,0 +1,12 @@
+// 26.3	2027-01-02T13:01:18.0129247	strangerdepths-global/Tags for minecraft:item mod id strangerdepths
+45c1ba4b5add6971097c5d99dcf81a52ef54732a data/c/tags/item/ores.json
+ce214071e1f8204a26f969a089353b28a92849bc data/minecraft/tags/item/arrows.json
+d141d31e461765adf92f3ffd311babdd17ddc724 data/minecraft/tags/item/bee_food.json
+7ea68737cb0878465b15ec0d8b3680f1ffad94a0 data/minecraft/tags/item/enchantable/bow.json
+2527939ada328cadf0d7273e371120ac90b10073 data/minecraft/tags/item/enchantable/durability.json
+352dbb2e5cfdf49a801d92c1f4bb616d52e11c69 data/minecraft/tags/item/enchantable/melee_weapon.json
+45c1ba4b5add6971097c5d99dcf81a52ef54732a data/minecraft/tags/item/ores.json
+b3967cd5f074fde8457b65238fe3504243c27b9f data/minecraft/tags/item/slabs.json
+d141d31e461765adf92f3ffd311babdd17ddc724 data/minecraft/tags/item/small_flowers.json
+34dc1fa169267eb64488333c5a85b634796fb576 data/minecraft/tags/item/stairs.json
+0bccefbc9ce505859c1e5a48eb3a4d02c25f5d7e data/minecraft/tags/item/walls.json

@@ -1,8 +1,8 @@
 {
   "values": [
-    "chromacore:shimmer_caves",
-    "chromacore:celestine_caves",
-    "chromacore:scorching_caves",
-    "chromacore:yashar_caves"
+    "strangerdepths:shimmer_caves",
+    "strangerdepths:celestine_caves",
+    "strangerdepths:scorching_caves",
+    "strangerdepths:yashar_caves"
   ]
 }

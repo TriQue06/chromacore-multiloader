@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "strangerdepths:block/gravitium_block_top",
+    "side": "strangerdepths:block/gravitium_block"
+  }
+}

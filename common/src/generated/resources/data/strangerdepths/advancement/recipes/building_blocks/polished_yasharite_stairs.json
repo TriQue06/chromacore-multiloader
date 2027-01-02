@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_polished_yasharite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "strangerdepths:polished_yasharite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "strangerdepths:polished_yasharite_stairs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_polished_yasharite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "strangerdepths:polished_yasharite_stairs"
+    ]
+  }
+}
